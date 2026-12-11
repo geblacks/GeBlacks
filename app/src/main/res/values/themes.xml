@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="latar">#0F1720</color>
+    <color name="latar">#07101F</color>
     <color name="hijau">#2BB894</color>
 
     <style name="Tema.GeBlacks" parent="android:Theme.Material.NoActionBar">
