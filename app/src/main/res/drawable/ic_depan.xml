@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon: kamera CCTV sederhana -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- badan kamera -->
+    <path
+        android:fillColor="#2BB894"
+        android:pathData="M32,42 L66,42 L76,34 L76,62 L66,54 L32,54 Z" />
+    <!-- tiang -->
+    <path
+        android:fillColor="#2BB894"
+        android:pathData="M42,54 L48,54 L48,70 L36,70 L36,66 L42,66 Z" />
+    <!-- lampu rekam -->
+    <path
+        android:fillColor="#FF5A4E"
+        android:pathData="M40,48 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>
