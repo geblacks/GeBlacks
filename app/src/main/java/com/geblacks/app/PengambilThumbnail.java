@@ -31,7 +31,7 @@ class PengambilThumbnail {
     }
 
     private static final int BATAS_WAKTU_MS = 15000; // maksimal 15 detik per kamera
-    private static final int JEDA_SETELAH_GAMBAR_MS = 700;
+    private static final int JEDA_SETELAH_GAMBAR_MS = 300;
 
     private final Context ctx;
     private final TextureView layar;
@@ -93,6 +93,8 @@ class PengambilThumbnail {
         player.addListener(new Player.Listener() {
             @Override
             public void onRenderedFirstFrame() {
+                // hentikan video supaya tidak membebani tampilan, gambar pertama sudah cukup
+                if (player != null) player.setPlayWhenReady(false);
                 handler.postDelayed(() -> ambilGambar(item), JEDA_SETELAH_GAMBAR_MS);
             }
 
