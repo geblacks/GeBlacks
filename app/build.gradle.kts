@@ -21,6 +21,8 @@ android {
 }
 
 dependencies {
+    // Menyamakan versi Kotlin bawaan library supaya tidak bentrok
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.9.24"))
     // Pemutar video CCTV (m3u8 / HLS)
     implementation("androidx.media3:media3-exoplayer:1.3.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
