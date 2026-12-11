@@ -2,145 +2,394 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>GeBlacks</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Aplikasi satu layar: judul di atas, isi menu di tengah, navigasi di bawah */
+/* Tata letak: halaman bertumpuk dengan transisi geser + pudar, navigasi melayang di bawah */
 :root{
-  --bg:#0f1720; --panel:#17222d; --panel2:#1e2b37; --fg:#e8eef3; --muted:#93a3b1; --line:#26343f;
-  --accent:#2bb894; --accent-fg:#06221b; --live:#ff5a4e;
-  --font:"Plus Jakarta Sans", system-ui, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, monospace;
+  --bg:#07101f; --panel:#0f1c33; --panel2:#16284a; --kaca:rgba(22,40,74,.72);
+  --line:rgba(130,170,230,.14); --fg:#eef3fb; --muted:#8ea3c2;
+  --accent:#3d8bff; --accent2:#2563eb; --live:#ff3b3b; --ok:#34d17a; --warn:#f5c542;
+  --font:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nav:84px;
+  --cepat:.38s cubic-bezier(.2,.7,.2,1);
   color-scheme: dark;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
-header{padding:16px 16px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-header h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
-header h1 span{color:var(--accent)}
-header small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-#jam{font-family:var(--mono);font-size:14px;color:var(--muted)}
-main{flex:1;overflow-y:auto;padding:4px 16px 24px}
-.tab{display:flex;flex-direction:column;gap:14px}
-h2{margin:6px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-nav{display:flex;border-top:1px solid var(--line);background:var(--panel)}
-nav button{flex:1;border:0;background:none;color:var(--muted);font:700 12px var(--font);padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
-nav button svg{width:24px;height:24px}
-nav button.aktif{color:var(--accent)}
-.btn{border:0;border-radius:12px;padding:12px 16px;font:700 15px var(--font);background:var(--accent);color:var(--accent-fg)}
-.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:15px var(--font)}
-label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:6px}
-.baris{display:flex;gap:8px;flex-wrap:wrap}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{display:block}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* CCTV */
-.kamera{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.kepala{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.kepala button{border:0;background:var(--panel2);color:var(--fg);border-radius:10px;padding:8px 12px;font:700 13px var(--font);display:flex;align-items:center;gap:6px}
-.kepala button svg{width:16px;height:16px}
-.kam{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;text-align:left;color:var(--fg);font:inherit;display:flex;flex-direction:column}
-.kam .gambar{position:relative;aspect-ratio:16/9;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
-.kam .gambar svg{width:28px;height:28px;opacity:.6}
-.kam .gambar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
-.kam .waktu{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font:700 10px var(--mono);padding:3px 6px;border-radius:5px;display:flex;align-items:center;gap:5px}
-.kam .waktu i{width:6px;height:6px;border-radius:50%;background:var(--live)}
-.kam.memuat .waktu i{background:#f5c542;animation:kedip 1s infinite}
-.kam.mati img{opacity:.35}
-.kam.mati .waktu{background:var(--live)}
-.kam.mati .waktu i{display:none}
-.kam b{display:block;padding:10px 12px 12px;font-size:14px;line-height:1.25}
-@keyframes kedip{50%{opacity:.2}}
-@keyframes putar{to{transform:rotate(360deg)}}
+/* ---------- Halaman & transisi ---------- */
+.halaman{position:absolute;inset:0 0 0 0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--nav) + 28px);
+  opacity:0;visibility:hidden;transform:translateX(40px);
+  transition:opacity var(--cepat),transform var(--cepat),visibility 0s linear .38s;
+  -webkit-overflow-scrolling:touch}
+.halaman.kiri{transform:translateX(-40px)}
+.halaman.aktif{opacity:1;visibility:visible;transform:none;transition:opacity var(--cepat),transform var(--cepat),visibility 0s}
+.isi{padding:0 16px;display:flex;flex-direction:column;gap:14px}
+.judul-hal{padding:22px 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.judul-hal h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.judul-hal p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:300px;overflow:hidden}
+.hero .pemandangan{position:absolute;inset:0;width:100%;height:100%}
+.hero-atas{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;padding:26px 16px 0}
+.merek{display:flex;align-items:center;gap:14px}
+.lambang{width:58px;height:58px;flex:none}
+.garis-tegak{width:1px;height:54px;background:rgba(255,255,255,.35)}
+.merek h1{margin:0;font-size:30px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.merek h1 span{display:block;font-weight:500;font-size:26px}
+.merek p{margin:6px 0 0;font-size:12.5px;color:#c9d6ec}
+.tombol-bulat{width:46px;height:46px;border-radius:50%;background:rgba(10,20,40,.55);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);flex:none;transition:transform .2s}
+.tombol-bulat:active{transform:scale(.92)}
+.tombol-bulat svg{width:22px;height:22px}
+
+/* ---------- Kartu cuaca ---------- */
+.kartu-cuaca{position:relative;z-index:2;margin:-92px 16px 0;padding:18px 16px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(40,72,130,.78),rgba(14,28,56,.9));border:1px solid rgba(150,190,255,.22);
+  box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;width:calc(100% - 32px)}
+.kartu-cuaca .ik{width:86px;height:86px;grid-row:span 2}
+.kartu-cuaca .utama{display:flex;align-items:flex-start;gap:4px}
+.kartu-cuaca .suhu{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.kartu-cuaca .c{font-size:18px;font-weight:600;margin-top:6px}
+.kartu-cuaca .ket{font-size:15px;font-weight:600}
+.kartu-cuaca .lok{display:flex;align-items:center;gap:4px;font-size:12.5px;color:#c9d6ec;margin-top:3px}
+.kartu-cuaca .lok svg{width:14px;height:14px}
+.statistik{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.statistik div{padding:0 8px;border-left:1px solid var(--line)}
+.statistik div:first-child{border-left:0;padding-left:0}
+.statistik svg{width:18px;height:18px;color:#cfe0ff;margin-bottom:4px}
+.statistik small{display:block;font-size:11px;color:#c3d1e8}
+.statistik b{font-size:17px;font-weight:700}
+.statistik b em{font-style:normal;font-size:12px;font-weight:600;margin-left:1px}
+.kartu-cuaca .panah{position:absolute;right:14px;top:18px;width:18px;height:18px;color:var(--muted)}
+
+/* ---------- Judul bagian ---------- */
+.bagian{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.bagian h2{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.titik-live{width:12px;height:12px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(255,59,59,.18);animation:denyut 1.6s infinite}
+@keyframes denyut{50%{box-shadow:0 0 0 8px rgba(255,59,59,0)}}
+.ikon-bagian{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,#4b93ff,#1f5fe0);display:grid;place-items:center}
+.ikon-bagian svg{width:20px;height:20px;color:#fff}
+.lihat{color:var(--muted);font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px}
+.lihat svg{width:16px;height:16px;color:var(--accent)}
+
+/* ---------- Carousel Live CCTV ---------- */
+.geser{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px}
+.geser::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;position:relative;aspect-ratio:16/9.6;border-radius:22px;overflow:hidden;
+  background:linear-gradient(150deg,#1b3160,#0c1830);border:1px solid var(--line);text-align:left}
+.slide .th{position:absolute;inset:0}
+.slide .th img{width:100%;height:100%;object-fit:cover;display:block;animation:muncul .5s ease}
+@keyframes muncul{from{opacity:0}}
+.slide .kosong-th{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.slide .kosong-th svg{width:42px;height:42px;opacity:.5}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 62%,rgba(0,0,0,.5))}
+.lencana{position:absolute;z-index:1;top:14px;left:14px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(10,16,28,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:700;font-size:13px;letter-spacing:.04em}
+.lencana i{width:10px;height:10px;border-radius:50%;background:var(--live)}
+.lencana.off i{background:#7b8799}
+.lencana.cek i{background:var(--warn);animation:kedip 1s infinite}
+@keyframes kedip{50%{opacity:.25}}
+.slide .layar-penuh{position:absolute;z-index:1;top:12px;right:12px;width:42px;height:42px;border-radius:14px;background:rgba(10,16,28,.6);display:grid;place-items:center}
+.slide .layar-penuh svg{width:20px;height:20px}
+.slide .tempat{position:absolute;z-index:1;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(10,16,28,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:700;font-size:15px;max-width:58%}
+.slide .tempat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide .tempat svg{width:18px;height:18px;flex:none}
+.slide .tonton{position:absolute;z-index:1;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(30,40,60,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:700;font-size:14px}
+.slide .tonton svg{width:14px;height:14px}
+.slide:active{transform:scale(.99)}
+.titik-titik{display:flex;justify-content:center;gap:8px;margin-top:-2px}
+.titik-titik button{width:8px;height:8px;border-radius:999px;background:#3a4a66;transition:width var(--cepat),background var(--cepat)}
+.titik-titik button.aktif{width:22px;background:var(--accent)}
+
+/* ---------- Daftar kamera ---------- */
+.daftar{display:flex;flex-direction:column;gap:10px}
+.baris-kam{display:flex;align-items:center;gap:14px;padding:10px;border-radius:20px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:left;width:100%;transition:transform .2s}
+.baris-kam:active{transform:scale(.98)}
+.baris-kam .th{position:relative;width:112px;flex:none;aspect-ratio:16/9.5;border-radius:12px;overflow:hidden;background:#1b2c4e;display:grid;place-items:center;color:var(--muted)}
+.baris-kam .th svg{width:24px;height:24px;opacity:.5}
+.baris-kam .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:muncul .5s ease}
+.baris-kam .nm{flex:1;min-width:0}
+.baris-kam .nm b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-top:4px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:#7b8799;flex:none}
+.status.on{color:var(--ok)} .status.on i{background:var(--ok)}
+.status.off{color:var(--live)} .status.off i{background:var(--live)}
+.status.cek{color:var(--warn)} .status.cek i{background:var(--warn);animation:kedip 1s infinite}
+.status small{color:var(--muted);font-weight:500}
+.main-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;flex:none}
+.main-btn svg{width:16px;height:16px;margin-left:2px}
+
+/* ---------- Tombol pintasan ---------- */
+.pintasan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.pintasan a{display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:22px;min-width:0}
+.pintasan .info{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+.pintasan .info .bulat{width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.pintasan .info .bulat svg{width:20px;height:20px}
+.pintasan b{display:block;font-size:14px;line-height:1.2}
+.pintasan small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.pintasan .teks{min-width:0;flex:1}
+.pintasan .prakiraan{background:linear-gradient(120deg,#4c95ff,#1d5ee8);box-shadow:0 10px 24px rgba(37,99,235,.35)}
+.pintasan .prakiraan .ik{width:40px;height:40px;flex:none}
+.pintasan svg.chev{width:16px;height:16px;flex:none;opacity:.8}
+
+/* ---------- Halaman CCTV ---------- */
+.kisi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kotak{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:left;transition:transform .2s}
+.kotak:active{transform:scale(.97)}
+.kotak .th{position:relative;aspect-ratio:16/10;background:#1b2c4e;display:grid;place-items:center;color:var(--muted)}
+.kotak .th svg{width:26px;height:26px;opacity:.5}
+.kotak .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:muncul .5s ease}
+.kotak .nm{display:block;padding:10px 12px 12px}
+.baris-kam .nm{display:block}
+.kotak .nm b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:14px;font-weight:700;font-size:14px;background:var(--accent2);color:#fff}
+.tombol.kaca{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.tombol svg{width:16px;height:16px}
 .berputar svg{animation:putar 1s linear infinite}
-@media (prefers-reduced-motion:reduce){.kam.memuat .waktu i,.berputar svg{animation:none}}
-.kosong{color:var(--muted);line-height:1.5;margin:0}
+@keyframes putar{to{transform:rotate(360deg)}}
+.kosong{margin:0;color:var(--muted);line-height:1.55;font-size:14px;padding:18px;border-radius:18px;border:1px dashed var(--line);text-align:center}
+
+/* ---------- Halaman cuaca ---------- */
+.besar{padding:20px;border-radius:26px;background:linear-gradient(160deg,rgba(40,72,130,.8),rgba(14,28,56,.95));border:1px solid rgba(150,190,255,.22)}
+.besar .atas{display:flex;align-items:center;gap:16px}
+.besar .ik{width:96px;height:96px;flex:none}
+.besar .suhu{font-size:60px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.besar .ket{font-weight:600;color:#c9d6ec;margin-top:4px}
+.detail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.detail div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 4px;text-align:center}
+.detail small{display:block;color:#c3d1e8;font-size:11px}
+.detail b{font-size:15px}
+.perjam{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.perjam::-webkit-scrollbar{display:none}
+.perjam div{flex:0 0 68px;scroll-snap-align:start;text-align:center;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:12px 4px}
+.perjam div.kini{background:linear-gradient(160deg,#4c95ff,#1d5ee8);border-color:transparent}
+.perjam small{display:block;color:#c3d1e8;font-size:12px;font-weight:600}
+.perjam .ik{width:36px;height:36px;margin:6px auto}
+.perjam b{font-size:15px}
+.perjam em{display:block;font-style:normal;font-size:11px;color:#9cc2ff;font-weight:700;margin-top:2px}
+.perjam div.kini em{color:#e3edff}
+.harian{border-radius:22px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:4px 14px}
+.harian div{display:grid;grid-template-columns:76px 34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.harian div:last-child{border-bottom:0}
+.harian .h{font-weight:700;font-size:14px}
+.harian .ik{width:32px;height:32px}
+.harian .p{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.harian .r{font-size:14px;font-weight:700;white-space:nowrap}
+.harian .r span{color:var(--muted);font-weight:500}
+.tautan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tautan a{padding:14px 8px;border-radius:16px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:center;font-weight:700;font-size:13px;color:#9cc2ff}
+.catatan{font-size:12px;color:var(--muted);margin:0}
+
+/* ---------- Tentang ---------- */
+.kartu{padding:18px;border-radius:22px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+.kartu h3{margin:0 0 8px;font-size:16px}
+.kartu p{margin:0;color:#c3d1e8;line-height:1.6;font-size:14px}
+.profil{display:flex;align-items:center;gap:14px}
+.profil .lambang{width:64px;height:64px}
+.profil b{font-size:22px;font-weight:800;display:block}
+.profil small{color:var(--muted)}
+.menu-list a{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+.menu-list a:last-child{border-bottom:0}
+.menu-list a svg{width:20px;height:20px;color:var(--accent);flex:none}
+.menu-list a span{flex:1}
+.menu-list a svg.chev{width:16px;height:16px;color:var(--muted)}
+
+/* ---------- Lembar pengaturan (muncul dari bawah) ---------- */
+.latar-lembar{position:fixed;inset:0;z-index:20;background:rgba(2,6,14,.6);opacity:0;visibility:hidden;transition:opacity var(--cepat),visibility 0s linear .38s}
+.lembar{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:88%;overflow-y:auto;background:#0c1830;border-radius:26px 26px 0 0;border-top:1px solid var(--line);
+  padding:10px 16px 28px;transform:translateY(105%);transition:transform var(--cepat);display:flex;flex-direction:column;gap:14px}
+.lembar-buka .latar-lembar{opacity:1;visibility:visible;transition:opacity var(--cepat),visibility 0s}
+.lembar-buka .lembar{transform:none}
+.pegangan{width:44px;height:5px;border-radius:9px;background:#33435f;margin:0 auto 4px}
+.lembar header{display:flex;align-items:center;justify-content:space-between}
+.lembar h2{margin:0;font-size:20px}
 .atur{display:flex;flex-direction:column}
-.atur div{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.atur div{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
 .atur div:last-child{border-bottom:0}
 .atur .nm{flex:1;min-width:0}
 .atur .nm b{display:block}
-.atur .nm small{display:block;color:var(--muted);font:11px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.atur button{border:0;background:var(--panel2);color:var(--fg);border-radius:8px;padding:8px 10px;font:600 13px var(--font)}
+.atur .nm small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atur button{background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;font-weight:600;font-size:13px}
 .atur button.yakin{background:var(--live);color:#fff}
 .form{display:flex;flex-direction:column;gap:12px}
-#info{color:var(--live);font-size:13px;margin:0}
+label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+input{width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:#07101f;color:var(--fg);font:15px var(--font)}
+.baris-tombol{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Cuaca */
-.sekarang{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
-.ikon{font-size:58px;line-height:1;grid-row:span 2}
-.suhu{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.ket{font-weight:600;color:var(--muted)}
-.detail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.detail div{background:var(--panel2);border-radius:10px;padding:8px 4px;text-align:center}
-.detail small{display:block;color:var(--muted);font-size:11px;font-weight:600}
-.detail b{font:500 14px var(--mono)}
-.perjam{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.perjam div{flex:0 0 64px;scroll-snap-align:start;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
-.perjam small{display:block;color:var(--muted);font:12px var(--mono)}
-.perjam span{display:block;font-size:22px;margin:4px 0}
-.perjam b{font-size:14px}
-.perjam em{display:block;font-style:normal;font-size:11px;color:var(--accent);font-weight:700}
-.harian div{display:grid;grid-template-columns:72px 30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.harian div:last-child{border-bottom:0}
-.harian .h{font-weight:700}
-.harian .p{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.harian .r{font:13px var(--mono);white-space:nowrap}
-.tautan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tautan a{color:var(--accent);font-weight:700;text-decoration:none;border:1px solid var(--line);padding:12px 8px;border-radius:12px;background:var(--panel);text-align:center;font-size:13px}
-.catatan{font-size:12px;color:var(--muted);margin:0}
+/* ---------- Navigasi bawah ---------- */
+nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:10;height:var(--nav);border-radius:30px;
+  background:rgba(12,24,46,.92);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 -10px 30px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
+nav .pil{position:absolute;top:6px;left:6px;bottom:6px;width:calc((100% - 12px) / 4);border-radius:24px;
+  background:radial-gradient(circle at 50% 30%,#2e6ff2,#173c8f);box-shadow:0 8px 20px rgba(37,99,235,.35);
+  transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--cepat)}
+nav a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#9fb0c9;font-size:13px;font-weight:600;transition:color var(--cepat)}
+nav a svg{width:26px;height:26px;transition:transform var(--cepat)}
+nav a.aktif{color:#fff}
+nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
+}
 </style>
 </head>
 <body>
-<header>
-  <div><small>Pantau Purworejo</small><h1>Ge<span>Blacks</span></h1></div>
-  <div id="jam">--:--</div>
-</header>
 
-<main>
-  <!-- ================= MENU CCTV ================= -->
-  <section class="tab" id="tab-cctv">
-    <div class="kepala">
-      <h2 style="margin:0">Kamera</h2>
-      <button type="button" id="t-thumb">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-        <span>Perbarui</span>
-      </button>
-    </div>
-    <div class="kamera" id="kamera"></div>
-    <p id="info" hidden></p>
+<!-- Warna gradasi untuk ikon cuaca -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gMatahari" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffc128"/><stop offset="1" stop-color="#ff9a1f"/></radialGradient>
+    <linearGradient id="gAwan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9cbe6"/></linearGradient>
+    <linearGradient id="gAwanGelap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d4e6"/><stop offset="1" stop-color="#7f90ab"/></linearGradient>
+  </defs>
+</svg>
 
-    <h2>Atur kamera</h2>
-    <div class="card atur" id="atur"></div>
+<!-- ======================= BERANDA ======================= -->
+<section class="halaman" id="hal-beranda" data-urut="0">
+  <header class="hero">
+    <svg class="pemandangan" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#07101f"/><stop offset=".35" stop-color="#13285a"/>
+          <stop offset=".62" stop-color="#34407a"/><stop offset=".78" stop-color="#8a5f86"/><stop offset=".9" stop-color="#e39a72"/>
+        </linearGradient>
+        <radialGradient id="senja" cx="80%" cy="78%" r="45%"><stop offset="0" stop-color="#ffb27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gunung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d6b"/><stop offset="1" stop-color="#121e3a"/></linearGradient>
+        <linearGradient id="tugu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb3d4"/><stop offset=".5" stop-color="#f4f7fc"/><stop offset="1" stop-color="#b8c7e0"/></linearGradient>
+        <linearGradient id="kiriGelap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07101f" stop-opacity=".7"/><stop offset=".6" stop-color="#07101f" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#langit)"/>
+      <rect width="400" height="300" fill="url(#senja)"/>
+      <!-- awan tipis -->
+      <path d="M250 150 q25 -10 50 -2 q20 -8 40 2" stroke="#f3b08a" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M200 170 q30 -8 60 0" stroke="#f3b08a" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g transform="translate(0 -48)">
+      <!-- gunung -->
+      <path d="M0 250 L90 205 Q160 150 200 140 Q222 138 240 150 Q290 190 400 228 V300 H0Z" fill="url(#gunung)"/>
+      <path d="M190 146 Q205 139 222 142 L214 150 L204 146 L196 152Z" fill="#4a5f91" opacity=".7"/>
+      <!-- pepohonan -->
+      <path d="M0 262 q10 -12 20 -4 q8 -14 20 -3 q12 -10 22 0 q10 -12 24 -2 q10 -9 22 1 q14 -12 26 0 q10 -8 20 2 q12 -10 24 0 q12 -12 24 -1 q10 -8 22 2 q12 -12 26 -1 q10 -9 22 1 q12 -10 24 0 q10 -10 22 0 q12 -9 22 2 V300 H0Z" fill="#0b1b2a"/>
+      <!-- tugu / monumen -->
+      <g transform="translate(330 150)">
+        <rect x="-22" y="118" width="44" height="12" fill="url(#tugu)"/>
+        <rect x="-16" y="96" width="32" height="24" fill="url(#tugu)"/>
+        <path d="M-12 96 L-8 40 H8 L12 96Z" fill="url(#tugu)"/>
+        <rect x="-11" y="34" width="22" height="7" rx="2" fill="url(#tugu)"/>
+        <path d="M-7 34 L-5 14 H5 L7 34Z" fill="url(#tugu)"/>
+        <path d="M-8 14 Q0 2 8 14Z" fill="url(#tugu)"/>
+        <rect x="-1" y="-14" width="2" height="18" fill="#e9eef7"/>
+        <path d="M-5 100 V118 M0 100 V118 M5 100 V118" stroke="#8a9cbc" stroke-width="1.5"/>
+      </g>
+      </g>
+      <rect width="400" height="300" fill="url(#kiriGelap)"/>
+      <!-- gelombang bawah -->
+      <path d="M0 226 Q110 196 210 216 T400 210 V300 H0Z" fill="#07101f"/>
+    </svg>
 
-    <div class="card">
-      <form class="form" id="form">
-        <h2 id="judul-form" style="margin:0">Tambah kamera</h2>
-        <label for="in-nama">Nama kamera
-          <input id="in-nama" placeholder="Contoh: Alun-alun Purworejo" required>
-        </label>
-        <label for="in-link">Link m3u8
-          <input id="in-link" type="url" placeholder="https://.../index.m3u8" required>
-        </label>
-        <div class="baris">
-          <button class="btn" type="submit" id="t-simpan">Simpan kamera</button>
-          <button class="btn ghost" type="button" id="t-batal" hidden>Batal</button>
+    <div class="hero-atas">
+      <div class="merek">
+        <svg class="lambang" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="gLambang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c95ff"/><stop offset="1" stop-color="#1d4fc4"/></linearGradient></defs>
+          <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#gLambang)"/>
+          <path d="M32 12 v5 M28 20 q4 -5 8 0 z M28.5 20 h7 l1 9 h-9 z M27 29 h10 v3 h-10 z M28 32 l-2 14 h12 l-2 -14 z M23 46 h18 v4 h-18 z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M12 52 q10 -6 20 0 t20 0" stroke="#7ff0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="garis-tegak"></span>
+        <div>
+          <h1><span>Pantau</span>Purworejo</h1>
+          <p>CCTV &amp; Cuaca dalam Satu Aplikasi</p>
         </div>
-      </form>
+      </div>
+      <a class="tombol-bulat" href="#pengaturan" aria-label="Pengaturan kamera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
     </div>
-  </section>
+  </header>
 
-  <!-- ================= MENU CUACA ================= -->
-  <section class="tab" id="tab-cuaca" hidden>
-    <div class="card">
-      <h2 style="margin:0">Pusat Kota Purworejo</h2>
-      <div class="sekarang" style="margin-top:12px">
-        <div class="ikon" id="c-ikon">⏳</div>
-        <div class="suhu" id="c-suhu">--°</div>
-        <div class="ket" id="c-ket">Memuat cuaca…</div>
+  <a class="kartu-cuaca" href="#cuaca" aria-label="Lihat prakiraan cuaca">
+    <span class="ik" id="b-ik"></span>
+    <span>
+      <span class="utama"><span class="suhu" id="b-suhu">--</span><span class="c">°C</span></span>
+    </span>
+    <span>
+      <span class="ket" id="b-ket">Memuat…</span>
+      <span class="lok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Purworejo</span>
+    </span>
+    <span class="statistik">
+      <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg><small>Kelembapan</small><b id="b-lembap">--</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg><small>Angin</small><b id="b-angin">--</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg><small>Suhu Terasa</small><b id="b-terasa">--</b></div>
+    </span>
+    <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+
+  <div class="isi" style="margin-top:18px">
+    <div class="bagian">
+      <h2><span class="titik-live"></span>Live CCTV</h2>
+      <a class="lihat" href="#cctv">Lihat Semua <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="geser" id="geser"></div>
+    <div class="titik-titik" id="titik"></div>
+
+    <div class="bagian">
+      <h2><span class="ikon-bagian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg></span>Daftar Kamera</h2>
+      <a class="lihat" href="#cctv">Lihat Semua <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="daftar" id="daftar-beranda"></div>
+
+    <div class="pintasan">
+      <a class="info" href="#tentang">
+        <span class="bulat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7.5v.01"/></svg></span>
+        <span class="teks"><b>Informasi Tambahan</b><small>Peta Lokasi • Sumber Data</small></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="prakiraan" href="#cuaca">
+        <span class="ik" id="b-ik2"></span>
+        <span class="teks"><b>Prakiraan Cuaca</b></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CCTV ======================= -->
+<section class="halaman" id="hal-cctv" data-urut="1">
+  <div class="judul-hal">
+    <div><h1>CCTV</h1><p id="ringkas-kam">—</p></div>
+    <button class="tombol kaca" type="button" id="t-thumb">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      <span>Perbarui</span>
+    </button>
+  </div>
+  <div class="isi">
+    <div class="kisi" id="kisi"></div>
+    <a class="tombol kaca" href="#pengaturan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Tambah atau ubah kamera
+    </a>
+    <p class="catatan" id="info-web" hidden>Video hanya bisa diputar di aplikasi GeBlacks (APK).</p>
+  </div>
+</section>
+
+<!-- ======================= CUACA ======================= -->
+<section class="halaman" id="hal-cuaca" data-urut="2">
+  <div class="judul-hal"><div><h1>Cuaca</h1><p>Pusat Kota Purworejo</p></div></div>
+  <div class="isi">
+    <div class="besar">
+      <div class="atas">
+        <span class="ik" id="c-ik"></span>
+        <div><div class="suhu" id="c-suhu">--°</div><div class="ket" id="c-ket">Memuat cuaca…</div></div>
       </div>
       <div class="detail">
         <div><small>Terasa</small><b id="c-terasa">--</b></div>
@@ -151,32 +400,105 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direct
     </div>
     <p class="catatan" id="c-update"></p>
 
-    <h2>24 jam ke depan</h2>
+    <div class="bagian"><h2>24 Jam ke Depan</h2></div>
     <div class="perjam" id="perjam"></div>
 
-    <h2>7 hari ke depan</h2>
-    <div class="card harian" id="harian"></div>
+    <div class="bagian"><h2>7 Hari ke Depan</h2></div>
+    <div class="harian" id="harian"></div>
 
-    <h2>Dari BMKG</h2>
+    <div class="bagian"><h2>Dari BMKG</h2></div>
     <div class="tautan">
       <a href="https://sidarma.bmkg.go.id/">Radar SIDARMA</a>
       <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca">Prakiraan</a>
       <a href="https://nowcasting.bmkg.go.id/">Peringatan dini</a>
     </div>
-    <button class="btn ghost" id="t-muat">Muat ulang cuaca</button>
-    <p class="catatan">Data cuaca dari Open-Meteo, gratis tanpa kunci API.</p>
-  </section>
-</main>
+    <button class="tombol kaca" type="button" id="t-muat">Muat ulang cuaca</button>
+  </div>
+</section>
 
-<nav>
-  <button class="aktif" data-tab="cctv">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg>
-    CCTV
-  </button>
-  <button data-tab="cuaca">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg>
-    Cuaca
-  </button>
+<!-- ======================= TENTANG ======================= -->
+<section class="halaman" id="hal-tentang" data-urut="3">
+  <div class="judul-hal"><div><h1>Tentang</h1><p>Informasi aplikasi</p></div></div>
+  <div class="isi">
+    <div class="kartu profil">
+      <svg class="lambang" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#gLambang)"/>
+        <path d="M32 12 v5 M28 20 q4 -5 8 0 z M28.5 20 h7 l1 9 h-9 z M27 29 h10 v3 h-10 z M28 32 l-2 14 h12 l-2 -14 z M23 46 h18 v4 h-18 z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M12 52 q10 -6 20 0 t20 0" stroke="#7ff0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div><b>GeBlacks</b><small>Pantau Purworejo · versi 1.0</small></div>
+    </div>
+    <div class="kartu">
+      <h3>Tentang aplikasi</h3>
+      <p>GeBlacks menampilkan siaran langsung CCTV di sekitar Purworejo dan cuaca pusat kota dalam satu aplikasi. Gambar kecil tiap kamera diperbarui otomatis setiap aplikasi dibuka.</p>
+    </div>
+    <div class="kartu menu-list">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Alun-alun+Purworejo">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>Peta lokasi Purworejo</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#cuaca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg>
+        <span>Prakiraan cuaca</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#pengaturan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg>
+        <span>Kelola kamera CCTV</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="kartu">
+      <h3>Sumber data</h3>
+      <p>Cuaca: Open-Meteo (gratis, tanpa kunci API). Radar dan peringatan dini: BMKG. Video CCTV: link m3u8 yang kamu tambahkan sendiri.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PENGATURAN (lembar bawah) ======================= -->
+<div class="latar-lembar" id="latar-lembar"></div>
+<div class="lembar" id="lembar" role="dialog" aria-label="Kelola kamera">
+  <div class="pegangan"></div>
+  <header>
+    <h2>Kelola Kamera</h2>
+    <button class="tombol-bulat" type="button" id="t-tutup" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="kartu atur" id="atur"></div>
+  <div class="kartu">
+    <form class="form" id="form">
+      <h3 id="judul-form" style="margin:0">Tambah kamera</h3>
+      <label for="in-nama">Nama kamera
+        <input id="in-nama" placeholder="Contoh: Bagelen" required>
+      </label>
+      <label for="in-link">Link m3u8
+        <input id="in-link" type="url" placeholder="https://.../index.m3u8" required>
+      </label>
+      <div class="baris-tombol">
+        <button class="tombol" type="submit" id="t-simpan">Simpan kamera</button>
+        <button class="tombol kaca" type="button" id="t-batal" hidden>Batal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= NAVIGASI ======================= -->
+<nav id="nav">
+  <span class="pil"></span>
+  <a href="#beranda" data-hal="beranda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Beranda
+  </a>
+  <a href="#cctv" data-hal="cctv">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>CCTV
+  </a>
+  <a href="#cuaca" data-hal="cuaca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 4 4 0 0 1 18 19z"/><path d="M9 4.5l.5 1.5M5 6.5l1 1"/></svg>Cuaca
+  </a>
+  <a href="#tentang" data-hal="tentang">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Tentang
+  </a>
 </nav>
 
 <script>
@@ -187,54 +509,65 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direct
    Hapus tanda // di depan baris supaya aktif.
    ========================================================== */
 const KAMERA_AWAL = [
-  // { nama: "Alun-alun Purworejo", link: "https://contoh.com/alunalun/index.m3u8" },
-  // { nama: "Simpang Kutoarjo",    link: "https://contoh.com/kutoarjo/index.m3u8" },
+  // { nama: "Bagelen",            link: "https://contoh.com/bagelen/index.m3u8" },
+  // { nama: "Arah Masjid Agung",  link: "https://contoh.com/masjid/index.m3u8" },
 ];
 
 /* Titik cuaca: pusat kota Purworejo */
 const LOKASI = { lat: -7.7133, lon: 110.0089 };
 
-/* ---------------- Penyimpanan kamera ---------------- */
+/* ================= Data kamera ================= */
 const KUNCI = "geblacks-kamera";
 let kamera = [];
 try { const d = JSON.parse(localStorage.getItem(KUNCI)); if (Array.isArray(d)) kamera = d; } catch (e) {}
 KAMERA_AWAL.forEach(k => { if (!kamera.some(x => x.link === k.link)) kamera.push(k); });
 function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(kamera)); } catch (e) {} }
 
-/* ---------------- Jam ---------------- */
-function tikJam() {
-  document.getElementById("jam").textContent =
-    new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) + " WIB";
-}
-tikJam(); setInterval(tikJam, 10000);
-
-/* ---------------- Pindah menu ---------------- */
-let cuacaSudah = false;
-document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("aktif", x === b));
-  document.getElementById("tab-cctv").hidden = b.dataset.tab !== "cctv";
-  document.getElementById("tab-cuaca").hidden = b.dataset.tab !== "cuaca";
-  if (b.dataset.tab === "cuaca" && !cuacaSudah) muatCuaca();
-}));
-
-/* ---------------- Daftar kamera ---------------- */
-const ikonKamera = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const IKON_KAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg>';
+const IKON_MAIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const IKON_PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const IKON_PENUH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 
 function putar(k) {
-  if (window.Android && Android.putar) {
-    Android.putar(k.nama, k.link);
-  } else {
-    const info = document.getElementById("info");
-    info.hidden = false;
-    info.textContent = "Video hanya bisa diputar di aplikasi GeBlacks (APK).";
-  }
+  if (window.Android && Android.putar) Android.putar(k.nama, k.link);
+  else { document.getElementById("info-web").hidden = false; location.hash = "cctv"; }
 }
 
-/* ---------------- Thumbnail ----------------
-   Tiap kamera punya id dari link-nya. Gambar disimpan aplikasi di /thumbs/<id>.jpg */
+/* ================= Pindah halaman (dengan transisi) ================= */
+const HAL = ["beranda", "cctv", "cuaca", "tentang"];
+let halSekarang = null;
+
+function tampilkan(nama) {
+  if (!HAL.includes(nama)) nama = "beranda";
+  const i = HAL.indexOf(nama);
+  document.querySelectorAll(".halaman").forEach(h => {
+    const u = +h.dataset.urut;
+    h.classList.toggle("aktif", u === i);
+    h.classList.toggle("kiri", u < i);
+  });
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("aktif", a.dataset.hal === nama));
+  document.getElementById("nav").style.setProperty("--i", i);
+  halSekarang = nama;
+}
+
+function bukaLembar(buka) { document.body.classList.toggle("lembar-buka", buka); }
+
+function ikutiAlamat() {
+  const h = location.hash.slice(1);
+  if (h === "pengaturan") { if (!halSekarang) tampilkan("beranda"); bukaLembar(true); return; }
+  bukaLembar(false);
+  tampilkan(h || "beranda");
+}
+window.addEventListener("hashchange", ikutiAlamat);
+function tutupLembar() { if (location.hash === "#pengaturan") history.back(); else bukaLembar(false); }
+document.getElementById("t-tutup").addEventListener("click", tutupLembar);
+document.getElementById("latar-lembar").addEventListener("click", tutupLembar);
+
+/* ================= Thumbnail ================= */
 const KUNCI_THUMB = "geblacks-thumb";
-let thumb = {};          // id -> waktu (ms) gambar terakhir berhasil diambil
-let statusThumb = {};    // id -> "memuat" | "mati"
+let thumb = {};        // id -> waktu (ms) gambar terakhir
+let statusThumb = {};  // id -> "memuat" | "mati"
 let terakhirPerbarui = 0;
 try { thumb = JSON.parse(localStorage.getItem(KUNCI_THUMB)) || {}; } catch (e) {}
 const bisaThumb = !!(window.Android && Android.perbaruiThumbnail);
@@ -246,50 +579,57 @@ function idKamera(link) {
 }
 const jamDari = ms => new Date(ms).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
 
-function isiKotak(kotak, k) {
-  const id = idKamera(k.link), st = statusThumb[id], w = thumb[id];
-  kotak.classList.toggle("memuat", st === "memuat");
-  kotak.classList.toggle("mati", st === "mati");
-  const g = kotak.querySelector(".gambar");
-  let img = g.querySelector("img");
-  if (w) {
-    if (!img) { img = document.createElement("img"); img.alt = ""; g.appendChild(img); }
-    const src = "/thumbs/" + id + ".jpg?t=" + w;
-    if (img.getAttribute("src") !== src) img.src = src;
-  }
-  let teks = "";
-  if (st === "memuat") teks = "Memperbarui…";
-  else if (st === "mati") teks = "Tidak tersedia";
-  else if (w) teks = jamDari(w);
-  const label = g.querySelector(".waktu");
-  label.hidden = !teks;
-  label.querySelector("span").textContent = teks;
+function infoStatus(id) {
+  const st = statusThumb[id];
+  if (st === "memuat") return { kelas: "cek", teks: "Memeriksa…", lencana: "CEK" };
+  if (st === "mati") return { kelas: "off", teks: "Offline", lencana: "OFFLINE" };
+  if (thumb[id]) return { kelas: "on", teks: "Online", lencana: "LIVE", jam: jamDari(thumb[id]) };
+  return { kelas: "", teks: "Belum dicek", lencana: "CCTV" };
+}
+
+/* Perbarui gambar & status semua elemen milik satu kamera, tanpa menggambar ulang */
+function segarkan(id) {
+  const s = infoStatus(id);
+  document.querySelectorAll('[data-id="' + id + '"]').forEach(el => {
+    const th = el.querySelector(".th");
+    if (th && thumb[id]) {
+      let img = th.querySelector("img");
+      if (!img) { img = document.createElement("img"); img.alt = ""; th.appendChild(img); }
+      const src = "/thumbs/" + id + ".jpg?t=" + thumb[id];
+      if (img.getAttribute("src") !== src) img.src = src;
+      const ks = th.querySelector(".kosong-th"); if (ks) ks.remove();
+    }
+    const st = el.querySelector(".status");
+    if (st) {
+      st.className = "status " + s.kelas;
+      st.innerHTML = "<i></i>" + s.teks + (s.jam ? " <small>· " + s.jam + "</small>" : "");
+    }
+    const lc = el.querySelector(".lencana");
+    if (lc) { lc.className = "lencana " + s.kelas; lc.lastChild.textContent = s.lencana; }
+  });
 }
 
 function perbaruiThumbnail(daftar) {
   if (!bisaThumb || !daftar.length) return;
-  daftar.forEach(k => { statusThumb[idKamera(k.link)] = "memuat"; });
-  gambarKotak();
+  daftar.forEach(k => { statusThumb[idKamera(k.link)] = "memuat"; segarkan(idKamera(k.link)); });
   tombolThumb(true);
   Android.perbaruiThumbnail(JSON.stringify(daftar.map(k => ({ id: idKamera(k.link), link: k.link }))));
 }
 function perbaruiSemua() { terakhirPerbarui = Date.now(); perbaruiThumbnail(kamera); }
 
-// dipanggil aplikasi setiap satu kamera selesai
 window.thumbSelesai = function (id, status) {
   if (status === "ok") {
     thumb[id] = Date.now(); delete statusThumb[id];
     try { localStorage.setItem(KUNCI_THUMB, JSON.stringify(thumb)); } catch (e) {}
   } else if (status === "gagal") statusThumb[id] = "mati";
-  else delete statusThumb[id]; // batal: gambar lama tetap
-  gambarKotak();
+  else delete statusThumb[id];
+  segarkan(id);
   if (!Object.values(statusThumb).includes("memuat")) tombolThumb(false);
+  ringkasan();
 };
-// dipanggil aplikasi saat kamu kembali ke GeBlacks
 window.saatKembali = function () {
   if (Date.now() - terakhirPerbarui > 5 * 60 * 1000) perbaruiSemua();
 };
-
 function tombolThumb(jalan) {
   const t = document.getElementById("t-thumb");
   t.classList.toggle("berputar", jalan);
@@ -298,53 +638,90 @@ function tombolThumb(jalan) {
 document.getElementById("t-thumb").addEventListener("click", perbaruiSemua);
 document.getElementById("t-thumb").hidden = !bisaThumb;
 
-function gambarKotak() {
-  document.querySelectorAll("#kamera .kam").forEach((kotak, i) => { if (kamera[i]) isiKotak(kotak, kamera[i]); });
+function ringkasan() {
+  const on = kamera.filter(k => infoStatus(idKamera(k.link)).kelas === "on").length;
+  document.getElementById("ringkas-kam").textContent = kamera.length
+    ? kamera.length + " kamera · " + on + " online" : "Belum ada kamera";
 }
+
+/* ================= Gambar semua daftar kamera ================= */
+function thumbAwal() { return '<span class="kosong-th">' + IKON_KAM + '</span>'; }
 
 function gambar() {
-  const grid = document.getElementById("kamera");
-  const atur = document.getElementById("atur");
-  grid.innerHTML = ""; atur.innerHTML = "";
-  if (!kamera.length) {
-    grid.innerHTML = '<p class="kosong" style="grid-column:1/-1">Belum ada kamera. Isi nama dan link m3u8 di form bawah, lalu tekan <b>Simpan kamera</b>.</p>';
-    atur.innerHTML = '<p class="kosong">Kamera yang kamu tambahkan akan muncul di sini.</p>';
-    return;
-  }
-  kamera.forEach((k, i) => {
-    const b = document.createElement("button");
-    b.className = "kam"; b.type = "button";
-    b.innerHTML = '<span class="gambar">' + ikonKamera + '<span class="waktu" hidden><i></i><span></span></span></span><b></b>';
-    b.querySelector("b").textContent = k.nama;
-    b.addEventListener("click", () => putar(k));
-    isiKotak(b, k);
-    grid.appendChild(b);
+  const geser = document.getElementById("geser"), titik = document.getElementById("titik");
+  const daftarB = document.getElementById("daftar-beranda"), kisi = document.getElementById("kisi");
 
-    const r = document.createElement("div");
-    r.innerHTML = '<span class="nm"><b></b><small></small></span><button type="button">Ubah</button><button type="button">Hapus</button>';
-    r.querySelector("b").textContent = k.nama;
-    r.querySelector("small").textContent = k.link;
-    const [tUbah, tHapus] = r.querySelectorAll("button");
-    tUbah.addEventListener("click", () => mulaiUbah(i));
-    tHapus.addEventListener("click", () => {
-      if (tHapus.classList.contains("yakin")) { kamera.splice(i, 1); simpan(); resetForm(); gambar(); }
-      else { tHapus.classList.add("yakin"); tHapus.textContent = "Yakin hapus?"; }
-    });
-    atur.appendChild(r);
-  });
+  if (!kamera.length) {
+    const kosong = '<p class="kosong">Belum ada kamera. Ketuk <b>Tambah kamera</b> untuk memasukkan link m3u8 pertamamu.<br><br><a class="tombol" href="#pengaturan">Tambah kamera</a></p>';
+    geser.innerHTML = kosong; titik.innerHTML = ""; daftarB.innerHTML = ""; kisi.innerHTML = kosong.replace('class="kosong"', 'class="kosong" style="grid-column:1/-1"');
+  } else {
+    geser.innerHTML = kamera.map((k, i) =>
+      '<button class="slide" type="button" data-i="' + i + '" data-id="' + idKamera(k.link) + '">' +
+        '<span class="th">' + thumbAwal() + '</span>' +
+        '<span class="lencana"><i></i>CCTV</span>' +
+        '<span class="layar-penuh">' + IKON_PENUH + '</span>' +
+        '<span class="tempat">' + IKON_PIN + '<span>' + esc(k.nama) + '</span></span>' +
+        '<span class="tonton">' + IKON_MAIN + 'Tonton</span>' +
+      '</button>').join("");
+    titik.innerHTML = kamera.length > 1 ? kamera.map((k, i) => '<button type="button" aria-label="Kamera ' + (i + 1) + '" data-i="' + i + '"></button>').join("") : "";
+
+    const baris = (k, i) =>
+      '<button class="baris-kam" type="button" data-i="' + i + '" data-id="' + idKamera(k.link) + '">' +
+        '<span class="th">' + IKON_KAM + '</span>' +
+        '<span class="nm"><b>' + esc(k.nama) + '</b><span class="status"></span></span>' +
+        '<span class="main-btn">' + IKON_MAIN + '</span>' +
+      '</button>';
+    daftarB.innerHTML = kamera.slice(0, 4).map(baris).join("");
+
+    kisi.innerHTML = kamera.map((k, i) =>
+      '<button class="kotak" type="button" data-i="' + i + '" data-id="' + idKamera(k.link) + '">' +
+        '<span class="th">' + IKON_KAM + '</span>' +
+        '<span class="nm"><b>' + esc(k.nama) + '</b><span class="status"></span></span>' +
+      '</button>').join("");
+  }
+  document.querySelectorAll("[data-id][data-i]").forEach(el => el.addEventListener("click", () => putar(kamera[+el.dataset.i])));
+  document.querySelectorAll("#titik button").forEach(b => b.addEventListener("click", () => keSlide(+b.dataset.i)));
+  kamera.forEach(k => segarkan(idKamera(k.link)));
+  tandaiTitik(); ringkasan(); gambarAtur();
 }
 
-/* ---------------- Form tambah / ubah ---------------- */
+/* Carousel: titik penanda & geser otomatis */
+const geserEl = document.getElementById("geser");
+let disentuh = 0;
+function slideAktif() { return Math.round(geserEl.scrollLeft / (geserEl.clientWidth + 12)); }
+function keSlide(i) { geserEl.scrollTo({ left: i * (geserEl.clientWidth + 12), behavior: "smooth" }); }
+function tandaiTitik() { const a = slideAktif(); document.querySelectorAll("#titik button").forEach((b, i) => b.classList.toggle("aktif", i === a)); }
+geserEl.addEventListener("scroll", () => requestAnimationFrame(tandaiTitik), { passive: true });
+geserEl.addEventListener("touchstart", () => { disentuh = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (kamera.length < 2 || halSekarang !== "beranda" || Date.now() - disentuh < 12000) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  keSlide((slideAktif() + 1) % kamera.length);
+}, 6000);
+
+/* ================= Kelola kamera ================= */
+function gambarAtur() {
+  const atur = document.getElementById("atur");
+  if (!kamera.length) { atur.innerHTML = '<p class="catatan">Kamera yang kamu tambahkan akan muncul di sini.</p>'; return; }
+  atur.innerHTML = kamera.map((k, i) =>
+    '<div><span class="nm"><b>' + esc(k.nama) + '</b><small>' + esc(k.link) + '</small></span>' +
+    '<button type="button" data-ubah="' + i + '">Ubah</button><button type="button" data-hapus="' + i + '">Hapus</button></div>').join("");
+  atur.querySelectorAll("[data-ubah]").forEach(b => b.addEventListener("click", () => mulaiUbah(+b.dataset.ubah)));
+  atur.querySelectorAll("[data-hapus]").forEach(b => b.addEventListener("click", () => {
+    if (b.classList.contains("yakin")) { kamera.splice(+b.dataset.hapus, 1); simpan(); resetForm(); gambar(); }
+    else { b.classList.add("yakin"); b.textContent = "Yakin hapus?"; }
+  }));
+}
+
 const form = document.getElementById("form");
-const inNama = document.getElementById("in-nama");
-const inLink = document.getElementById("in-link");
+const inNama = document.getElementById("in-nama"), inLink = document.getElementById("in-link");
 let ubah = -1;
 function mulaiUbah(i) {
   ubah = i; inNama.value = kamera[i].nama; inLink.value = kamera[i].link;
   document.getElementById("judul-form").textContent = "Ubah kamera";
   document.getElementById("t-simpan").textContent = "Simpan perubahan";
   document.getElementById("t-batal").hidden = false;
-  form.scrollIntoView({ behavior: "smooth" });
+  form.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function resetForm() {
   ubah = -1; form.reset();
@@ -359,21 +736,35 @@ form.addEventListener("submit", e => {
   if (!k.nama || !k.link) return;
   if (ubah >= 0) kamera[ubah] = k; else kamera.push(k);
   simpan(); resetForm(); gambar();
-  perbaruiThumbnail([k]); // langsung ambil gambar kamera baru
+  perbaruiThumbnail([k]);
 });
 
-/* ---------------- Cuaca ---------------- */
-const KODE = {
-  0:["☀️","Cerah"],1:["🌤️","Cerah berawan"],2:["⛅","Berawan sebagian"],3:["☁️","Berawan"],
-  45:["🌫️","Berkabut"],48:["🌫️","Kabut tebal"],
-  51:["🌦️","Gerimis ringan"],53:["🌦️","Gerimis"],55:["🌦️","Gerimis lebat"],
-  61:["🌧️","Hujan ringan"],63:["🌧️","Hujan sedang"],65:["🌧️","Hujan lebat"],
-  80:["🌦️","Hujan lokal ringan"],81:["🌧️","Hujan lokal"],82:["⛈️","Hujan sangat lebat"],
-  95:["⛈️","Hujan petir"],96:["⛈️","Hujan petir + es"],99:["⛈️","Hujan petir + es"]
+/* ================= Cuaca ================= */
+const KET = {
+  0:"Cerah",1:"Cerah berawan",2:"Berawan sebagian",3:"Berawan",45:"Berkabut",48:"Kabut tebal",
+  51:"Gerimis ringan",53:"Gerimis",55:"Gerimis lebat",56:"Gerimis",57:"Gerimis",
+  61:"Hujan ringan",63:"Hujan sedang",65:"Hujan lebat",66:"Hujan",67:"Hujan lebat",
+  80:"Hujan lokal ringan",81:"Hujan lokal",82:"Hujan sangat lebat",95:"Hujan petir",96:"Hujan petir",99:"Hujan petir"
 };
-const kode = c => KODE[c] || ["☁️","Berawan"];
-const ikon = (c, siang) => (!siang && c <= 1) ? "🌙" : kode(c)[0];
+const ket = c => KET[c] || "Berawan";
 
+/* Ikon cuaca bergaya 3D sederhana */
+function ikonCuaca(c, siang = 1) {
+  const awan = (x, y, s, g) => '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M10 40h34a11 11 0 0 0 1-22 15 15 0 0 0-28-3A12 12 0 0 0 10 40z" fill="url(#' + (g || "gAwan") + ')"/>';
+  const matahari = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#gMatahari)"/>';
+  const bulan = '<path d="M36 8a17 17 0 1 0 18 24A14 14 0 0 1 36 8z" fill="#ffe08a"/>';
+  let isi;
+  if (c <= 1) isi = siang ? matahari(32, 32, 17) + (c === 1 ? awan(14, 26, .8) : "") : bulan + (c === 1 ? awan(14, 28, .75) : "");
+  else if (c === 2) isi = (siang ? matahari(24, 22, 14) : '<g transform="translate(-10 -6) scale(.8)">' + bulan + '</g>') + awan(8, 18, 1);
+  else if (c === 3 || c === 45 || c === 48) isi = awan(18, 6, .8, "gAwanGelap") + awan(4, 16, 1);
+  else if (c >= 95) isi = awan(4, 6, 1, "gAwanGelap") + '<path d="M34 42l-7 11h6l-3 9 10-13h-6l4-7z" fill="#ffd23f"/>';
+  else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) isi = (siang && c === 80 ? matahari(22, 18, 11) : "") + awan(4, 4, 1, c >= 63 ? "gAwanGelap" : "gAwan") +
+    '<path d="M20 50l-3 7M32 50l-3 7M44 50l-3 7" stroke="#5aa9ff" stroke-width="3.5" stroke-linecap="round"/>';
+  else isi = awan(4, 12, 1);
+  return '<svg viewBox="0 0 64 64" width="100%" height="100%">' + isi + '</svg>';
+}
+
+let cuacaSudah = false;
 async function muatCuaca() {
   const $ = id => document.getElementById(id);
   $("c-ket").textContent = "Memuat cuaca…";
@@ -386,9 +777,20 @@ async function muatCuaca() {
     const r = await fetch(url);
     if (!r.ok) throw new Error(r.status);
     const d = await r.json(), c = d.current;
-    $("c-ikon").textContent = ikon(c.weather_code, c.is_day);
+    const ik = ikonCuaca(c.weather_code, c.is_day);
+
+    // Beranda
+    $("b-ik").innerHTML = ik; $("b-ik2").innerHTML = ik;
+    $("b-suhu").textContent = Math.round(c.temperature_2m);
+    $("b-ket").textContent = ket(c.weather_code);
+    $("b-lembap").innerHTML = c.relative_humidity_2m + "<em>%</em>";
+    $("b-angin").innerHTML = Math.round(c.wind_speed_10m) + "<em>km/jam</em>";
+    $("b-terasa").innerHTML = Math.round(c.apparent_temperature) + "<em>°C</em>";
+
+    // Halaman cuaca
+    $("c-ik").innerHTML = ik;
     $("c-suhu").textContent = Math.round(c.temperature_2m) + "°";
-    $("c-ket").textContent = kode(c.weather_code)[1];
+    $("c-ket").textContent = ket(c.weather_code);
     $("c-terasa").textContent = Math.round(c.apparent_temperature) + "°";
     $("c-lembap").textContent = c.relative_humidity_2m + "%";
     $("c-angin").textContent = Math.round(c.wind_speed_10m) + " km/j";
@@ -396,35 +798,34 @@ async function muatCuaca() {
     $("c-update").textContent = "Diperbarui pukul " + c.time.slice(11, 16) + " WIB · otomatis tiap 15 menit";
 
     let m = d.hourly.time.findIndex(t => t.slice(0, 13) === c.time.slice(0, 13)); if (m < 0) m = 0;
-    const pj = $("perjam"); pj.innerHTML = "";
+    let pj = "";
     for (let i = m; i < Math.min(m + 24, d.hourly.time.length); i++) {
-      const el = document.createElement("div");
-      el.innerHTML = "<small>" + (i === m ? "Kini" : d.hourly.time[i].slice(11, 16)) + "</small><span>" +
-        ikon(d.hourly.weather_code[i], d.hourly.is_day[i]) + "</span><b>" + Math.round(d.hourly.temperature_2m[i]) +
-        "°</b><em>💧" + (d.hourly.precipitation_probability[i] ?? "-") + "%</em>";
-      pj.appendChild(el);
+      pj += '<div class="' + (i === m ? "kini" : "") + '"><small>' + (i === m ? "Kini" : d.hourly.time[i].slice(11, 16)) +
+        '</small><span class="ik">' + ikonCuaca(d.hourly.weather_code[i], d.hourly.is_day[i]) + '</span><b>' +
+        Math.round(d.hourly.temperature_2m[i]) + '°</b><em>' + (d.hourly.precipitation_probability[i] ?? "-") + '%</em></div>';
     }
+    $("perjam").innerHTML = pj;
 
-    const hr = $("harian"); hr.innerHTML = "";
-    d.daily.time.forEach((t, i) => {
+    $("harian").innerHTML = d.daily.time.map((t, i) => {
       const nama = i === 0 ? "Hari ini" :
         new Date(t + "T12:00:00+07:00").toLocaleDateString("id-ID", { weekday: "short", day: "numeric", timeZone: "Asia/Jakarta" });
-      const el = document.createElement("div");
-      el.innerHTML = '<span class="h">' + nama + '</span><span style="font-size:22px">' + kode(d.daily.weather_code[i])[0] +
-        '</span><span class="p">' + kode(d.daily.weather_code[i])[1] + " · 💧" + (d.daily.precipitation_probability_max[i] ?? "-") + "%" +
-        '</span><span class="r">' + Math.round(d.daily.temperature_2m_min[i]) + "° / " + Math.round(d.daily.temperature_2m_max[i]) + "°</span>";
-      hr.appendChild(el);
-    });
+      return '<div><span class="h">' + nama + '</span><span class="ik">' + ikonCuaca(d.daily.weather_code[i], 1) +
+        '</span><span class="p">' + ket(d.daily.weather_code[i]) + ' · ' + (d.daily.precipitation_probability_max[i] ?? "-") + '%</span>' +
+        '<span class="r">' + Math.round(d.daily.temperature_2m_max[i]) + '° <span>' + Math.round(d.daily.temperature_2m_min[i]) + '°</span></span></div>';
+    }).join("");
     cuacaSudah = true;
   } catch (e) {
-    $("c-ikon").textContent = "⚠️";
+    $("b-ket").textContent = "Gagal memuat";
     $("c-ket").textContent = "Cuaca gagal dimuat. Cek internet, lalu tekan Muat ulang cuaca.";
   }
 }
 document.getElementById("t-muat").addEventListener("click", muatCuaca);
-setInterval(() => { if (cuacaSudah) muatCuaca(); }, 15 * 60 * 1000);
+setInterval(muatCuaca, 15 * 60 * 1000);
 
+/* ================= Mulai ================= */
+ikutiAlamat();
 gambar();
+muatCuaca();
 perbaruiSemua(); // ambil thumbnail terbaru setiap aplikasi dibuka
 </script>
 </body>
