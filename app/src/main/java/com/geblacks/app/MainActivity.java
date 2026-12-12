@@ -108,6 +108,18 @@ public class MainActivity extends Activity {
             startActivity(i);
         }
 
+        /** Membuka halaman BMKG (radar, prakiraan) di dalam aplikasi. */
+        @JavascriptInterface
+        public void radar(String judul, String url) {
+            Uri u = Uri.parse(url);
+            String h = u.getHost() == null ? "" : u.getHost();
+            if (!"https".equals(u.getScheme()) || !h.endsWith("bmkg.go.id")) return; // hanya situs BMKG
+            Intent i = new Intent(MainActivity.this, RadarActivity.class);
+            i.putExtra("judul", judul);
+            i.putExtra("url", url);
+            startActivity(i);
+        }
+
         /** json: [{"id":"k123","link":"https://..."}, ...] */
         @JavascriptInterface
         public void perbaruiThumbnail(String json) {
