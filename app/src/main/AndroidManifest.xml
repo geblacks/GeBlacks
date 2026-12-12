@@ -29,6 +29,14 @@
             android:name=".PlayerActivity"
             android:exported="false"
             android:theme="@style/Tema.Pemutar"
+            android:screenOrientation="fullSensor"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" />
+
+        <activity
+            android:name=".MonitorActivity"
+            android:exported="false"
+            android:theme="@style/Tema.Pemutar"
+            android:screenOrientation="fullSensor"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" />
     </application>
 </manifest>
