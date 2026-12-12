@@ -189,6 +189,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .harian .r span{color:var(--muted);font-weight:500}
 .tautan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tautan a{padding:14px 8px;border-radius:16px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:center;font-weight:700;font-size:13px;color:#9cc2ff}
+.kartu-radar{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:linear-gradient(120deg,#2f7bf5,#1a4fcf);box-shadow:0 10px 24px rgba(37,99,235,.3);transition:transform .2s}
+.kartu-radar:active{transform:scale(.98)}
+.kartu-radar .ikon-radar{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.kartu-radar .ikon-radar svg{width:26px;height:26px}
+.kartu-radar .teks{flex:1;min-width:0}
+.kartu-radar b{display:block;font-size:17px}
+.kartu-radar small{display:block;font-size:12px;color:#d6e4ff;margin-top:2px}
+.kartu-radar .chev{width:18px;height:18px;flex:none}
 .catatan{font-size:12px;color:var(--muted);margin:0}
 
 /* ---------- Tentang ---------- */
@@ -211,6 +219,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   padding:10px 16px 28px;transform:translateY(105%);transition:transform var(--cepat);display:flex;flex-direction:column;gap:14px}
 .lembar-buka .latar-lembar{opacity:1;visibility:visible;transition:opacity var(--cepat),visibility 0s}
 .lembar-buka .lembar{transform:none}
+.isi-admin{display:flex;flex-direction:column;gap:14px}
+.galat{margin:0;color:#ff7b7b;font-size:13px;font-weight:600}
+.tag{font-style:normal;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(52,209,122,.16);color:var(--ok);margin-left:6px;vertical-align:middle}
+.tag.uji{background:rgba(245,197,66,.16);color:var(--warn)}
+.kode{width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:#07101f;color:#cfe0ff;font:12px ui-monospace,monospace;resize:vertical}
+.banner{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35)}
+.banner b{color:var(--warn);font-size:15px}
+.banner span{color:#d9c88f;font-size:13px;line-height:1.4}
+.banner .baris-tombol{margin-top:6px}
+.pesan-gh{margin:0;padding:12px 14px;border-radius:14px;background:rgba(52,209,122,.1);border:1px solid rgba(52,209,122,.3);color:var(--ok);font-size:13px;font-weight:600;line-height:1.4}
+.pesan-gh.galat{background:rgba(255,91,91,.1);border-color:rgba(255,91,91,.3);color:#ff8a8a}
+.baris-atur{position:relative;background:transparent;transition:transform .15s,background .15s}
+.baris-atur.diseret{transition:none;z-index:3;background:#1a2f58;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.pegang{width:34px;height:40px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;flex:none;margin-left:-6px}
+.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--fg);flex:none;padding:0!important}
+.ib svg{width:16px;height:16px}
+.ib.yakin{background:var(--live);color:#fff}
+.atur{gap:0}
+
 .pegangan{width:44px;height:5px;border-radius:9px;background:#33435f;margin:0 auto 4px}
 .lembar header{display:flex;align-items:center;justify-content:space-between}
 .lembar h2{margin:0;font-size:20px}
@@ -313,7 +340,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
           <p>CCTV &amp; Cuaca dalam Satu Aplikasi</p>
         </div>
       </div>
-      <a class="tombol-bulat" href="#pengaturan" aria-label="Pengaturan kamera">
+      <a class="tombol-bulat" href="#pengaturan" aria-label="Admin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </a>
     </div>
@@ -351,9 +378,9 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     <div class="daftar" id="daftar-beranda"></div>
 
     <div class="pintasan">
-      <a class="info" href="#tentang">
-        <span class="bulat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7.5v.01"/></svg></span>
-        <span class="teks"><b>Informasi Tambahan</b><small>Peta Lokasi • Sumber Data</small></span>
+      <a class="info" href="https://sidarma.bmkg.go.id/" data-radar="Radar SIDARMA">
+        <span class="bulat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12l5.5-5.5"/></svg></span>
+        <span class="teks"><b>Radar Cuaca</b><small>SIDARMA BMKG</small></span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
       <a class="prakiraan" href="#cuaca">
@@ -378,7 +405,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     <div class="kisi" id="kisi"></div>
     <a class="tombol kaca" href="#pengaturan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-      Tambah atau ubah kamera
+      Admin kamera
     </a>
     <p class="catatan" id="info-web" hidden>Video hanya bisa diputar di aplikasi GeBlacks (APK).</p>
   </div>
@@ -409,10 +436,15 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     <div class="harian" id="harian"></div>
 
     <div class="bagian"><h2>Dari BMKG</h2></div>
+    <a class="kartu-radar" href="https://sidarma.bmkg.go.id/" data-radar="Radar SIDARMA">
+      <span class="ikon-radar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></span>
+      <span class="teks"><b>Radar Cuaca</b><small>SIDARMA BMKG · pantau awan hujan</small></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
     <div class="tautan">
-      <a href="https://sidarma.bmkg.go.id/">Radar SIDARMA</a>
-      <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca">Prakiraan</a>
-      <a href="https://nowcasting.bmkg.go.id/">Peringatan dini</a>
+      <a href="https://sidarma.bmkg.go.id/" data-radar="Radar SIDARMA">Radar SIDARMA</a>
+      <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca" data-radar="Prakiraan BMKG">Prakiraan</a>
+      <a href="https://nowcasting.bmkg.go.id/" data-radar="Peringatan Dini">Peringatan dini</a>
     </div>
     <button class="tombol kaca" type="button" id="t-muat">Muat ulang cuaca</button>
   </div>
@@ -447,7 +479,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
       </a>
       <a href="#pengaturan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg>
-        <span>Kelola kamera CCTV</span>
+        <span>Admin kamera</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -462,29 +494,74 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 
 <!-- ======================= PENGATURAN (lembar bawah) ======================= -->
 <div class="latar-lembar" id="latar-lembar"></div>
-<div class="lembar" id="lembar" role="dialog" aria-label="Kelola kamera">
+<div class="lembar" id="lembar" role="dialog" aria-label="Admin">
   <div class="pegangan"></div>
   <header>
-    <h2>Kelola Kamera</h2>
+    <h2 id="judul-lembar">Masuk Admin</h2>
     <button class="tombol-bulat" type="button" id="t-tutup" aria-label="Tutup">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </header>
-  <div class="kartu atur" id="atur"></div>
-  <div class="kartu">
-    <form class="form" id="form">
-      <h3 id="judul-form" style="margin:0">Tambah kamera</h3>
-      <label for="in-nama">Nama kamera
-        <input id="in-nama" placeholder="Contoh: Bagelen" required>
+
+  <!-- Login admin -->
+  <div class="kartu" id="bag-login">
+    <form class="form" id="form-login" autocomplete="off">
+      <label for="in-sandi">Password admin
+        <input id="in-sandi" type="password" inputmode="numeric" autocomplete="off" required>
       </label>
-      <label for="in-link">Link m3u8
-        <input id="in-link" type="url" placeholder="https://.../index.m3u8" required>
-      </label>
-      <div class="baris-tombol">
-        <button class="tombol" type="submit" id="t-simpan">Simpan kamera</button>
-        <button class="tombol kaca" type="button" id="t-batal" hidden>Batal</button>
-      </div>
+      <p class="galat" id="galat-login" hidden></p>
+      <button class="tombol" type="submit">Masuk</button>
     </form>
+  </div>
+
+  <!-- Isi admin (tampil setelah login) -->
+  <div id="bag-admin" class="isi-admin" hidden>
+    <div class="banner" id="banner-draft" hidden>
+      <b>Perubahan belum disimpan ke GitHub</b>
+      <span>Pengguna lain belum melihatnya, dan perubahan hilang kalau aplikasi dihapus.</span>
+      <div class="baris-tombol">
+        <button class="tombol" type="button" id="t-gh-simpan">Simpan ke GitHub</button>
+        <button class="tombol kaca" type="button" id="t-gh-batal">Batalkan</button>
+      </div>
+    </div>
+    <p class="pesan-gh" id="pesan-gh" hidden></p>
+
+    <div class="kartu">
+      <h3 style="margin:0 0 4px">Daftar &amp; urutan kamera</h3>
+      <p class="catatan" style="margin-bottom:8px">Tahan ikon titik-titik di kiri lalu geser untuk mengubah urutan. 6 kamera teratas tampil di carousel Beranda.</p>
+      <div class="atur" id="atur"></div>
+    </div>
+
+    <div class="kartu">
+      <form class="form" id="form">
+        <h3 id="judul-form" style="margin:0">Tambah kamera</h3>
+        <label for="in-nama">Nama tempat
+          <input id="in-nama" placeholder="Contoh: Bagelen" required>
+        </label>
+        <label for="in-link">Link m3u8
+          <input id="in-link" type="url" placeholder="https://.../index.m3u8" required>
+        </label>
+        <div class="baris-tombol">
+          <button class="tombol" type="submit" id="t-simpan">Tambah kamera</button>
+          <button class="tombol kaca" type="button" id="t-tes">▶ Tes putar</button>
+          <button class="tombol kaca" type="button" id="t-batal" hidden>Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="kartu">
+      <h3 style="margin:0 0 6px">Sambungan GitHub</h3>
+      <p class="catatan" id="status-gh">Belum tersambung.</p>
+      <form class="form" id="form-token" autocomplete="off" style="margin-top:10px">
+        <label for="in-token">Token GitHub
+          <input id="in-token" type="password" autocomplete="off" placeholder="github_pat_...">
+        </label>
+        <button class="tombol" type="submit">Hubungkan</button>
+      </form>
+      <button class="tombol kaca" type="button" id="t-putus" hidden style="margin-top:10px">Putuskan sambungan</button>
+    </div>
+
+    <button class="tombol kaca" type="button" id="t-keluar">Keluar admin</button>
   </div>
 </div>
 
@@ -507,14 +584,29 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 
 <script>
 /* ==========================================================
-   ISI LINK CCTV KAMU DI SINI
-   Satu baris untuk satu kamera, formatnya:
-     { nama: "Nama Kamera", link: "https://.../index.m3u8" },
-   Hapus tanda // di depan baris supaya aktif.
+   DAFTAR BAWAAN
+   Dipakai kalau aplikasi belum bisa membaca cameras.json dari GitHub
+   (misalnya saat pertama dibuka tanpa internet). Daftar utama diubah
+   lewat panel Admin dan disimpan ke GitHub sebagai cameras.json.
    ========================================================== */
 const KAMERA_AWAL = [
-  // { nama: "Bagelen",            link: "https://contoh.com/bagelen/index.m3u8" },
-  // { nama: "Arah Masjid Agung",  link: "https://contoh.com/masjid/index.m3u8" },
+  { nama: "Romansa Purworejo", link: "https://lemasjo.purworejokab.go.id:8181/memfs/05bb146c-e098-4d91-b879-56379cbf9ea2.m3u8" },
+  { nama: "Buh Liwung", link: "https://lemasjo.purworejokab.go.id:8181/memfs/c29192c1-123c-4635-964a-b0339890097b.m3u8" },
+  { nama: "Jogo Boyo", link: "https://lemasjo.purworejokab.go.id:8181/memfs/ce661cdf-6ee6-4f10-a880-72263e06ed3b.m3u8" },
+  { nama: "Arta Tirta", link: "https://lemasjo.purworejokab.go.id:8181/memfs/2d83522b-7910-46d5-a8ef-9597d7c275b5.m3u8" },
+  { nama: "Brengkelan", link: "https://lemasjo.purworejokab.go.id:8181/memfs/5bf16628-417d-46a7-8e13-3856f746bf81.m3u8" },
+  { nama: "412", link: "https://lemasjo.purworejokab.go.id:8181/memfs/05e8cf73-b6d8-4ecf-a195-f3603dbf5af9.m3u8" },
+  { nama: "Alun Alun Kutoarjo", link: "https://lemasjo.purworejokab.go.id:8181/memfs/4346879f-bc6c-43f6-8aa7-a77b470c58e6.m3u8" },
+  { nama: "Bendung Boro", link: "https://lemasjo.purworejokab.go.id:8181/memfs/76e7f8af-01bd-4874-b51c-afb7fc0fec49.m3u8" },
+  { nama: "Pasar Baledono", link: "https://lemasjo.purworejokab.go.id:8181/memfs/815e5f07-59dd-4d1b-b772-dad96a3203dd.m3u8" },
+  { nama: "Pendopo Purworejo", link: "https://lemasjo.purworejokab.go.id:8181/memfs/0d966ac4-aee6-4dd2-aab9-c60dd9c1f724.m3u8" },
+  { nama: "SMAN 6 Purworejo", link: "https://lemasjo.purworejokab.go.id:8181/memfs/a47f59a4-0376-4487-81bf-a098cba7c956.m3u8" },
+  { nama: "Pasar Purworejo", link: "https://lemasjo.purworejokab.go.id:8181/memfs/ebd64764-8f24-40e2-bf5c-eed09d021693.m3u8" },
+  { nama: "Pasar Purworejo 2", link: "https://lemasjo.purworejokab.go.id:8181/memfs/61758baa-f706-479d-a6a7-1c3b1b1cb88c.m3u8" },
+  { nama: "Demangan", link: "https://mitradarat-vidstream.kemenhub.go.id/stream/022DARIARAHKEBUMEN/index.m3u8" },
+  { nama: "Demangan 2", link: "https://mitradarat-vidstream.kemenhub.go.id/stream/022DARIARAHKOTA/index.m3u8" },
+  { nama: "Bagelen", link: "https://lemasjo.purworejokab.go.id:8181/memfs/a6d3b95d-5527-463c-930b-3d878db68f02.m3u8" },
+  { nama: "Alun Alun Arah Masjid Agung", link: "https://lemasjo.purworejokab.go.id:8181/memfs/6472eecf-a9ec-425a-93fd-2bcb947c51c2.m3u8" },
 ];
 
 /* Titik cuaca: pusat kota Purworejo */
@@ -522,10 +614,39 @@ const LOKASI = { lat: -7.7133, lon: 110.0089 };
 
 /* ================= Data kamera ================= */
 const KUNCI = "geblacks-kamera";
-let kamera = [];
-try { const d = JSON.parse(localStorage.getItem(KUNCI)); if (Array.isArray(d)) kamera = d; } catch (e) {}
-KAMERA_AWAL.forEach(k => { if (!kamera.some(x => x.link === k.link)) kamera.push(k); });
-function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(kamera)); } catch (e) {} }
+/* kamera = daftar yang dilihat semua orang. Sumber utama: cameras.json di GitHub.
+   draft = ada perubahan admin di HP ini yang belum disimpan ke GitHub. */
+const GH = { pemilik: "geblacks", repo: "GeBlacks", cabang: "main", berkas: "cameras.json" };
+const RAW = "https://raw.githubusercontent.com/" + GH.pemilik + "/" + GH.repo + "/" + GH.cabang + "/" + GH.berkas;
+const KUNCI_TOKEN = "geblacks-token";
+const MAKS_SLIDE = 6; // jumlah kamera di carousel Beranda
+const sah = k => k && typeof k.nama === "string" && k.nama.trim() && typeof k.link === "string" && /^https?:\/\//.test(k.link.trim());
+let kamera = KAMERA_AWAL.map(k => ({ nama: k.nama, link: k.link }));
+let draft = false;
+try {
+  const d = JSON.parse(localStorage.getItem(KUNCI));
+  if (Array.isArray(d) && d.filter(sah).length) kamera = d.filter(sah);
+  draft = localStorage.getItem(KUNCI + "-draft") === "1";
+} catch (e) {}
+function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(kamera)); localStorage.setItem(KUNCI + "-draft", draft ? "1" : "0"); } catch (e) {} }
+
+/* Baca daftar terbaru dari GitHub. Perubahan admin yang belum disimpan tidak ditimpa. */
+async function muatDaftar(paksa) {
+  if (draft && !paksa) return false;
+  const kt = new AbortController(), t = setTimeout(() => kt.abort(), 7000);
+  try {
+    const r = await fetch(RAW + "?t=" + Date.now(), { cache: "no-store", signal: kt.signal });
+    if (!r.ok) return false;
+    const d = await r.json();
+    const list = (Array.isArray(d) ? d : (d.kamera || [])).filter(sah).map(k => ({ nama: k.nama.trim(), link: k.link.trim() }));
+    if (!list.length) return false;
+    const beda = JSON.stringify(list) !== JSON.stringify(kamera);
+    kamera = list; draft = false; simpan();
+    if (beda) gambar();
+    statusDraft();
+    return true;
+  } catch (e) { return false; } finally { clearTimeout(t); }
+}
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const IKON_KAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l3-3v12l-3-3H3z"/><path d="M8 13v5H5"/></svg>';
@@ -559,7 +680,7 @@ function bukaLembar(buka) { document.body.classList.toggle("lembar-buka", buka);
 
 function ikutiAlamat() {
   const h = location.hash.slice(1);
-  if (h === "pengaturan") { if (!halSekarang) tampilkan("beranda"); bukaLembar(true); return; }
+  if (h === "pengaturan") { if (!halSekarang) tampilkan("beranda"); tampilLembar(); bukaLembar(true); return; }
   bukaLembar(false);
   tampilkan(h || "beranda");
 }
@@ -632,7 +753,7 @@ window.thumbSelesai = function (id, status) {
   ringkasan();
 };
 window.saatKembali = function () {
-  if (Date.now() - terakhirPerbarui > 5 * 60 * 1000) perbaruiSemua();
+  if (Date.now() - terakhirPerbarui > 5 * 60 * 1000) muatDaftar().then(perbaruiSemua);
 };
 function tombolThumb(jalan) {
   const t = document.getElementById("t-thumb");
@@ -656,10 +777,10 @@ function gambar() {
   const daftarB = document.getElementById("daftar-beranda"), kisi = document.getElementById("kisi");
 
   if (!kamera.length) {
-    const kosong = '<p class="kosong">Belum ada kamera. Ketuk <b>Tambah kamera</b> untuk memasukkan link m3u8 pertamamu.<br><br><a class="tombol" href="#pengaturan">Tambah kamera</a></p>';
+    const kosong = '<p class="kosong">Belum ada kamera.<br><br><a class="tombol" href="#pengaturan">Masuk admin</a></p>';
     geser.innerHTML = kosong; titik.innerHTML = ""; daftarB.innerHTML = ""; kisi.innerHTML = kosong.replace('class="kosong"', 'class="kosong" style="grid-column:1/-1"');
   } else {
-    geser.innerHTML = kamera.map((k, i) =>
+    geser.innerHTML = kamera.slice(0, MAKS_SLIDE).map((k, i) =>
       '<button class="slide" type="button" data-i="' + i + '" data-id="' + idKamera(k.link) + '">' +
         '<span class="th">' + thumbAwal() + '</span>' +
         '<span class="lencana"><i></i>CCTV</span>' +
@@ -667,7 +788,7 @@ function gambar() {
         '<span class="tempat">' + IKON_PIN + '<span>' + esc(k.nama) + '</span></span>' +
         '<span class="tonton">' + IKON_MAIN + 'Tonton</span>' +
       '</button>').join("");
-    titik.innerHTML = kamera.length > 1 ? kamera.map((k, i) => '<button type="button" aria-label="Kamera ' + (i + 1) + '" data-i="' + i + '"></button>').join("") : "";
+    titik.innerHTML = kamera.length > 1 ? kamera.slice(0, MAKS_SLIDE).map((k, i) => '<button type="button" aria-label="Kamera ' + (i + 1) + '" data-i="' + i + '"></button>').join("") : "";
 
     const baris = (k, i) =>
       '<button class="baris-kam" type="button" data-i="' + i + '" data-id="' + idKamera(k.link) + '">' +
@@ -700,26 +821,90 @@ geserEl.addEventListener("touchstart", () => { disentuh = Date.now(); }, { passi
 setInterval(() => {
   if (kamera.length < 2 || halSekarang !== "beranda" || Date.now() - disentuh < 12000) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  keSlide((slideAktif() + 1) % kamera.length);
+  keSlide((slideAktif() + 1) % Math.min(kamera.length, MAKS_SLIDE));
 }, 6000);
 
-/* ================= Kelola kamera ================= */
+/* ================= Kelola kamera (admin) ================= */
+const IK_GESER = '<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const IK_PENSIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const IK_SAMPAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+const IK_CEKLIS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12l5 5L20 7"/></svg>';
+
+/* Setiap perubahan admin: tandai belum tersimpan ke GitHub */
+function ubahDaftar() { draft = true; simpan(); gambar(); statusDraft(); }
+function statusDraft() {
+  const b = document.getElementById("banner-draft");
+  if (b) b.hidden = !draft;
+}
+
 function gambarAtur() {
   const atur = document.getElementById("atur");
-  if (!kamera.length) { atur.innerHTML = '<p class="catatan">Kamera yang kamu tambahkan akan muncul di sini.</p>'; return; }
+  if (!kamera.length) { atur.innerHTML = '<p class="catatan">Belum ada kamera. Tambahkan lewat form di bawah.</p>'; return; }
   atur.innerHTML = kamera.map((k, i) =>
-    '<div><span class="nm"><b>' + esc(k.nama) + '</b><small>' + esc(k.link) + '</small></span>' +
-    '<button type="button" data-ubah="' + i + '">Ubah</button><button type="button" data-hapus="' + i + '">Hapus</button></div>').join("");
+    '<div class="baris-atur"><span class="pegang" aria-label="Tahan lalu geser untuk mengubah urutan">' + IK_GESER + '</span>' +
+    '<span class="nm"><b>' + esc(k.nama) + '</b><small>' + esc(k.link) + '</small></span>' +
+    '<button class="ib" type="button" data-tes="' + i + '" aria-label="Tes putar">' + IKON_MAIN + '</button>' +
+    '<button class="ib" type="button" data-ubah="' + i + '" aria-label="Ubah">' + IK_PENSIL + '</button>' +
+    '<button class="ib" type="button" data-hapus="' + i + '" aria-label="Hapus">' + IK_SAMPAH + '</button></div>').join("");
+  atur.querySelectorAll("[data-tes]").forEach(b => b.addEventListener("click", () => putar(kamera[+b.dataset.tes])));
   atur.querySelectorAll("[data-ubah]").forEach(b => b.addEventListener("click", () => mulaiUbah(+b.dataset.ubah)));
   atur.querySelectorAll("[data-hapus]").forEach(b => b.addEventListener("click", () => {
-    if (b.classList.contains("yakin")) { kamera.splice(+b.dataset.hapus, 1); simpan(); resetForm(); gambar(); }
-    else { b.classList.add("yakin"); b.textContent = "Yakin hapus?"; }
+    if (b.classList.contains("yakin")) { kamera.splice(+b.dataset.hapus, 1); resetForm(); ubahDaftar(); return; }
+    b.classList.add("yakin"); b.innerHTML = IK_CEKLIS; b.setAttribute("aria-label", "Ketuk lagi untuk menghapus");
+    setTimeout(() => { if (b.isConnected) { b.classList.remove("yakin"); b.innerHTML = IK_SAMPAH; } }, 3000);
   }));
+  atur.querySelectorAll(".pegang").forEach(aktifkanGeser);
+}
+
+/* Geser untuk mengubah urutan: tahan ikon titik-titik, geser naik/turun */
+function aktifkanGeser(h) {
+  h.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    const atur = document.getElementById("atur"), lembar = document.getElementById("lembar");
+    const baris = h.closest(".baris-atur"), rows = [...atur.querySelectorAll(".baris-atur")];
+    const dari = rows.indexOf(baris), tinggi = baris.offsetHeight;
+    let ke = dari, y = e.clientY;
+    const y0 = e.clientY, s0 = lembar.scrollTop;
+    h.setPointerCapture(e.pointerId);
+    baris.classList.add("diseret");
+    const hitung = () => {
+      const dy = (y - y0) + (lembar.scrollTop - s0);
+      baris.style.transform = "translateY(" + dy + "px)";
+      ke = Math.max(0, Math.min(rows.length - 1, dari + Math.round(dy / tinggi)));
+      rows.forEach((r, i) => {
+        if (r === baris) return;
+        let g = 0;
+        if (dari < ke && i > dari && i <= ke) g = -tinggi;
+        else if (dari > ke && i < dari && i >= ke) g = tinggi;
+        r.style.transform = g ? "translateY(" + g + "px)" : "";
+      });
+    };
+    // gulir otomatis kalau jari dekat tepi atas/bawah lembar
+    const tepi = setInterval(() => {
+      const r = lembar.getBoundingClientRect();
+      if (y < r.top + 90) lembar.scrollTop -= 10;
+      else if (y > r.bottom - 90) lembar.scrollTop += 10;
+      else return;
+      hitung();
+    }, 16);
+    const gerak = ev => { y = ev.clientY; hitung(); };
+    const lepas = () => {
+      clearInterval(tepi);
+      h.removeEventListener("pointermove", gerak);
+      h.removeEventListener("pointerup", lepas);
+      h.removeEventListener("pointercancel", lepas);
+      if (ke !== dari) { const [k] = kamera.splice(dari, 1); kamera.splice(ke, 0, k); resetForm(); ubahDaftar(); }
+      else gambarAtur();
+    };
+    h.addEventListener("pointermove", gerak);
+    h.addEventListener("pointerup", lepas);
+    h.addEventListener("pointercancel", lepas);
+  });
 }
 
 const form = document.getElementById("form");
 const inNama = document.getElementById("in-nama"), inLink = document.getElementById("in-link");
-let ubah = -1;
+let ubah = -1; // nomor kamera yang sedang diubah
 function mulaiUbah(i) {
   ubah = i; inNama.value = kamera[i].nama; inLink.value = kamera[i].link;
   document.getElementById("judul-form").textContent = "Ubah kamera";
@@ -730,7 +915,7 @@ function mulaiUbah(i) {
 function resetForm() {
   ubah = -1; form.reset();
   document.getElementById("judul-form").textContent = "Tambah kamera";
-  document.getElementById("t-simpan").textContent = "Simpan kamera";
+  document.getElementById("t-simpan").textContent = "Tambah kamera";
   document.getElementById("t-batal").hidden = true;
 }
 document.getElementById("t-batal").addEventListener("click", resetForm);
@@ -739,9 +924,131 @@ form.addEventListener("submit", e => {
   const k = { nama: inNama.value.trim(), link: inLink.value.trim() };
   if (!k.nama || !k.link) return;
   if (ubah >= 0) kamera[ubah] = k; else kamera.push(k);
-  simpan(); resetForm(); gambar();
+  resetForm(); ubahDaftar();
   perbaruiThumbnail([k]);
 });
+
+/* Tes putar: coba link yang sedang diketik tanpa menyimpannya */
+document.getElementById("t-tes").addEventListener("click", () => {
+  const link = inLink.value.trim();
+  if (!link) { inLink.focus(); return; }
+  putar({ nama: inNama.value.trim() || "Tes kamera", link });
+});
+
+/* ================= Sambungan GitHub (simpan permanen) ================= */
+function bacaToken() { try { return localStorage.getItem(KUNCI_TOKEN) || ""; } catch (e) { return ""; } }
+function pesanGH(teks, galat) {
+  const el = document.getElementById("pesan-gh");
+  el.textContent = teks || ""; el.hidden = !teks; el.classList.toggle("galat", !!galat);
+}
+function tampilGH() {
+  const ada = !!bacaToken();
+  document.getElementById("status-gh").textContent = ada
+    ? "Tersambung ke " + GH.pemilik + "/" + GH.repo + " ✓"
+    : "Belum tersambung. Tanpa ini, perubahan hanya tersimpan di HP ini dan belum permanen.";
+  document.getElementById("form-token").hidden = ada;
+  document.getElementById("t-putus").hidden = !ada;
+}
+document.getElementById("form-token").addEventListener("submit", async e => {
+  e.preventDefault();
+  const tok = document.getElementById("in-token").value.trim();
+  if (!tok) return;
+  document.getElementById("status-gh").textContent = "Memeriksa token…";
+  try {
+    const r = await fetch("https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo,
+      { headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }, cache: "no-store" });
+    if (r.status === 401) throw "Token salah atau sudah kedaluwarsa.";
+    if (!r.ok) throw "Token tidak punya akses ke repo " + GH.repo + " (kode " + r.status + ").";
+    const j = await r.json();
+    if (j.permissions && !j.permissions.push) throw "Token hanya bisa membaca. Beri izin Contents: Read and write.";
+    try { localStorage.setItem(KUNCI_TOKEN, tok); } catch (err) {}
+    document.getElementById("in-token").value = "";
+    tampilGH(); pesanGH("GitHub tersambung.", false);
+  } catch (err) {
+    tampilGH();
+    document.getElementById("status-gh").textContent = typeof err === "string" ? err : "Tidak bisa tersambung. Periksa internet.";
+  }
+});
+document.getElementById("t-putus").addEventListener("click", () => {
+  try { localStorage.removeItem(KUNCI_TOKEN); } catch (e) {}
+  tampilGH(); pesanGH("");
+});
+
+function b64(teks) { let s = ""; new TextEncoder().encode(teks).forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }
+
+async function simpanKeGitHub() {
+  const tok = bacaToken();
+  if (!tok) { pesanGH("Hubungkan GitHub dulu (isi token di bagian bawah).", true); return; }
+  const tombol = document.getElementById("t-gh-simpan");
+  tombol.disabled = true; tombol.textContent = "Menyimpan…"; pesanGH("");
+  const url = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/" + GH.berkas;
+  const kepala = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  try {
+    let sha;
+    const g = await fetch(url + "?ref=" + GH.cabang, { headers: kepala, cache: "no-store" });
+    if (g.ok) sha = (await g.json()).sha;
+    else if (g.status !== 404) throw { status: g.status };
+    const isi = JSON.stringify({ kamera: kamera.map(k => ({ nama: k.nama, link: k.link })) }, null, 2) + "\n";
+    const body = { message: "Perbarui daftar CCTV dari aplikasi", content: b64(isi), branch: GH.cabang };
+    if (sha) body.sha = sha;
+    const p = await fetch(url, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, kepala), body: JSON.stringify(body) });
+    if (!p.ok) throw { status: p.status };
+    draft = false; simpan(); statusDraft();
+    pesanGH("Tersimpan di GitHub ✓ Semua HP akan memakai daftar ini saat aplikasi dibuka (bisa butuh beberapa menit).", false);
+  } catch (e) {
+    const st = e && e.status;
+    pesanGH(
+      st === 401 ? "Token salah atau sudah kedaluwarsa. Putuskan lalu hubungkan dengan token baru." :
+      st === 403 ? "Token tidak punya izin menulis (Contents: Read and write), atau GitHub membatasi sementara." :
+      st === 404 ? "Token tidak punya akses ke repo " + GH.repo + "." :
+      (st === 409 || st === 422) ? "Bentrok dengan perubahan lain. Coba tekan Simpan sekali lagi." :
+      "Tidak bisa menyimpan. Periksa internet lalu coba lagi.", true);
+  } finally {
+    tombol.disabled = false; tombol.textContent = "Simpan ke GitHub";
+  }
+}
+document.getElementById("t-gh-simpan").addEventListener("click", simpanKeGitHub);
+document.getElementById("t-gh-batal").addEventListener("click", async () => {
+  draft = false; simpan();
+  const ok = await muatDaftar(true);
+  if (!ok) { kamera = KAMERA_AWAL.map(k => ({ nama: k.nama, link: k.link })); simpan(); gambar(); }
+  resetForm(); statusDraft();
+  pesanGH(ok ? "Perubahan dibatalkan. Daftar dimuat ulang dari GitHub." : "GitHub tidak bisa dibaca, jadi daftar bawaan dipakai.", !ok);
+});
+
+/* ================= Admin (password) ================= */
+// Hanya sidik jari (SHA-256) password yang disimpan, bukan password-nya.
+const SANDI_HASH = "a360ef16dd6376ff3593957e0943e890167b30a84647509cf015af0ccb78a8a7";
+let admin = false, salah = 0, terkunciSampai = 0;
+
+async function sha256(teks) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function tampilLembar() {
+  document.getElementById("bag-login").hidden = admin;
+  document.getElementById("bag-admin").hidden = !admin;
+  document.getElementById("judul-lembar").textContent = admin ? "Admin Kamera" : "Masuk Admin";
+  document.getElementById("galat-login").hidden = true;
+  document.getElementById("in-sandi").value = "";
+  tampilGH(); statusDraft();
+}
+document.getElementById("form-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const galat = document.getElementById("galat-login");
+  const sisa = Math.ceil((terkunciSampai - Date.now()) / 1000);
+  if (sisa > 0) { galat.textContent = "Terlalu banyak percobaan. Coba lagi " + sisa + " detik lagi."; galat.hidden = false; return; }
+  let cocok = false;
+  try { cocok = (await sha256(document.getElementById("in-sandi").value)) === SANDI_HASH; }
+  catch (err) { galat.textContent = "Perangkat ini tidak bisa memeriksa password."; galat.hidden = false; return; }
+  if (cocok) { admin = true; salah = 0; tampilLembar(); gambarAtur(); return; }
+  salah++;
+  if (salah >= 5) { terkunciSampai = Date.now() + 30000; salah = 0; galat.textContent = "Password salah 5 kali. Tunggu 30 detik."; }
+  else galat.textContent = "Password salah.";
+  galat.hidden = false;
+  document.getElementById("in-sandi").value = "";
+});
+document.getElementById("t-keluar").addEventListener("click", () => { admin = false; resetForm(); tutupLembar(); });
 
 /* ================= Cuaca ================= */
 const KET = {
@@ -826,11 +1133,20 @@ async function muatCuaca() {
 document.getElementById("t-muat").addEventListener("click", muatCuaca);
 setInterval(muatCuaca, 15 * 60 * 1000);
 
+/* ================= Tautan BMKG dibuka di dalam aplikasi ================= */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-radar]");
+  if (!a || !(window.Android && Android.radar)) return; // di browser biasa: buka seperti link biasa
+  e.preventDefault();
+  Android.radar(a.dataset.radar, a.href);
+});
+
 /* ================= Mulai ================= */
 ikutiAlamat();
 gambar();
 muatCuaca();
-perbaruiSemua(); // ambil thumbnail terbaru setiap aplikasi dibuka
+// baca daftar kamera terbaru dari GitHub, lalu ambil thumbnail terbaru
+muatDaftar().then(perbaruiSemua);
 </script>
 </body>
 </html>
