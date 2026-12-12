@@ -283,6 +283,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .kontrol-radar .jam small{color:var(--muted);font-weight:600;margin-left:6px}
 #rd-status{margin:0;font-size:13px;color:var(--muted);text-align:center}
 #rd-status.salah{color:#ffb4b4}
+.salah-sumber{color:#ffd37a!important}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
@@ -424,6 +425,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       Admin kamera
     </a>
+    <p class="catatan" id="sumber-daftar" hidden></p>
     <p class="catatan" id="info-web" hidden>Video hanya bisa diputar di aplikasi GeBlacks (APK).</p>
   </div>
 </section>
@@ -671,21 +673,45 @@ try {
 function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(kamera)); localStorage.setItem(KUNCI + "-draft", draft ? "1" : "0"); } catch (e) {} }
 
 /* Baca daftar terbaru dari GitHub. Perubahan admin yang belum disimpan tidak ditimpa. */
+let sumberDaftar = { ok: null, info: "" };
+async function ambilJson(url, kepala, batas) {
+  const kt = new AbortController(), t = setTimeout(() => kt.abort(), batas);
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: kt.signal, headers: kepala });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return JSON.parse(await r.text());
+  } finally { clearTimeout(t); }
+}
 async function muatDaftar(paksa) {
   if (draft && !paksa) return false;
-  const kt = new AbortController(), t = setTimeout(() => kt.abort(), 7000);
-  try {
-    const r = await fetch(RAW + "?t=" + Date.now(), { cache: "no-store", signal: kt.signal });
-    if (!r.ok) return false;
-    const d = await r.json();
-    const list = (Array.isArray(d) ? d : (d.kamera || [])).filter(sah).map(k => ({ nama: k.nama.trim(), link: k.link.trim() }));
-    if (!list.length) return false;
-    const beda = JSON.stringify(list) !== JSON.stringify(kamera);
-    kamera = list; draft = false; simpan();
-    if (beda) gambar();
-    statusDraft();
-    return true;
-  } catch (e) { return false; } finally { clearTimeout(t); }
+  const API = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/" + GH.berkas + "?ref=" + GH.cabang + "&t=" + Date.now();
+  const cara = [
+    ["API GitHub", () => ambilJson(API, { Accept: "application/vnd.github.raw+json" }, 10000)],
+    ["raw", () => ambilJson(RAW + "?t=" + Date.now(), undefined, 10000)]
+  ];
+  const galat = [];
+  for (const [nama, ambil] of cara) {
+    try {
+      const d = await ambil();
+      const list = (Array.isArray(d) ? d : (d.kamera || [])).filter(sah).map(k => ({ nama: k.nama.trim(), link: k.link.trim() }));
+      if (!list.length) throw new Error("daftar kosong");
+      const beda = JSON.stringify(list) !== JSON.stringify(kamera);
+      kamera = list; draft = false; simpan();
+      sumberDaftar = { ok: true, info: list.length + " kamera dari GitHub · " + jamDari(Date.now()) };
+      if (beda) gambar();
+      statusDraft(); tampilSumber();
+      return true;
+    } catch (e) { galat.push(nama + ": " + (e && e.name === "AbortError" ? "terlalu lama" : (e && e.message) || "gagal")); }
+  }
+  sumberDaftar = { ok: false, info: "GitHub tidak terbaca (" + galat.join("; ") + "). Memakai daftar tersimpan di HP." };
+  tampilSumber();
+  return false;
+}
+function tampilSumber() {
+  const e = document.getElementById("sumber-daftar"); if (!e) return;
+  e.textContent = sumberDaftar.ok === null ? "" : (sumberDaftar.ok ? "✓ " : "⚠ ") + sumberDaftar.info;
+  e.className = "catatan " + (sumberDaftar.ok ? "" : "salah-sumber");
+  e.hidden = sumberDaftar.ok === null;
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1200,9 +1226,23 @@ function rdBuatPeta() {
   if (rd.peta) return;
   const peta = L.map("peta", { center: RADAR.pusat, zoom: RADAR.zoomAwal, minZoom: 5, maxZoom: 10, zoomControl: false, attributionControl: true });
   peta.attributionControl.setPrefix(false);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd", maxZoom: 10, attribution: "© OpenStreetMap © CARTO · Radar: RainViewer"
-  }).addTo(peta);
+  const DASAR = [
+    ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd" }, "© OpenStreetMap © CARTO"],
+    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {}, "Tiles © Esri"],
+    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", {}, "© OpenStreetMap contributors"]
+  ];
+  let nomor = -1, dasar = null;
+  const pakai = () => {
+    nomor++; if (nomor >= DASAR.length) { rdStatus("Peta dasar tidak bisa dimuat (hanya awan hujan yang tampil).", true); return; }
+    if (dasar) peta.removeLayer(dasar);
+    const [url, opsi, kredit] = DASAR[nomor]; let ok = 0, salah = 0;
+    peta.attributionControl._attributions = {};
+    dasar = L.tileLayer(url, Object.assign({ maxZoom: 10, attribution: kredit + " · Radar: RainViewer" }, opsi)).addTo(peta);
+    const mine = nomor;
+    dasar.on("tileload", () => { ok++; });
+    dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
+  };
+  pakai();
   L.control.zoom({ position: "topright" }).addTo(peta);
   L.circleMarker(RADAR.pusat, { radius: 7, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 })
     .bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
