@@ -175,7 +175,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .perjam div{flex:0 0 68px;scroll-snap-align:start;text-align:center;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:12px 4px}
 .perjam div.kini{background:linear-gradient(160deg,#4c95ff,#1d5ee8);border-color:transparent}
 .perjam small{display:block;color:#c3d1e8;font-size:12px;font-weight:600}
-.perjam .ik{width:36px;height:36px;margin:6px auto}
+.perjam .ik{display:block;width:36px;height:36px;margin:6px auto}
+.perjam b{display:block}
 .perjam b{font-size:15px}
 .perjam em{display:block;font-style:normal;font-size:11px;color:#9cc2ff;font-weight:700;margin-top:2px}
 .perjam div.kini em{color:#e3edff}
@@ -266,6 +267,22 @@ nav a svg{width:26px;height:26px;transition:transform var(--cepat)}
 nav a.aktif{color:#fff}
 nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 
+/* ---------- Radar ---------- */
+.kembali{display:inline-flex;align-items:center;gap:6px;color:#9cc2ff;font-weight:700;font-size:13px;margin-bottom:4px}
+.kembali svg{width:16px;height:16px}
+#peta{position:relative;height:min(54vh,470px);border-radius:22px;overflow:hidden;background:#0b1526;border:1px solid var(--line)}
+.leaflet-container{font-family:var(--font);background:#0b1526}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(7,16,31,.7)!important;color:#9fb3d1!important}
+.leaflet-control-attribution a{color:#9cc2ff!important}
+.kontrol-radar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+.kontrol-radar button{width:42px;height:42px;border-radius:50%;background:var(--accent2);display:grid;place-items:center;flex:none}
+.kontrol-radar button svg{width:18px;height:18px}
+.kontrol-radar .tengah{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.kontrol-radar input[type=range]{width:100%;accent-color:var(--accent)}
+.kontrol-radar .jam{font-weight:800;font-size:14px}
+.kontrol-radar .jam small{color:var(--muted);font-weight:600;margin-left:6px}
+#rd-status{margin:0;font-size:13px;color:var(--muted);text-align:center}
+#rd-status.salah{color:#ffb4b4}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
@@ -378,9 +395,9 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     <div class="daftar" id="daftar-beranda"></div>
 
     <div class="pintasan">
-      <a class="info" href="https://sidarma.bmkg.go.id/" data-radar="Radar SIDARMA">
+      <a class="info" href="#radar">
         <span class="bulat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12l5.5-5.5"/></svg></span>
-        <span class="teks"><b>Radar Cuaca</b><small>SIDARMA BMKG</small></span>
+        <span class="teks"><b>Radar Cuaca</b><small>Awan hujan terkini</small></span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
       <a class="prakiraan" href="#cuaca">
@@ -436,22 +453,45 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     <div class="harian" id="harian"></div>
 
     <div class="bagian"><h2>Dari BMKG</h2></div>
-    <a class="kartu-radar" href="https://sidarma.bmkg.go.id/" data-radar="Radar SIDARMA">
+    <a class="kartu-radar" href="#radar">
       <span class="ikon-radar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></span>
-      <span class="teks"><b>Radar Cuaca</b><small>SIDARMA BMKG · pantau awan hujan</small></span>
+      <span class="teks"><b>Radar Cuaca</b><small>Radar hujan 2 jam terakhir · RainViewer</small></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
     <div class="tautan">
-      <a href="https://sidarma.bmkg.go.id/" data-radar="Radar SIDARMA">Radar SIDARMA</a>
-      <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca" data-radar="Prakiraan BMKG">Prakiraan</a>
-      <a href="https://nowcasting.bmkg.go.id/" data-radar="Peringatan Dini">Peringatan dini</a>
+      <a href="#radar">Radar hujan</a>
+      <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/33.06" data-radar="Prakiraan BMKG">Prakiraan</a>
+      <a href="https://www.bmkg.go.id/iklim/peringatan-dini-hujan-tinggi" data-radar="Peringatan Dini">Peringatan dini</a>
     </div>
     <button class="tombol kaca" type="button" id="t-muat">Muat ulang cuaca</button>
   </div>
 </section>
 
+<!-- ======================= RADAR ======================= -->
+<section class="halaman" id="hal-radar" data-urut="3">
+  <div class="judul-hal"><div>
+    <a class="kembali" href="#cuaca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Cuaca</a>
+    <h1>Radar Hujan</h1><p>Sekitar Purworejo · 2 jam terakhir</p>
+  </div></div>
+  <div class="isi">
+    <div id="peta"></div>
+    <div class="kontrol-radar">
+      <button type="button" id="rd-main" aria-label="Putar animasi">
+        <svg id="rd-ikon" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="tengah">
+        <div class="jam"><span id="rd-jam">--:--</span><small id="rd-lalu"></small></div>
+        <input type="range" id="rd-geser" min="0" max="0" value="0" aria-label="Pilih waktu radar">
+      </div>
+    </div>
+    <p id="rd-status">Memuat radar…</p>
+    <button class="tombol kaca" type="button" id="rd-ulang">Muat ulang radar</button>
+    <p class="catatan">Warna lebih pekat berarti hujan lebih deras. Data radar dari RainViewer (bersumber dari radar BMKG), peta dasar © OpenStreetMap © CARTO. Titik biru di peta menandai Purworejo.</p>
+  </div>
+</section>
+
 <!-- ======================= TENTANG ======================= -->
-<section class="halaman" id="hal-tentang" data-urut="3">
+<section class="halaman" id="hal-tentang" data-urut="4">
   <div class="judul-hal"><div><h1>Tentang</h1><p>Informasi aplikasi</p></div></div>
   <div class="isi">
     <div class="kartu profil">
@@ -485,7 +525,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     </div>
     <div class="kartu">
       <h3>Sumber data</h3>
-      <p>Cuaca: Open-Meteo (gratis, tanpa kunci API). Radar dan peringatan dini: BMKG. Video CCTV: link m3u8 yang kamu tambahkan sendiri.</p>
+      <p>Cuaca: Open-Meteo (gratis, tanpa kunci API). Radar hujan: RainViewer. Prakiraan dan peringatan dini: BMKG. Video CCTV: link m3u8 yang kamu tambahkan sendiri.</p>
     </div>
   </div>
 </section>
@@ -660,7 +700,8 @@ function putar(k) {
 }
 
 /* ================= Pindah halaman (dengan transisi) ================= */
-const HAL = ["beranda", "cctv", "cuaca", "tentang"];
+const HAL = ["beranda", "cctv", "cuaca", "radar", "tentang"];
+const NAVI = { beranda: 0, cctv: 1, cuaca: 2, radar: 2, tentang: 3 }; // radar ikut menyalakan tombol Cuaca
 let halSekarang = null;
 
 function tampilkan(nama) {
@@ -671,9 +712,11 @@ function tampilkan(nama) {
     h.classList.toggle("aktif", u === i);
     h.classList.toggle("kiri", u < i);
   });
-  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("aktif", a.dataset.hal === nama));
-  document.getElementById("nav").style.setProperty("--i", i);
+  const ni = NAVI[nama];
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("aktif", a.dataset.hal === HAL[ni]));
+  document.getElementById("nav").style.setProperty("--i", ni);
   halSekarang = nama;
+  if (nama === "radar") radarBuka(); else radarTutup();
 }
 
 function bukaLembar(buka) { document.body.classList.toggle("lembar-buka", buka); }
@@ -1132,6 +1175,106 @@ async function muatCuaca() {
 }
 document.getElementById("t-muat").addEventListener("click", muatCuaca);
 setInterval(muatCuaca, 15 * 60 * 1000);
+
+/* ================= Radar hujan (RainViewer + Leaflet) ================= */
+const RADAR = { warna: 2, opsi: "1_0", jumlah: 12, pusat: [-7.7133, 110.0089], zoomAwal: 8, zoomAsli: 7 };
+const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+const rd = { lib: null, peta: null, bingkai: [], lapisan: [], host: "", aktif: null, i: 0, timer: null, main: false, waktu: 0, muat: false };
+const rdEl = id => document.getElementById(id);
+
+function rdStatus(teks, salah) { const e = rdEl("rd-status"); e.textContent = teks; e.classList.toggle("salah", !!salah); e.hidden = !teks; }
+
+function rdMuatLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (rd.lib) return rd.lib;
+  rd.lib = new Promise((ok, gagal) => {
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = LEAFLET + "leaflet.min.css"; document.head.appendChild(c);
+    const j = document.createElement("script"); j.src = LEAFLET + "leaflet.min.js";
+    j.onload = ok; j.onerror = () => { rd.lib = null; gagal(new Error("leaflet")); };
+    document.head.appendChild(j);
+  });
+  return rd.lib;
+}
+
+function rdBuatPeta() {
+  if (rd.peta) return;
+  const peta = L.map("peta", { center: RADAR.pusat, zoom: RADAR.zoomAwal, minZoom: 5, maxZoom: 10, zoomControl: false, attributionControl: true });
+  peta.attributionControl.setPrefix(false);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    subdomains: "abcd", maxZoom: 10, attribution: "© OpenStreetMap © CARTO · Radar: RainViewer"
+  }).addTo(peta);
+  L.control.zoom({ position: "topright" }).addTo(peta);
+  L.circleMarker(RADAR.pusat, { radius: 7, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 })
+    .bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
+  rd.peta = peta;
+}
+
+function rdLapisan(i) {
+  if (!rd.lapisan[i]) {
+    const f = rd.bingkai[i];
+    rd.lapisan[i] = L.tileLayer(rd.host + f.path + "/256/{z}/{x}/{y}/" + RADAR.warna + "/" + RADAR.opsi + ".png",
+      { opacity: 0.78, maxNativeZoom: RADAR.zoomAsli, maxZoom: 10, zIndex: 5, keepBuffer: 1, updateWhenIdle: true });
+  }
+  return rd.lapisan[i];
+}
+
+function rdTampil(i) {
+  const n = rd.bingkai.length; if (!n || !rd.peta) return;
+  i = ((i % n) + n) % n; rd.i = i;
+  const baru = rdLapisan(i), lama = rd.aktif;
+  if (baru !== lama) {
+    baru.addTo(rd.peta); rd.aktif = baru;
+    if (lama) { const hapus = () => rd.peta.removeLayer(lama); baru.once("load", hapus); setTimeout(hapus, 1500); }
+  }
+  const f = rd.bingkai[i], ms = f.time * 1000, mnt = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  rdEl("rd-jam").textContent = jamDari(ms) + " WIB";
+  rdEl("rd-lalu").textContent = mnt < 2 ? "terbaru" : mnt + " menit lalu";
+  rdEl("rd-geser").value = i;
+}
+
+function rdMain(nyala) {
+  rd.main = nyala; clearTimeout(rd.timer);
+  rdEl("rd-ikon").innerHTML = nyala ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  if (!nyala) return;
+  const langkah = () => {
+    if (!rd.main) return;
+    const akhir = rd.i === rd.bingkai.length - 1;
+    rdTampil(rd.i + 1);
+    rd.timer = setTimeout(langkah, rd.i === rd.bingkai.length - 1 ? 1800 : 650);
+  };
+  rd.timer = setTimeout(langkah, 650);
+}
+
+async function rdMuat(paksa) {
+  if (rd.muat) return;
+  if (!paksa && rd.bingkai.length && Date.now() - rd.waktu < 10 * 60 * 1000) { rd.peta && rd.peta.invalidateSize(); return; }
+  rd.muat = true; rdStatus("Memuat radar…");
+  try {
+    await rdMuatLeaflet();
+    rdBuatPeta();
+    const r = await fetch("https://api.rainviewer.com/public/weather-maps.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const past = ((d.radar && d.radar.past) || []).slice(-RADAR.jumlah);
+    if (!past.length || !d.host) throw new Error("kosong");
+    rdMain(false);
+    if (rd.aktif) { rd.peta.removeLayer(rd.aktif); rd.aktif = null; }
+    rd.lapisan = []; rd.bingkai = past; rd.host = d.host; rd.waktu = Date.now();
+    const g = rdEl("rd-geser"); g.max = past.length - 1;
+    rd.peta.invalidateSize();
+    rdTampil(past.length - 1);
+    rdStatus("");
+  } catch (e) {
+    rdStatus(window.L ? "Radar gagal dimuat. Cek internet, lalu tekan Muat ulang radar." : "Peta gagal dimuat. Cek internet, lalu tekan Muat ulang radar.", true);
+  }
+  rd.muat = false;
+}
+function radarBuka() { setTimeout(() => rdMuat(false), 380); }   // tunggu transisi halaman selesai
+function radarTutup() { if (rd.main) rdMain(false); }
+
+rdEl("rd-main").addEventListener("click", () => { if (!rd.bingkai.length) return; rdMain(!rd.main); });
+rdEl("rd-geser").addEventListener("input", e => { rdMain(false); rdTampil(+e.target.value); });
+rdEl("rd-ulang").addEventListener("click", () => rdMuat(true));
 
 /* ================= Tautan BMKG dibuka di dalam aplikasi ================= */
 document.addEventListener("click", e => {
