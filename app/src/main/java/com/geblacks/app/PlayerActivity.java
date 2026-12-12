@@ -1,11 +1,15 @@
 package com.geblacks.app;
 
 import android.app.Activity;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.GestureDetector;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
@@ -21,12 +25,19 @@ import androidx.media3.ui.PlayerView;
 /**
  * Layar pemutar CCTV (link m3u8), layar penuh.
  * Kalau sambungan putus, otomatis mencoba lagi tiap 5 detik.
+ * Bisa diputar miring (landscape) otomatis, dicubit untuk zoom, dan diketuk dua kali untuk reset zoom.
  */
 public class PlayerActivity extends Activity {
 
     private ExoPlayer player;
     private PlayerView view;
     private TextView label;
+    private FrameLayout root;
+    private float skala = 1f;
+    private float geserX = 0f;
+    private float geserY = 0f;
+    private ScaleGestureDetector pencubit;
+    private GestureDetector pengetuk;
     private String nama;
     private String link;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -41,10 +52,11 @@ public class PlayerActivity extends Activity {
         if (nama == null) nama = "CCTV";
         if (link == null) link = "";
 
-        FrameLayout root = new FrameLayout(this);
+        root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
 
         view = new PlayerView(this);
+        view.setUseController(false); // sentuhan dipakai untuk zoom
         root.addView(view, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -62,6 +74,75 @@ public class PlayerActivity extends Activity {
 
         setContentView(root);
         label.setText("● Menyambung: " + nama);
+
+        // zoom: cubit dua jari, geser untuk melihat bagian lain, ketuk dua kali untuk kembali
+        pencubit = new ScaleGestureDetector(this, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            @Override
+            public boolean onScale(ScaleGestureDetector d) {
+                skala = Math.max(1f, Math.min(6f, skala * d.getScaleFactor()));
+                terapkanZoom();
+                return true;
+            }
+        });
+        pengetuk = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onDown(MotionEvent e) {
+                return true;
+            }
+
+            @Override
+            public boolean onScroll(MotionEvent e1, MotionEvent e2, float dx, float dy) {
+                if (skala > 1f && !pencubit.isInProgress()) {
+                    geserX -= dx;
+                    geserY -= dy;
+                    terapkanZoom();
+                }
+                return true;
+            }
+
+            @Override
+            public boolean onDoubleTap(MotionEvent e) {
+                if (skala > 1f) {
+                    skala = 1f;
+                    geserX = 0f;
+                    geserY = 0f;
+                } else {
+                    skala = 2.5f;
+                }
+                terapkanZoom();
+                return true;
+            }
+        });
+        root.setOnTouchListener((v, e) -> {
+            pencubit.onTouchEvent(e);
+            pengetuk.onTouchEvent(e);
+            return true;
+        });
+    }
+
+    private void terapkanZoom() {
+        int w = root.getWidth();
+        int h = root.getHeight();
+        float maksX = (skala - 1f) * w / 2f;
+        float maksY = (skala - 1f) * h / 2f;
+        geserX = Math.max(-maksX, Math.min(maksX, geserX));
+        geserY = Math.max(-maksY, Math.min(maksY, geserY));
+        view.setPivotX(w / 2f);
+        view.setPivotY(h / 2f);
+        view.setScaleX(skala);
+        view.setScaleY(skala);
+        view.setTranslationX(geserX);
+        view.setTranslationY(geserY);
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration konfigurasi) {
+        super.onConfigurationChanged(konfigurasi);
+        // layar diputar: zoom dikembalikan supaya gambar tidak keluar bingkai
+        skala = 1f;
+        geserX = 0f;
+        geserY = 0f;
+        terapkanZoom();
     }
 
     @Override

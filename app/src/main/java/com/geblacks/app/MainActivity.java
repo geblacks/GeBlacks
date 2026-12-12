@@ -20,7 +20,11 @@ import androidx.webkit.WebViewAssetLoader;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -117,6 +121,53 @@ public class MainActivity extends Activity {
             Intent i = new Intent(MainActivity.this, RadarActivity.class);
             i.putExtra("judul", judul);
             i.putExtra("url", url);
+            startActivity(i);
+        }
+
+        /**
+         * Mengambil data pesawat dari internet lewat Android (menghindari pembatasan CORS di WebView).
+         * Hasil dikirim kembali ke halaman lewat ambilSelesai(id, ok, teks). Hanya situs yang diizinkan.
+         */
+        @JavascriptInterface
+        public void ambilJson(final String id, final String url) {
+            final String idAman = id == null ? "0" : id.replaceAll("[^0-9]", "");
+            new Thread(() -> {
+                String hasil = null;
+                try {
+                    Uri u = Uri.parse(url);
+                    String h = u.getHost() == null ? "" : u.getHost();
+                    boolean boleh = "https".equals(u.getScheme())
+                            && (h.equals("api.airplanes.live") || h.equals("opendata.adsb.fi") || h.equals("api.adsbdb.com")
+                                    || h.equals("data.bmkg.go.id"));
+                    if (boleh) {
+                        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                        c.setConnectTimeout(8000);
+                        c.setReadTimeout(8000);
+                        c.setRequestProperty("User-Agent", "GeBlacks/1.0 (aplikasi pantau Purworejo)");
+                        c.setRequestProperty("Accept", "application/json");
+                        if (c.getResponseCode() == 200) {
+                            InputStream in = c.getInputStream();
+                            ByteArrayOutputStream out = new ByteArrayOutputStream();
+                            byte[] buf = new byte[8192];
+                            int n;
+                            while ((n = in.read(buf)) > 0 && out.size() < 2000000) out.write(buf, 0, n);
+                            in.close();
+                            hasil = out.toString("UTF-8");
+                        }
+                        c.disconnect();
+                    }
+                } catch (Exception ignored) { }
+                final String isi = hasil;
+                runOnUiThread(() -> web.evaluateJavascript("window.ambilSelesai && ambilSelesai("
+                        + idAman + "," + (isi != null) + "," + JSONObject.quote(isi == null ? "" : isi) + ")", null));
+            }).start();
+        }
+
+        /** Membuka layar monitor (grid beberapa kamera). json: {"n":4,"patroli":false,"jeda":20,"kamera":[{"nama":"..","link":".."}]} */
+        @JavascriptInterface
+        public void monitor(String json) {
+            Intent i = new Intent(MainActivity.this, MonitorActivity.class);
+            i.putExtra("json", json);
             startActivity(i);
         }
 
