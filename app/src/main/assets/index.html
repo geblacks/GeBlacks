@@ -488,7 +488,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     </div>
     <p id="rd-status">Memuat radar…</p>
     <button class="tombol kaca" type="button" id="rd-ulang">Muat ulang radar</button>
-    <p class="catatan">Warna lebih pekat berarti hujan lebih deras. Data radar dari RainViewer (bersumber dari radar BMKG), peta dasar © OpenStreetMap © CARTO. Titik biru di peta menandai Purworejo.</p>
+    <p class="catatan">Warna lebih pekat berarti hujan lebih deras. Data radar dari RainViewer (bersumber dari radar BMKG), peta dasar © Esri. Titik biru di peta menandai Purworejo.</p>
   </div>
 </section>
 
@@ -1227,8 +1227,7 @@ function rdBuatPeta() {
   const peta = L.map("peta", { center: RADAR.pusat, zoom: RADAR.zoomAwal, minZoom: 5, maxZoom: 10, zoomControl: false, attributionControl: true });
   peta.attributionControl.setPrefix(false);
   const DASAR = [
-    ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd" }, "© OpenStreetMap © CARTO"],
-    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {}, "Tiles © Esri"],
+    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {}, "Peta © Esri, HERE, Garmin, OpenStreetMap"],
     ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", {}, "© OpenStreetMap contributors"]
   ];
   let nomor = -1, dasar = null;
@@ -1238,6 +1237,9 @@ function rdBuatPeta() {
     const [url, opsi, kredit] = DASAR[nomor]; let ok = 0, salah = 0;
     peta.attributionControl._attributions = {};
     dasar = L.tileLayer(url, Object.assign({ maxZoom: 10, attribution: kredit + " · Radar: RainViewer" }, opsi)).addTo(peta);
+    if (nomor === 0) { // nama kota & jalan di atas peta dasar Esri
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 10, zIndex: 8, opacity: 0.9 }).addTo(peta);
+    }
     const mine = nomor;
     dasar.on("tileload", () => { ok++; });
     dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
