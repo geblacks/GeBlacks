@@ -284,6 +284,69 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 #rd-status{margin:0;font-size:13px;color:var(--muted);text-align:center}
 #rd-status.salah{color:#ffb4b4}
 .salah-sumber{color:#ffd37a!important}
+/* ---------- Pesawat ---------- */
+.kartu-pesawat{display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);min-width:0;margin-top:10px}
+.kartu-pesawat .bulat{width:42px;height:42px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.kartu-pesawat .bulat svg{width:22px;height:22px}
+.kartu-pesawat .teks{min-width:0;flex:1}
+.kartu-pesawat b{display:block;font-size:14px;line-height:1.25}
+.kartu-pesawat small{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kartu-pesawat svg.chev{width:16px;height:16px;flex:none;opacity:.8}
+#peta-psw{position:relative;height:min(42vh,380px);border-radius:22px;overflow:hidden;background:#0b1526;border:1px solid var(--line)}
+.psw-daftar{display:flex;flex-direction:column;gap:10px}
+.psw-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:left;width:100%;color:inherit;font:inherit}
+.psw-item .arah{width:40px;height:40px;border-radius:50%;background:rgba(255,209,102,.14);display:grid;place-items:center;flex:none}
+.psw-item .arah svg{width:22px;height:22px;fill:#ffd166}
+.psw-item .isi-psw{min-width:0;flex:1}
+.psw-item b{display:block;font-size:14px;line-height:1.25}
+.psw-item .tujuan{display:block;font-size:13px;margin-top:2px}
+.psw-item small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.psw-kosong{padding:18px;text-align:center;color:var(--muted);font-size:13px;border-radius:18px;border:1px dashed var(--line)}
+.psw-ikon{width:30px;height:30px;display:grid;place-items:center;transition:transform .6s linear}
+.psw-ikon svg{width:26px;height:26px;fill:#ffd166;stroke:#07101f;stroke-width:.8px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+/* ---------- Dashboard, gempa, sholat, monitor ---------- */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:6px}
+.dash .kartu-pesawat{grid-column:1/-1;margin-top:0}
+.kartu-dash{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:22px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);min-width:0;text-align:left;transition:transform .2s}
+.kartu-dash:active{transform:scale(.98)}
+.kartu-dash .kepala{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.kartu-dash .kepala svg{width:15px;height:15px;flex:none}
+.kartu-dash .nilai{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;min-height:30px;display:flex;align-items:center}
+.kartu-dash .kecil{font-size:12px;color:var(--muted);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mag{display:inline-grid;place-items:center;min-width:48px;padding:3px 9px;border-radius:12px;font-weight:800;font-size:18px;background:#2563eb;color:#fff;font-variant-numeric:tabular-nums;flex:none}
+.mag.m2{background:#b88a08}.mag.m3{background:#e0701a}.mag.m4{background:#d63031}
+.peta-kotak{position:relative;height:min(42vh,380px);border-radius:22px;overflow:hidden;background:#0b1526;border:1px solid var(--line)}
+.gp-daftar,.shl-daftar{display:flex;flex-direction:column;gap:10px}
+.gp-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:left;width:100%}
+.gp-item .isi-gp{min-width:0;flex:1}
+.gp-item b{display:block;font-size:14px;line-height:1.3}
+.gp-item small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.gp-utama{display:flex;flex-direction:column;gap:8px}
+.gp-utama .baris-gp{display:flex;align-items:center;gap:12px}
+.gp-utama .mag{font-size:26px;min-width:68px;padding:8px 10px}
+.gp-utama b{font-size:15px;line-height:1.3}
+.gp-utama .rinci{font-size:12.5px;color:var(--muted);line-height:1.5}
+.shl-daftar{gap:8px}
+.shl-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:16px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+.shl-baris.lewat{opacity:.55}
+.shl-baris.berikut{border-color:transparent;background:linear-gradient(120deg,#2f7bf5,#1a4fcf);box-shadow:0 10px 24px rgba(37,99,235,.3)}
+.shl-baris span{font-weight:700;font-size:15px}
+.shl-baris small{display:block;color:var(--muted);font-size:11.5px;font-weight:500;margin-top:2px}
+.shl-baris.berikut small{color:#d6e4ff}
+.shl-baris b{font-size:18px;font-variant-numeric:tabular-nums}
+.shl-pisah{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:6px 2px 0}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px 0;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:800;font-size:16px}
+.seg button.aktif{background:var(--accent2);border-color:transparent}
+.mon-kartu{padding:14px;border-radius:22px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.mon-kartu h3{margin:0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mon-baris{flex-direction:row!important;text-align:left;display:flex;color:var(--fg);font-weight:500;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);font-size:14px}
+.mon-baris input{padding:0;width:20px;height:20px;accent-color:var(--accent);flex:none}
+.mon-baris span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mon-aksi{display:flex;gap:8px;flex-wrap:wrap}
+.mon-aksi .tombol{padding:9px 12px;font-size:13px}
+#mon-jeda{background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit}
+.mon-atur{flex-direction:row!important;color:var(--fg);font-weight:500;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
@@ -382,6 +445,24 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
   </a>
 
   <div class="isi" style="margin-top:18px">
+    <div class="dash">
+      <a class="kartu-dash" href="#gempa">
+        <span class="kepala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>Gempa terbaru</span>
+        <span class="nilai" id="gp-mag">--</span>
+        <span class="kecil" id="gp-ket">Memuat…</span>
+      </a>
+      <a class="kartu-dash" href="#sholat">
+        <span class="kepala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Sholat berikutnya</span>
+        <span class="nilai" id="sh-nama">--</span>
+        <span class="kecil" id="sh-ket">--</span>
+      </a>
+      <a class="kartu-pesawat" href="#pesawat">
+      <span class="bulat"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+      <span class="teks"><b>Pesawat di atas Purworejo</b><small id="psw-ringkas">Memuat…</small></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    </div>
+
     <div class="bagian">
       <h2><span class="titik-live"></span>Live CCTV</h2>
       <a class="lihat" href="#cctv">Lihat Semua <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -420,6 +501,10 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
     </button>
   </div>
   <div class="isi">
+    <a class="tombol" href="#monitor">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+      Mode Monitor · grid &amp; patroli
+    </a>
     <div class="kisi" id="kisi"></div>
     <a class="tombol kaca" href="#pengaturan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -492,8 +577,76 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
   </div>
 </section>
 
+<!-- ======================= PESAWAT ======================= -->
+<section class="halaman" id="hal-pesawat" data-urut="4">
+  <div class="judul-hal"><div>
+    <a class="kembali" href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Beranda</a>
+    <h1>Pesawat di Atas Kota</h1><p id="psw-sub">Dalam 40 km dari Purworejo</p>
+  </div></div>
+  <div class="isi">
+    <div id="peta-psw"></div>
+    <p id="rd-psw-status" class="catatan" hidden></p>
+    <div class="psw-daftar" id="daftar-psw"></div>
+    <button class="tombol kaca" type="button" id="psw-ulang">Perbarui sekarang</button>
+    <p class="catatan">Posisi dan tipe pesawat dari data ADS-B sukarelawan (airplanes.live, cadangan adsb.fi). Kota tujuan dicari dari nomor penerbangan lewat adsbdb, jadi sebagian pesawat tidak punya info tujuan. Pesawat yang tidak memancarkan ADS-B tidak tampil. Hanya untuk informasi, bukan untuk navigasi.</p>
+  </div>
+</section>
+
+<!-- ======================= GEMPA ======================= -->
+<section class="halaman" id="hal-gempa" data-urut="0">
+  <div class="judul-hal"><div>
+    <a class="kembali" href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Beranda</a>
+    <h1>Gempa Bumi</h1><p id="gp-sub">Data BMKG</p>
+  </div></div>
+  <div class="isi">
+    <div class="kartu-dash gp-utama" id="gp-utama"><span class="kecil">Memuat…</span></div>
+    <div id="peta-gp" class="peta-kotak"></div>
+    <p id="gp-status" class="catatan" hidden></p>
+    <div class="gp-daftar" id="gp-daftar"></div>
+    <button class="tombol kaca" type="button" id="gp-ulang">Perbarui sekarang</button>
+    <p class="catatan">Sumber: BMKG (gempa terbaru, M 5,0+, dan gempa yang dirasakan). Titik di peta: lebih besar dan lebih merah berarti lebih kuat. Jarak dihitung dari pusat kota Purworejo.</p>
+  </div>
+</section>
+
+<!-- ======================= SHOLAT ======================= -->
+<section class="halaman" id="hal-sholat" data-urut="0">
+  <div class="judul-hal"><div>
+    <a class="kembali" href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Beranda</a>
+    <h1>Jadwal Sholat</h1><p id="shl-sub">Purworejo</p>
+  </div></div>
+  <div class="isi">
+    <div class="shl-daftar" id="shl-daftar"></div>
+    <p class="catatan">Dihitung di HP untuk Purworejo dengan parameter Kemenag (Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ditambah ihtiyat 2 menit). Hasilnya sudah dicocokkan dengan jadwal Kemenag, tapi bisa berbeda sekitar 1 menit. Dhuha dan sepertiga malam terakhir (Tahajud) adalah perkiraan.</p>
+  </div>
+</section>
+
+<!-- ======================= MONITOR ======================= -->
+<section class="halaman" id="hal-monitor" data-urut="0">
+  <div class="judul-hal"><div>
+    <a class="kembali" href="#cctv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>CCTV</a>
+    <h1>Mode Monitor</h1><p id="mon-ringkas">Beberapa kamera sekaligus</p>
+  </div></div>
+  <div class="isi">
+    <div class="mon-kartu">
+      <h3>Jumlah kamera di layar</h3>
+      <div class="seg" id="mon-n"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="4">4</button><button type="button" data-n="6">6</button></div>
+      <label class="mon-atur"><span>Patroli (ganti kamera otomatis)</span><input type="checkbox" id="mon-patroli" style="width:22px;height:22px;padding:0;flex:none;accent-color:var(--accent)"></label>
+      <label class="mon-atur"><span>Jeda ganti</span>
+        <select id="mon-jeda"><option value="10">10 detik</option><option value="20">20 detik</option><option value="30">30 detik</option><option value="60">1 menit</option></select></label>
+    </div>
+    <div class="mon-kartu">
+      <h3>Kamera yang dipantau</h3>
+      <div class="mon-aksi"><button class="tombol kaca" type="button" id="mon-semua">Pilih semua</button><button class="tombol kaca" type="button" id="mon-kosong">Kosongkan</button></div>
+      <div id="mon-daftar"></div>
+    </div>
+    <button class="tombol" type="button" id="mon-mulai">Mulai Monitor</button>
+    <p class="catatan" id="mon-info-web" hidden>Monitor hanya bisa dipakai di aplikasi GeBlacks (APK).</p>
+    <p class="catatan">Kalau tidak ada kamera dipilih, semua kamera dipakai. Ketuk satu kamera di layar monitor untuk membukanya layar penuh. Putar HP miring supaya grid lebih lebar. Video diputar tanpa suara dan berkualitas rendah supaya ringan; 6 kamera sekaligus cukup berat untuk HP dan kuota.</p>
+  </div>
+</section>
+
 <!-- ======================= TENTANG ======================= -->
-<section class="halaman" id="hal-tentang" data-urut="4">
+<section class="halaman" id="hal-tentang" data-urut="5">
   <div class="judul-hal"><div><h1>Tentang</h1><p>Informasi aplikasi</p></div></div>
   <div class="isi">
     <div class="kartu profil">
@@ -726,8 +879,8 @@ function putar(k) {
 }
 
 /* ================= Pindah halaman (dengan transisi) ================= */
-const HAL = ["beranda", "cctv", "cuaca", "radar", "tentang"];
-const NAVI = { beranda: 0, cctv: 1, cuaca: 2, radar: 2, tentang: 3 }; // radar ikut menyalakan tombol Cuaca
+const HAL = ["beranda", "cctv", "monitor", "cuaca", "radar", "pesawat", "gempa", "sholat", "tentang"];
+const NAVI = { beranda: 0, cctv: 1, monitor: 1, cuaca: 2, radar: 2, pesawat: 0, gempa: 0, sholat: 0, tentang: 3 }; // halaman anak ikut menyalakan tombol induknya
 let halSekarang = null;
 
 function tampilkan(nama) {
@@ -743,6 +896,8 @@ function tampilkan(nama) {
   document.getElementById("nav").style.setProperty("--i", ni);
   halSekarang = nama;
   if (nama === "radar") radarBuka(); else radarTutup();
+  pswAtur(nama);
+  gpAtur(nama); shlAtur(nama); monAtur(nama);
 }
 
 function bukaLembar(buka) { document.body.classList.toggle("lembar-buka", buka); }
@@ -1317,6 +1472,510 @@ function radarTutup() { if (rd.main) rdMain(false); }
 rdEl("rd-main").addEventListener("click", () => { if (!rd.bingkai.length) return; rdMain(!rd.main); });
 rdEl("rd-geser").addEventListener("input", e => { rdMain(false); rdTampil(+e.target.value); });
 rdEl("rd-ulang").addEventListener("click", () => rdMuat(true));
+
+/* ================= Pesawat di atas Purworejo (ADS-B) ================= */
+const PSW = { pusat: [-7.7133, 110.0089], km: 40, jeda: 25000 };
+const MASKAPAI = {
+  GIA: "Garuda Indonesia", LNI: "Lion Air", BTK: "Batik Air", CTV: "Citilink", SJY: "Sriwijaya Air", AWQ: "Indonesia AirAsia",
+  WON: "Wings Air", SJV: "Super Air Jet", TGW: "Scoot", SIA: "Singapore Airlines", MAS: "Malaysia Airlines", AXM: "AirAsia",
+  QFA: "Qantas", CPA: "Cathay Pacific", UAE: "Emirates", QTR: "Qatar Airways", ETD: "Etihad", JST: "Jetstar", VOZ: "Virgin Australia"
+};
+const TIPE = {
+  B737: "Boeing 737", B738: "Boeing 737-800", B739: "Boeing 737-900", B38M: "Boeing 737 MAX 8", B39M: "Boeing 737 MAX 9",
+  B772: "Boeing 777-200", B77W: "Boeing 777-300ER", B788: "Boeing 787-8", B789: "Boeing 787-9", B78X: "Boeing 787-10",
+  A319: "Airbus A319", A320: "Airbus A320", A20N: "Airbus A320neo", A321: "Airbus A321", A21N: "Airbus A321neo",
+  A332: "Airbus A330-200", A333: "Airbus A330-300", A339: "Airbus A330-900", A359: "Airbus A350-900", A35K: "Airbus A350-1000", A388: "Airbus A380",
+  AT72: "ATR 72", AT75: "ATR 72-500", AT76: "ATR 72-600", DH8D: "Dash 8 Q400", E190: "Embraer 190", C208: "Cessna Caravan", B190: "Beechcraft 1900"
+};
+const psw = { daftar: [], ok: null, pesan: "", waktu: 0, muat: false, timer: null, rute: {}, peta: null, penanda: {}, jalan: false };
+const IKON_PESAWAT = '<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+
+/* Ambil teks dari internet. Kalau diblokir aturan browser (CORS), diambil lewat bagian Android. */
+const tungguAmbil = {}; let noAmbil = 0;
+window.ambilSelesai = function (id, ok, teks) { const f = tungguAmbil[id]; if (f) { delete tungguAmbil[id]; f(ok ? teks : null); } };
+function ambilAndroid(url, batas) {
+  return new Promise(sel => {
+    const id = ++noAmbil; tungguAmbil[id] = sel;
+    setTimeout(() => { if (tungguAmbil[id]) { delete tungguAmbil[id]; sel(null); } }, batas);
+    try { Android.ambilJson(String(id), url); } catch (e) { delete tungguAmbil[id]; sel(null); }
+  });
+}
+async function ambilTeks(url, batas) {
+  batas = batas || 10000;
+  const kt = new AbortController(), t = setTimeout(() => kt.abort(), batas);
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: kt.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.text();
+  } catch (e) {
+    if (window.Android && Android.ambilJson) { const x = await ambilAndroid(url, batas); if (x !== null) return x; }
+    throw e;
+  } finally { clearTimeout(t); }
+}
+
+const radRad = d => d * Math.PI / 180;
+function jarakKm(la1, lo1, la2, lo2) {
+  const dla = radRad(la2 - la1), dlo = radRad(lo2 - lo1);
+  const a = Math.sin(dla / 2) ** 2 + Math.cos(radRad(la1)) * Math.cos(radRad(la2)) * Math.sin(dlo / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+function arahDari(la1, lo1, la2, lo2) {
+  const y = Math.sin(radRad(lo2 - lo1)) * Math.cos(radRad(la2));
+  const x = Math.cos(radRad(la1)) * Math.sin(radRad(la2)) - Math.sin(radRad(la1)) * Math.cos(radRad(la2)) * Math.cos(radRad(lo2 - lo1));
+  const b = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  return ["utara", "timur laut", "timur", "tenggara", "selatan", "barat daya", "barat", "barat laut"][Math.round(b / 45) % 8];
+}
+const angka = n => Math.round(n).toLocaleString("id-ID");
+
+function urai(d) {
+  const arr = (d && (d.ac || d.aircraft)) || [];
+  const hasil = [];
+  for (const a of arr) {
+    if (typeof a.lat !== "number" || typeof a.lon !== "number") continue;
+    if (a.alt_baro === "ground") continue;
+    const km = jarakKm(PSW.pusat[0], PSW.pusat[1], a.lat, a.lon);
+    if (km > PSW.km) continue;
+    const cs = String(a.flight || "").trim().toUpperCase();
+    hasil.push({
+      hex: String(a.hex || cs || Math.random()), cs, tipe: a.t || "", desc: a.desc || "", lat: a.lat, lon: a.lon,
+      tinggi: typeof a.alt_baro === "number" ? a.alt_baro : (typeof a.alt_geom === "number" ? a.alt_geom : null),
+      laju: typeof a.gs === "number" ? a.gs * 1.852 : null,
+      arah: typeof a.track === "number" ? a.track : (typeof a.true_heading === "number" ? a.true_heading : 0),
+      km, mata: arahDari(PSW.pusat[0], PSW.pusat[1], a.lat, a.lon)
+    });
+  }
+  return hasil.sort((x, y) => x.km - y.km);
+}
+
+async function ambilPesawat() {
+  const nm = (PSW.km / 1.852).toFixed(1), la = PSW.pusat[0], lo = PSW.pusat[1];
+  const sumber = [
+    ["airplanes.live", "https://api.airplanes.live/v2/point/" + la + "/" + lo + "/" + nm],
+    ["adsb.fi", "https://opendata.adsb.fi/api/v3/lat/" + la + "/lon/" + lo + "/dist/" + nm]
+  ];
+  const galat = [];
+  for (const [nama, url] of sumber) {
+    try { return urai(JSON.parse(await ambilTeks(url, 10000))); }
+    catch (e) { galat.push(nama + ": " + ((e && e.name === "AbortError") ? "terlalu lama" : (e && e.message) || "gagal")); }
+  }
+  throw new Error(galat.join("; "));
+}
+
+/* Tujuan penerbangan dicari dari nomor penerbangan (callsign). Hasil disimpan sementara di memori saja. */
+const POLA_MASKAPAI = /^[A-Z]{3}\d{1,4}[A-Z]{0,2}$/;
+async function carikanRute(daftar) {
+  const perlu = daftar.filter(p => POLA_MASKAPAI.test(p.cs)).filter(p => {
+    const r = psw.rute[p.cs]; if (!r) return true;
+    return Date.now() - r.waktu > (r.data ? 6 * 3600e3 : 30 * 60e3);
+  }).slice(0, 6);
+  let berubah = false;
+  for (const p of perlu) {
+    let data = null;
+    try {
+      const j = JSON.parse(await ambilTeks("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(p.cs), 8000));
+      const fr = j && j.response && j.response.flightroute;
+      if (fr && fr.destination) data = {
+        maskapai: fr.airline && fr.airline.name || "",
+        asal: fr.origin ? ((fr.origin.municipality || fr.origin.name || "") + (fr.origin.iata_code ? " (" + fr.origin.iata_code + ")" : "")) : "",
+        tujuan: (fr.destination.municipality || fr.destination.name || "") + (fr.destination.iata_code ? " (" + fr.destination.iata_code + ")" : "")
+      };
+    } catch (e) { data = null; }
+    psw.rute[p.cs] = { data, waktu: Date.now() }; berubah = true;
+    await new Promise(r => setTimeout(r, 400));
+  }
+  return berubah;
+}
+
+function namaMaskapai(p) {
+  const r = psw.rute[p.cs] && psw.rute[p.cs].data;
+  if (POLA_MASKAPAI.test(p.cs)) return MASKAPAI[p.cs.slice(0, 3)] || (r && r.maskapai) || ("Maskapai " + p.cs.slice(0, 3));
+  return "Penerbangan umum / tidak diketahui";
+}
+function namaTipe(p) {
+  if (TIPE[p.tipe]) return TIPE[p.tipe];
+  if (p.desc) return p.desc.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  return p.tipe || "Tipe tidak diketahui";
+}
+function teksTujuan(p) {
+  const e = psw.rute[p.cs];
+  if (!POLA_MASKAPAI.test(p.cs)) return "Tujuan tidak tersedia";
+  if (!e) return "Mencari tujuan…";
+  return e.data ? e.data.tujuan : "Tujuan tidak diketahui";
+}
+
+function pswRender() {
+  const kecil = document.getElementById("psw-ringkas");
+  if (kecil) {
+    if (psw.ok === null) kecil.textContent = "Memuat…";
+    else if (!psw.ok && !psw.daftar.length) kecil.textContent = "Data pesawat belum bisa dimuat";
+    else if (!psw.daftar.length) kecil.textContent = "Tidak ada pesawat dalam " + PSW.km + " km";
+    else { const p = psw.daftar[0]; kecil.textContent = psw.daftar.length + " pesawat · terdekat " + (p.cs || "tanpa nomor") + " → " + teksTujuan(p).replace("Tujuan tidak diketahui", "tujuan ?").replace("Mencari tujuan…", "…"); }
+  }
+  const dl = document.getElementById("daftar-psw"); if (!dl) return;
+  const st = document.getElementById("rd-psw-status");
+  st.hidden = psw.ok !== false && !psw.pesan; st.textContent = psw.ok === false ? "⚠ Data pesawat gagal dimuat (" + psw.pesan + "). Menampilkan data terakhir bila ada." : "";
+  st.style.color = psw.ok === false ? "#ffd37a" : "";
+  if (!psw.daftar.length) {
+    dl.innerHTML = '<div class="psw-kosong">' + (psw.ok === null ? "Memuat data pesawat…" : "Tidak ada pesawat terdeteksi saat ini.") + "</div>";
+  } else {
+    dl.innerHTML = psw.daftar.map(p => {
+      const info = [p.tinggi !== null ? angka(p.tinggi) + " ft" : "", p.laju !== null ? angka(p.laju) + " km/j" : "", p.km.toFixed(0) + " km arah " + p.mata].filter(Boolean).join(" · ");
+      return '<button type="button" class="psw-item" data-hex="' + esc(p.hex) + '"><span class="arah" style="transform:rotate(' + Math.round(p.arah) + 'deg)">' + IKON_PESAWAT + '</span><span class="isi-psw"><b>' + esc(namaMaskapai(p)) + (p.cs ? " · " + esc(p.cs) : "") + '</b><span class="tujuan">' + esc(namaTipe(p)) + " → " + esc(teksTujuan(p)) + "</span><small>" + esc(info) + "</small></span></button>";
+    }).join("");
+  }
+  pswPenanda();
+  const sub = document.getElementById("psw-sub");
+  if (sub) sub.textContent = "Dalam " + PSW.km + " km dari Purworejo" + (psw.waktu ? " · " + jamDari(psw.waktu) + " WIB" : "");
+}
+document.getElementById("daftar-psw").addEventListener("click", e => {
+  const b = e.target.closest(".psw-item"); if (!b || !psw.peta) return;
+  const p = psw.daftar.find(x => x.hex === b.dataset.hex); if (!p) return;
+  psw.peta.setView([p.lat, p.lon], Math.max(psw.peta.getZoom(), 9));
+  document.getElementById("peta-psw").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+function pswPenanda() {
+  if (!psw.peta || !window.L) return;
+  const ada = new Set();
+  for (const p of psw.daftar) {
+    ada.add(p.hex);
+    const ikon = L.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="psw-ikon" style="transform:rotate(' + Math.round(p.arah) + 'deg)">' + IKON_PESAWAT + "</div>" });
+    const teks = (p.cs || "tanpa nomor") + " · " + namaTipe(p);
+    let m = psw.penanda[p.hex];
+    if (!m) { m = L.marker([p.lat, p.lon], { icon: ikon, keyboard: false }).addTo(psw.peta); m.bindTooltip(teks); psw.penanda[p.hex] = m; }
+    else { m.setLatLng([p.lat, p.lon]); m.setIcon(ikon); m.setTooltipContent(teks); }
+  }
+  for (const h of Object.keys(psw.penanda)) if (!ada.has(h)) { psw.peta.removeLayer(psw.penanda[h]); delete psw.penanda[h]; }
+}
+
+function pswBuatPeta() {
+  if (psw.peta || !window.L) return;
+  const peta = L.map("peta-psw", { center: PSW.pusat, zoom: 9, minZoom: 6, maxZoom: 12, zoomControl: false, attributionControl: true });
+  peta.attributionControl.setPrefix(false);
+  const DASAR = [
+    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "Peta © Esri, HERE, Garmin, OpenStreetMap"],
+    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© OpenStreetMap contributors"]
+  ];
+  let nomor = -1, dasar = null;
+  const pakai = () => {
+    nomor++; if (nomor >= DASAR.length) return;
+    if (dasar) peta.removeLayer(dasar);
+    let ok = 0, salah = 0; const mine = nomor;
+    peta.attributionControl._attributions = {};
+    dasar = L.tileLayer(DASAR[nomor][0], { maxZoom: 12, attribution: DASAR[nomor][1] + " · ADS-B: airplanes.live" }).addTo(peta);
+    if (nomor === 0) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 12, zIndex: 8, opacity: 0.9 }).addTo(peta);
+    dasar.on("tileload", () => { ok++; });
+    dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
+  };
+  pakai();
+  L.control.zoom({ position: "topright" }).addTo(peta);
+  L.circle(PSW.pusat, { radius: PSW.km * 1000, color: "#3d8bff", weight: 1.5, dashArray: "6 6", fill: false }).addTo(peta);
+  L.circleMarker(PSW.pusat, { radius: 6, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 }).bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
+  psw.peta = peta;
+}
+
+async function pswMuat() {
+  if (psw.muat) return; psw.muat = true;
+  try {
+    psw.daftar = await ambilPesawat(); psw.ok = true; psw.pesan = ""; psw.waktu = Date.now();
+    pswRender();
+    if (await carikanRute(psw.daftar)) pswRender();
+  } catch (e) { psw.ok = false; psw.pesan = (e && e.message) || "gagal"; pswRender(); }
+  psw.muat = false;
+}
+function pswJadwal() {
+  clearTimeout(psw.timer);
+  if (!psw.jalan || document.hidden) return;
+  psw.timer = setTimeout(async () => { await pswMuat(); pswJadwal(); }, PSW.jeda);
+}
+function pswAtur(nama) {
+  const perlu = nama === "beranda" || nama === "pesawat";
+  if (perlu && !psw.jalan) { psw.jalan = true; if (Date.now() - psw.waktu > 15000) pswMuat(); pswJadwal(); }
+  else if (!perlu && psw.jalan) { psw.jalan = false; clearTimeout(psw.timer); }
+  if (nama === "pesawat") {
+    rdMuatLeaflet().then(() => { setTimeout(() => { pswBuatPeta(); if (psw.peta) { psw.peta.invalidateSize(); pswPenanda(); } }, 380); }).catch(() => {});
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(psw.timer);
+  else if (psw.jalan) { if (Date.now() - psw.waktu > 15000) pswMuat(); pswJadwal(); }
+});
+document.getElementById("psw-ulang").addEventListener("click", () => pswMuat());
+
+/* ================= Gempa terbaru (BMKG) ================= */
+const GP_URL = "https://data.bmkg.go.id/DataMKG/TEWS/";
+const KUNCI_GEMPA = "geblacks-gempa";
+const gp = { daftar: [], ok: null, pesan: "", waktu: 0, muat: false, timer: null, jalan: false, peta: null, lapis: null, titik: {} };
+try { const c = JSON.parse(localStorage.getItem(KUNCI_GEMPA)); if (Array.isArray(c)) gp.daftar = c; } catch (e) {}
+
+function gpUrai(g) {
+  const k = String(g.Coordinates || "").split(",").map(Number);
+  if (k.length < 2 || !isFinite(k[0]) || !isFinite(k[1])) return null;
+  const t = Date.parse(g.DateTime || "");
+  const mag = parseFloat(g.Magnitude);
+  return {
+    t: isFinite(t) ? t : null, tgl: g.Tanggal || "", jam: g.Jam || "", mag: isFinite(mag) ? mag : 0,
+    dalam: g.Kedalaman || "", wilayah: g.Wilayah || "", lat: k[0], lon: k[1], rasa: g.Dirasakan || "", potensi: g.Potensi || "",
+    km: jarakKm(PSW.pusat[0], PSW.pusat[1], k[0], k[1])
+  };
+}
+function gpDaftarDari(d) {
+  const x = d && d.Infogempa && d.Infogempa.gempa;
+  return (Array.isArray(x) ? x : (x ? [x] : [])).map(gpUrai).filter(Boolean);
+}
+const gpKelas = m => m >= 6 ? "m4" : m >= 5 ? "m3" : m >= 4 ? "m2" : "m1";
+function gpLalu(g) {
+  if (!g.t) return g.tgl + " " + g.jam;
+  const mnt = Math.max(0, Math.round((Date.now() - g.t) / 60000));
+  if (mnt < 60) return mnt + " menit lalu";
+  if (mnt < 1440) return Math.round(mnt / 60) + " jam lalu";
+  return Math.round(mnt / 1440) + " hari lalu";
+}
+function gpWaktu(g) {
+  if (!g.t) return g.tgl + " " + g.jam;
+  return new Date(g.t).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) + " WIB";
+}
+
+async function gpMuat() {
+  if (gp.muat) return; gp.muat = true;
+  const galat = []; let semua = [];
+  const gabung = () => {
+    const unik = {};
+    semua.forEach(g => { unik[(g.t || (g.tgl + g.jam)) + "|" + g.lat + "," + g.lon] = g; });
+    gp.daftar = Object.values(unik).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 30);
+    gp.ok = true; gp.waktu = Date.now(); gpRender(); // tampil begitu satu daftar sudah datang
+  };
+  await Promise.all(["autogempa.json", "gempadirasakan.json", "gempaterkini.json"].map(async f => {
+    try { const hasil = gpDaftarDari(JSON.parse(await ambilTeks(GP_URL + f, 10000))); semua = semua.concat(hasil); gabung(); }
+    catch (e) { galat.push(f + ": " + ((e && e.name === "AbortError") ? "terlalu lama" : (e && e.message) || "gagal")); }
+  }));
+  if (semua.length) { gp.pesan = galat.join("; "); try { localStorage.setItem(KUNCI_GEMPA, JSON.stringify(gp.daftar)); } catch (e) {} }
+  else { gp.ok = false; gp.pesan = galat.join("; ") || "tidak ada data"; }
+  gp.muat = false; gpRender();
+}
+
+function gpRender() {
+  const a = gp.daftar[0];
+  const mag = document.getElementById("gp-mag"), ket = document.getElementById("gp-ket");
+  if (mag && ket) {
+    if (!a) { mag.textContent = "--"; ket.textContent = gp.ok === false ? "Data gempa belum bisa dimuat" : "Memuat…"; }
+    else {
+      mag.innerHTML = '<span class="mag ' + gpKelas(a.mag) + '">M ' + a.mag.toFixed(1).replace(".", ",") + "</span>";
+      ket.textContent = a.wilayah + " · " + gpLalu(a) + (gp.ok === false ? " (data lama)" : "");
+    }
+  }
+  const utama = document.getElementById("gp-utama"); if (!utama) return;
+  const st = document.getElementById("gp-status");
+  st.hidden = gp.ok !== false && !gp.pesan;
+  st.textContent = gp.ok === false ? "⚠ Data gempa gagal dimuat (" + gp.pesan + "). Menampilkan data terakhir bila ada." : (gp.pesan ? "Sebagian data tidak terbaca: " + gp.pesan : "");
+  st.style.color = "#ffd37a";
+  if (!a) { utama.innerHTML = '<span class="kecil">' + (gp.ok === false ? "Belum ada data gempa." : "Memuat…") + "</span>"; }
+  else {
+    utama.innerHTML = '<span class="kepala">Gempa terbaru</span><div class="baris-gp"><span class="mag ' + gpKelas(a.mag) + '">M ' + a.mag.toFixed(1).replace(".", ",") + "</span><b>" + esc(a.wilayah) + "</b></div>" +
+      '<div class="rinci">' + esc(gpWaktu(a)) + " · " + esc(gpLalu(a)) + "<br>Kedalaman " + esc(a.dalam) + " · " + angka(a.km) + " km dari Purworejo" +
+      (a.potensi ? "<br>" + esc(a.potensi) : "") + (a.rasa ? "<br>Dirasakan: " + esc(a.rasa) : "") + "</div>";
+  }
+  document.getElementById("gp-sub").textContent = "Data BMKG" + (gp.waktu ? " · " + jamDari(gp.waktu) + " WIB" : "");
+  document.getElementById("gp-daftar").innerHTML = gp.daftar.map((g, i) =>
+    '<button type="button" class="gp-item" data-i="' + i + '"><span class="mag ' + gpKelas(g.mag) + '">' + g.mag.toFixed(1).replace(".", ",") + '</span><span class="isi-gp"><b>' +
+    esc(g.wilayah) + "</b><small>" + esc(gpWaktu(g)) + " · " + esc(g.dalam) + " · " + angka(g.km) + " km dari Purworejo</small></span></button>").join("");
+  gpTitik();
+}
+document.getElementById("gp-daftar").addEventListener("click", e => {
+  const b = e.target.closest(".gp-item"); if (!b || !gp.peta) return;
+  const g = gp.daftar[+b.dataset.i]; if (!g) return;
+  gp.peta.setView([g.lat, g.lon], Math.max(gp.peta.getZoom(), 7));
+  const m = gp.titik[b.dataset.i]; if (m) m.openTooltip();
+  document.getElementById("peta-gp").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+document.getElementById("gp-ulang").addEventListener("click", () => gpMuat());
+
+/* Peta dasar gelap dengan cadangan kalau satu sumber gagal */
+function dasarGelap(peta, maks, kredit) {
+  const DASAR = [
+    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "Peta © Esri, HERE, Garmin, OpenStreetMap"],
+    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© OpenStreetMap contributors"]
+  ];
+  let nomor = -1, dasar = null;
+  const pakai = () => {
+    nomor++; if (nomor >= DASAR.length) return;
+    if (dasar) peta.removeLayer(dasar);
+    let ok = 0, salah = 0; const mine = nomor;
+    peta.attributionControl._attributions = {};
+    dasar = L.tileLayer(DASAR[nomor][0], { maxZoom: maks, attribution: DASAR[nomor][1] + (kredit ? " · " + kredit : "") }).addTo(peta);
+    if (nomor === 0) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: maks, zIndex: 8, opacity: 0.9 }).addTo(peta);
+    dasar.on("tileload", () => { ok++; });
+    dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
+  };
+  pakai();
+}
+function gpBuatPeta() {
+  if (gp.peta || !window.L) return;
+  const peta = L.map("peta-gp", { center: [-6.5, 110], zoom: 5, minZoom: 3, maxZoom: 10, zoomControl: false, attributionControl: true });
+  peta.attributionControl.setPrefix(false);
+  dasarGelap(peta, 10, "Gempa: BMKG");
+  L.control.zoom({ position: "topright" }).addTo(peta);
+  L.circleMarker(PSW.pusat, { radius: 6, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 }).bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
+  gp.lapis = L.layerGroup().addTo(peta);
+  gp.peta = peta;
+}
+function gpTitik() {
+  if (!gp.peta || !gp.lapis) return;
+  gp.lapis.clearLayers(); gp.titik = {};
+  const warna = { m1: "#3d8bff", m2: "#e5b80b", m3: "#ff8c2e", m4: "#ff4d4d" };
+  const pts = [PSW.pusat];
+  gp.daftar.forEach((g, i) => {
+    const m = L.circleMarker([g.lat, g.lon], { radius: 4 + g.mag * 2, color: "#fff", weight: 1, fillColor: warna[gpKelas(g.mag)], fillOpacity: 0.75 })
+      .bindTooltip("M " + g.mag.toFixed(1) + " · " + g.wilayah, { direction: "top" }).addTo(gp.lapis);
+    gp.titik[i] = m; pts.push([g.lat, g.lon]);
+  });
+  if (pts.length > 1) { try { gp.peta.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 7 }); } catch (e) {} }
+}
+function gpJadwal() {
+  clearTimeout(gp.timer);
+  if (!gp.jalan || document.hidden) return;
+  gp.timer = setTimeout(async () => { await gpMuat(); gpJadwal(); }, 180000);
+}
+function gpAtur(nama) {
+  const perlu = nama === "beranda" || nama === "gempa";
+  if (perlu && !gp.jalan) { gp.jalan = true; if (Date.now() - gp.waktu > 60000) gpMuat(); gpJadwal(); }
+  else if (!perlu && gp.jalan) { gp.jalan = false; clearTimeout(gp.timer); }
+  if (nama === "gempa") {
+    rdMuatLeaflet().then(() => { setTimeout(() => { gpBuatPeta(); if (gp.peta) { gp.peta.invalidateSize(); gpTitik(); } }, 380); }).catch(() => {});
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(gp.timer);
+  else if (gp.jalan) { if (Date.now() - gp.waktu > 60000) gpMuat(); gpJadwal(); }
+});
+
+/* ================= Jadwal sholat (dihitung di HP, tanpa internet) ================= */
+const SHL = { lat: -7.7133, lon: 110.0089, zona: 7, subuh: 20, isya: 18, ihtiyat: 2 };
+const sinD = x => Math.sin(x * Math.PI / 180), cosD = x => Math.cos(x * Math.PI / 180), tanD = x => Math.tan(x * Math.PI / 180);
+const fixS = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+
+function shlMatahari(jd) {
+  const D = jd - 2451545.0;
+  const g = fixS(357.529 + 0.98560028 * D, 360), q = fixS(280.459 + 0.98564736 * D, 360);
+  const L = fixS(q + 1.915 * sinD(g) + 0.020 * sinD(2 * g), 360);
+  const e = 23.439 - 0.00000036 * D;
+  const RA = fixS(Math.atan2(cosD(e) * sinD(L), cosD(L)) * 180 / Math.PI, 360) / 15;
+  let eqt = q / 15 - fixS(RA, 24);
+  if (eqt > 12) eqt -= 24; else if (eqt < -12) eqt += 24;
+  return { dek: Math.asin(sinD(e) * sinD(L)) * 180 / Math.PI, eqt };
+}
+/* Hasil dalam jam desimal waktu WIB, untuk tanggal Y-M-D */
+function shlHitung(Y, M, D) {
+  let y = Y, m = M; if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  const jd0 = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + D + B - 1524.5 - SHL.lon / (15 * 24);
+  const beda = SHL.zona - SHL.lon / 15;
+  const pos = t => shlMatahari(jd0 + t / 24);
+  const siang = t => 12 - pos(t).eqt + beda;
+  const sudut = (alt, t) => {
+    const dek = pos(t).dek;
+    const c = (sinD(alt) - sinD(SHL.lat) * sinD(dek)) / (cosD(SHL.lat) * cosD(dek));
+    return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI / 15;
+  };
+  const altAshar = Math.atan(1 / (1 + tanD(Math.abs(SHL.lat - pos(15).dek)))) * 180 / Math.PI;
+  const ih = SHL.ihtiyat / 60;
+  const subuh = siang(5) - sudut(-SHL.subuh, 5) + ih;
+  const terbit = siang(6) - sudut(-0.833, 6) - ih;
+  return {
+    imsak: subuh - 10 / 60, subuh, terbit,
+    dhuha: siang(7) - sudut(4.5, 7),
+    dzuhur: siang(12) + ih,
+    ashar: siang(15) + sudut(altAshar, 15) + ih,
+    maghrib: siang(18) + sudut(-0.833, 18) + ih,
+    isya: siang(19) + sudut(-SHL.isya, 19) + ih
+  };
+}
+function shlWib() { const w = new Date(Date.now() + 7 * 3600e3); return [w.getUTCFullYear(), w.getUTCMonth() + 1, w.getUTCDate()]; }
+// pembulatan ke atas ke menit (seperti jadwal Kemenag); waktu terbit dibulatkan ke bawah supaya aman
+const shlTs = (Y, M, D, jam, bawah) => Date.UTC(Y, M - 1, D) - 7 * 3600e3 + (bawah ? Math.floor(jam * 60 + 1e-6) : Math.ceil(jam * 60 - 1e-6)) * 60e3;
+
+function shlJadwal() {
+  const [Y, M, D] = shlWib();
+  const h = shlHitung(Y, M, D);
+  const besok = new Date(Date.UTC(Y, M - 1, D) + 86400e3);
+  const hb = shlHitung(besok.getUTCFullYear(), besok.getUTCMonth() + 1, besok.getUTCDate());
+  const T = k => shlTs(Y, M, D, h[k], k === "terbit");
+  const malam = (hb.subuh + 24) - h.maghrib;
+  const tahajud = shlTs(Y, M, D, h.maghrib + malam * 2 / 3);
+  const subuhBesok = shlTs(besok.getUTCFullYear(), besok.getUTCMonth() + 1, besok.getUTCDate(), hb.subuh);
+  return {
+    wajib: [["Subuh", T("subuh")], ["Dzuhur", T("dzuhur")], ["Ashar", T("ashar")], ["Maghrib", T("maghrib")], ["Isya", T("isya")]],
+    baris: [
+      ["Imsak", T("imsak"), "", false], ["Subuh", T("subuh"), "", true], ["Terbit", T("terbit"), "matahari terbit", false],
+      ["Dhuha", T("dhuha"), "perkiraan, sampai menjelang Dzuhur", false], ["Dzuhur", T("dzuhur"), "", true], ["Ashar", T("ashar"), "", true],
+      ["Maghrib", T("maghrib"), "", true], ["Isya", T("isya"), "", true],
+      ["Tahajud", tahajud, "perkiraan awal sepertiga malam terakhir (dini hari)", false]
+    ],
+    subuhBesok
+  };
+}
+function shlLagi(ms) {
+  const mnt = Math.max(0, Math.round(ms / 60000));
+  if (mnt < 1) return "kurang dari 1 menit lagi";
+  if (mnt < 60) return mnt + " menit lagi";
+  return Math.floor(mnt / 60) + " j " + (mnt % 60) + " m lagi";
+}
+function shlRender() {
+  const j = shlJadwal(), now = Date.now();
+  let berikut = j.wajib.find(x => x[1] > now);
+  if (!berikut) berikut = ["Subuh", j.subuhBesok];
+  const nama = document.getElementById("sh-nama"), ket = document.getElementById("sh-ket");
+  if (nama) { nama.textContent = berikut[0]; ket.textContent = jamDari(berikut[1]) + " WIB · " + shlLagi(berikut[1] - now); }
+  const dl = document.getElementById("shl-daftar"); if (!dl) return;
+  dl.innerHTML = j.baris.map(b => {
+    const besok = berikut[1] === j.subuhBesok && b[0] === "Subuh";
+    const ada = b[3] && b[0] === berikut[0] && (b[1] === berikut[1] || besok);
+    const kelas = "shl-baris" + (ada ? " berikut" : (b[1] <= now ? " lewat" : ""));
+    return '<div class="' + kelas + '"><span>' + b[0] + (besok ? "<small>besok pagi</small>" : (b[2] ? "<small>" + b[2] + "</small>" : "")) + "</span><b>" + jamDari(besok ? berikut[1] : b[1]) + "</b></div>";
+  }).join("");
+  document.getElementById("shl-sub").textContent = "Purworejo · " + new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Jakarta" });
+}
+function shlAtur(nama) { if (nama === "beranda" || nama === "sholat") shlRender(); }
+setInterval(() => { if (!document.hidden && (halSekarang === "beranda" || halSekarang === "sholat")) shlRender(); }, 20000);
+
+/* ================= Mode Monitor (grid beberapa kamera + patroli) ================= */
+const KUNCI_MON = "geblacks-monitor";
+const mon = { n: 4, patroli: false, jeda: 20, pilih: [] };
+try { const c = JSON.parse(localStorage.getItem(KUNCI_MON)); if (c) { if ([1, 2, 4, 6].includes(c.n)) mon.n = c.n; mon.patroli = !!c.patroli; if (c.jeda > 0) mon.jeda = c.jeda; if (Array.isArray(c.pilih)) mon.pilih = c.pilih.filter(x => typeof x === "string"); } } catch (e) {}
+function monSimpan() { try { localStorage.setItem(KUNCI_MON, JSON.stringify(mon)); } catch (e) {} }
+function monGambar() {
+  document.querySelectorAll("#mon-n button").forEach(b => b.classList.toggle("aktif", +b.dataset.n === mon.n));
+  document.getElementById("mon-patroli").checked = mon.patroli;
+  document.getElementById("mon-jeda").value = String(mon.jeda);
+  document.getElementById("mon-daftar").innerHTML = kamera.map(k => {
+    const id = idKamera(k.link);
+    return '<label class="mon-baris"><input type="checkbox" data-id="' + id + '"' + (mon.pilih.includes(id) ? " checked" : "") + "><span>" + esc(k.nama) + "</span></label>";
+  }).join("");
+  const dipilih = kamera.filter(k => mon.pilih.includes(idKamera(k.link))).length;
+  document.getElementById("mon-ringkas").textContent = dipilih ? dipilih + " dari " + kamera.length + " kamera dipilih" : "Belum ada yang dipilih: semua kamera dipakai";
+}
+document.getElementById("mon-n").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mon.n = +b.dataset.n; monSimpan(); monGambar(); });
+document.getElementById("mon-patroli").addEventListener("change", e => { mon.patroli = e.target.checked; monSimpan(); });
+document.getElementById("mon-jeda").addEventListener("change", e => { mon.jeda = +e.target.value; monSimpan(); });
+document.getElementById("mon-daftar").addEventListener("change", e => {
+  const c = e.target.closest("input[data-id]"); if (!c) return;
+  mon.pilih = mon.pilih.filter(x => x !== c.dataset.id);
+  if (c.checked) mon.pilih.push(c.dataset.id);
+  monSimpan(); monGambar();
+});
+document.getElementById("mon-semua").addEventListener("click", () => { mon.pilih = kamera.map(k => idKamera(k.link)); monSimpan(); monGambar(); });
+document.getElementById("mon-kosong").addEventListener("click", () => { mon.pilih = []; monSimpan(); monGambar(); });
+document.getElementById("mon-mulai").addEventListener("click", () => {
+  const dipilih = kamera.filter(k => mon.pilih.includes(idKamera(k.link)));
+  const pakai = dipilih.length ? dipilih : kamera;
+  const json = JSON.stringify({ n: mon.n, patroli: mon.patroli, jeda: mon.jeda, kamera: pakai.map(k => ({ nama: k.nama, link: k.link })) });
+  if (window.Android && Android.monitor) Android.monitor(json);
+  else document.getElementById("mon-info-web").hidden = false;
+});
+function monAtur(nama) { if (nama === "monitor") monGambar(); }
+
+/* nomor urut halaman mengikuti urutan HAL (dipakai untuk arah transisi) */
+document.querySelectorAll(".halaman").forEach(h => { h.dataset.urut = HAL.indexOf(h.id.replace("hal-", "")); });
 
 /* ================= Tautan BMKG dibuka di dalam aplikasi ================= */
 document.addEventListener("click", e => {
