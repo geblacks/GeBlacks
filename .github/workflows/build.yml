@@ -2,6 +2,9 @@ name: Buat APK GeBlacks
 
 on:
   push:
+    # menyimpan daftar kamera dari aplikasi tidak perlu membuat APK baru
+    paths-ignore:
+      - "cameras.json"
   workflow_dispatch:
 
 jobs:
