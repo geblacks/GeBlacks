@@ -1,0 +1,29 @@
+{
+  "riwayat": [
+    {
+      "tanggal": "2026-12-13",
+      "judul": "Pembaruan langsung dari aplikasi",
+      "isi": [
+        "Aplikasi bisa memeriksa dan memasang versi baru sendiri, tanpa uninstall",
+        "Ada riwayat pembaruan di halaman Tentang"
+      ]
+    },
+    {
+      "tanggal": "2026-12-13",
+      "judul": "Prameks dan pesawat",
+      "isi": [
+        "Kartu Prameks di Beranda dan halaman peta posisi kereta (perkiraan dari jadwal, mengikuti rel)",
+        "Pesawat diperbarui tiap 10 detik, titik bergerak sendiri, dan cakupan jadi 60 km dengan dua sumber data"
+      ]
+    },
+    {
+      "tanggal": "2026-12-12",
+      "judul": "Gempa, sholat, monitor, dan zoom",
+      "isi": [
+        "Kartu gempa terbaru dan jadwal sholat di Beranda",
+        "Mode Monitor: tampil 1, 2, 4, atau 6 kamera, dengan mode patroli",
+        "Pemutar CCTV bisa diputar landscape dan di-zoom dengan dua jari"
+      ]
+    }
+  ]
+}
