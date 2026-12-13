@@ -643,7 +643,8 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
     <button class="tombol kaca" type="button" id="psw-ulang">Perbarui sekarang</button>
     <div class="kartu" id="rwp-kartu">
       <h3 style="margin:0 0 4px">Riwayat 24 jam terakhir</h3>
-      <p class="catatan" style="margin-bottom:10px">Pesawat yang pernah lewat di atas Purworejo. Dicatat hanya saat aplikasi terbuka, dihapus otomatis setelah 24 jam.</p>
+      <p class="catatan" style="margin-bottom:10px">Pesawat yang pernah lewat di atas Purworejo, dihapus otomatis setelah 24 jam.</p>
+      <p class="catatan" id="rwp-sumber" style="margin-bottom:10px"></p>
       <div class="rwp-hitung" id="rwp-hitung"></div>
       <div id="rwp-daftar"></div>
     </div>
@@ -1766,6 +1767,25 @@ function pswBuatPeta() {
 /* Riwayat pesawat 24 jam (disimpan di HP, hanya tercatat saat aplikasi terbuka) */
 const KUNCI_RWP = "geblacks-riwayat-pesawat", RWP_UMUR = 24 * 3600e3, RWP_JEDA = 2 * 3600e3;
 let rwp = [];
+/* Alamat pencatat di Cloudflare (isi setelah Worker dibuat, contoh: "https://geblacks-pesawat.NAMAKAMU.workers.dev"). Kosong = hanya catatan di HP ini. */
+const RWP_URL = "https://geblacks-pesawat.jejakmisterius09.workers.dev";
+let rwpServer = [], rwpStatus = "";
+async function rwpMuatServer() {
+  if (!RWP_URL) return;
+  try {
+    const r = await fetch(RWP_URL, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    if (!j || !Array.isArray(j.daftar)) throw new Error("isi tidak sah");
+    rwpServer = j.daftar; rwpStatus = "ok:" + (j.simpan || j.waktu || Date.now());
+  } catch (e) { rwpStatus = "gagal"; }
+  rwpRender();
+}
+function rwpSemua() { // catatan server + catatan HP ini yang belum ada di server
+  const s = rwpServer.slice();
+  for (const e of rwp) if (!s.some(x => x.hex === e.hex && x.akhir >= e.awal - RWP_JEDA && x.awal <= e.akhir + RWP_JEDA)) s.push(e);
+  return s;
+}
 try { const c = JSON.parse(localStorage.getItem(KUNCI_RWP)); if (Array.isArray(c)) rwp = c; } catch (e) {}
 function rwpJenis(e) {
   if (e.negA && e.negT) return (e.negA === "ID" && e.negT === "ID") ? "dom" : "int";
@@ -1789,17 +1809,22 @@ function pswCatat(daftar) {
 function rwpRender() {
   const kini = Date.now();
   rwp = rwp.filter(x => kini - x.akhir < RWP_UMUR);
-  const h = { dom: 0, int: 0, "?": 0 }; rwp.forEach(e => { h[rwpJenis(e)]++; });
+  const semua = rwpSemua().filter(x => kini - x.akhir < RWP_UMUR);
+  const h = { dom: 0, int: 0, "?": 0 }; semua.forEach(e => { h[rwpJenis(e)]++; });
+  const sm = document.getElementById("rwp-sumber");
+  if (sm) sm.textContent = !RWP_URL ? "Dicatat hanya saat aplikasi terbuka, tersimpan di HP ini." :
+    rwpStatus.startsWith("ok:") ? "✓ Dicatat terus oleh pencatat online (terakhir " + jamDari(+rwpStatus.slice(3)) + " WIB), termasuk saat aplikasi tertutup." :
+    rwpStatus === "gagal" ? "⚠ Pencatat online tidak terjangkau. Menampilkan catatan HP ini saja." : "Menghubungi pencatat online…";
   const ch = document.getElementById("rwp-hitung"); if (!ch) return;
   ch.innerHTML = '<div><b>' + h.dom + '</b><small>Domestik</small></div><div><b>' + h.int + '</b><small>Internasional</small></div><div><b>' + h["?"] + '</b><small>Belum diketahui</small></div>';
-  const urut = rwp.slice().sort((a, b) => b.akhir - a.akhir).slice(0, 60);
+  const urut = semua.slice().sort((a, b) => b.akhir - a.akhir).slice(0, 60);
   document.getElementById("rwp-daftar").innerHTML = urut.length ? urut.map(e => {
     const j = rwpJenis(e), tag = j === "dom" ? '<span class="rwp-tag dom">Domestik</span>' : j === "int" ? '<span class="rwp-tag int">Internasional</span>' : "";
     const rute = e.tujuan ? (e.asal ? e.asal + " → " : "→ ") + e.tujuan : "Tujuan belum diketahui";
     return '<div class="rwp-item"><b>' + esc(e.maskapai || "Pesawat") + (e.cs ? " · " + esc(e.cs) : "") + '</b>' + tag + '<small>' + esc(e.tipe || "") + " · " + esc(rute) + '</small><small>Terlihat ' + jamDari(e.awal) + (kini - e.akhir < 60000 ? " · sedang lewat" : " · terakhir " + jamDari(e.akhir)) + " · terdekat " + Math.round(e.km) + ' km</small></div>';
   }).join("") : '<p class="catatan">Belum ada pesawat tercatat. Buka halaman ini beberapa saat.</p>';
 }
-setInterval(() => { if (halSekarang === "pesawat" && !document.hidden) rwpRender(); }, 30000);
+setInterval(() => { if (halSekarang === "pesawat" && !document.hidden) { rwpRender(); rwpMuatServer(); } }, 60000);
 
 async function pswMuat() {
   if (psw.muat) return; psw.muat = true;
@@ -1816,7 +1841,7 @@ function pswJadwal() {
   psw.timer = setTimeout(async () => { await pswMuat(); pswJadwal(); }, PSW.jeda);
 }
 function pswAtur(nama) {
-  if (nama === "pesawat") rwpRender();
+  if (nama === "pesawat") { rwpRender(); rwpMuatServer(); }
   const perlu = nama === "beranda" || nama === "pesawat";
   if (perlu && !psw.jalan) { psw.jalan = true; if (Date.now() - psw.waktu > 15000) pswMuat(); pswJadwal(); }
   else if (!perlu && psw.jalan) { psw.jalan = false; clearTimeout(psw.timer); }
