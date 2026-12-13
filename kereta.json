@@ -1,0 +1,389 @@
+{
+ "versi": "2026-12-13",
+ "catatan": "Jadwal Prameks (Gapeka 2026, berlaku sejak 1 Desember 2026). KA 521 dan KA 522 dari jadwal resmi; perjalanan lain dari detikJogja (dokumen PT KCI). Posisi kereta di peta hanya perkiraan dari jadwal. Isi jam: [kode stasiun, jam datang, jam berangkat], null jika tidak ada. Koordinat Kutowinangun perkiraan.",
+ "rute": [
+  "YK",
+  "WT",
+  "WJ",
+  "JN",
+  "KTA",
+  "KWN",
+  "KM"
+ ],
+ "stasiun": {
+  "YK": {
+   "nama": "Yogyakarta (Tugu)",
+   "pendek": "Tugu",
+   "lat": -7.7892,
+   "lon": 110.3636
+  },
+  "WT": {
+   "nama": "Wates",
+   "pendek": "Wates",
+   "lat": -7.8594,
+   "lon": 110.1579
+  },
+  "WJ": {
+   "nama": "Wojo",
+   "pendek": "Wojo",
+   "lat": -7.8622,
+   "lon": 110.045
+  },
+  "JN": {
+   "nama": "Jenar",
+   "pendek": "Jenar",
+   "lat": -7.7978,
+   "lon": 110.0019
+  },
+  "KTA": {
+   "nama": "Kutoarjo",
+   "pendek": "Kutoarjo",
+   "lat": -7.726,
+   "lon": 109.9072
+  },
+  "KWN": {
+   "nama": "Kutowinangun",
+   "pendek": "Kutowinangun",
+   "lat": -7.698,
+   "lon": 109.752
+  },
+  "KM": {
+   "nama": "Kebumen",
+   "pendek": "Kebumen",
+   "lat": -7.6819,
+   "lon": 109.662
+  }
+ },
+ "perjalanan": [
+  {
+   "no": "KA 522",
+   "arah": "Kebumen → Tugu",
+   "henti": [
+    [
+     "KM",
+     null,
+     "04:55"
+    ],
+    [
+     "KWN",
+     "05:05",
+     "05:07"
+    ],
+    [
+     "KTA",
+     "05:23",
+     "05:28"
+    ],
+    [
+     "JN",
+     "05:40",
+     "05:41"
+    ],
+    [
+     "WJ",
+     "05:49",
+     "05:50"
+    ],
+    [
+     "WT",
+     "06:02",
+     "06:03"
+    ],
+    [
+     "YK",
+     "06:28",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 06.40",
+   "arah": "Tugu → Kutoarjo",
+   "henti": [
+    [
+     "YK",
+     null,
+     "06:40"
+    ],
+    [
+     "WT",
+     null,
+     "07:07"
+    ],
+    [
+     "WJ",
+     null,
+     "07:20"
+    ],
+    [
+     "JN",
+     null,
+     "07:30"
+    ],
+    [
+     "KTA",
+     "07:42",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 08.30",
+   "arah": "Kutoarjo → Tugu",
+   "henti": [
+    [
+     "KTA",
+     null,
+     "08:30"
+    ],
+    [
+     "JN",
+     null,
+     "08:43"
+    ],
+    [
+     "WJ",
+     null,
+     "08:52"
+    ],
+    [
+     "WT",
+     null,
+     "09:05"
+    ],
+    [
+     "YK",
+     "09:30",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 10.16",
+   "arah": "Tugu → Kutoarjo",
+   "henti": [
+    [
+     "YK",
+     null,
+     "10:16"
+    ],
+    [
+     "WT",
+     null,
+     "10:42"
+    ],
+    [
+     "WJ",
+     null,
+     "11:09"
+    ],
+    [
+     "JN",
+     null,
+     "11:19"
+    ],
+    [
+     "KTA",
+     "11:31",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 13.15",
+   "arah": "Kutoarjo → Tugu",
+   "henti": [
+    [
+     "KTA",
+     null,
+     "13:15"
+    ],
+    [
+     "JN",
+     null,
+     "13:28"
+    ],
+    [
+     "WJ",
+     null,
+     "13:37"
+    ],
+    [
+     "WT",
+     null,
+     "13:50"
+    ],
+    [
+     "YK",
+     "14:15",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 15.00",
+   "arah": "Tugu → Kutoarjo",
+   "henti": [
+    [
+     "YK",
+     null,
+     "15:00"
+    ],
+    [
+     "WT",
+     null,
+     "15:25"
+    ],
+    [
+     "WJ",
+     null,
+     "15:38"
+    ],
+    [
+     "JN",
+     null,
+     "15:48"
+    ],
+    [
+     "KTA",
+     "16:00",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 16.55",
+   "arah": "Tugu → Kutoarjo",
+   "henti": [
+    [
+     "YK",
+     null,
+     "16:55"
+    ],
+    [
+     "WT",
+     null,
+     "17:23"
+    ],
+    [
+     "WJ",
+     null,
+     "17:36"
+    ],
+    [
+     "JN",
+     null,
+     "17:46"
+    ],
+    [
+     "KTA",
+     "17:58",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 17.04",
+   "arah": "Kutoarjo → Tugu",
+   "henti": [
+    [
+     "KTA",
+     null,
+     "17:04"
+    ],
+    [
+     "JN",
+     null,
+     "17:17"
+    ],
+    [
+     "WJ",
+     null,
+     "17:26"
+    ],
+    [
+     "WT",
+     null,
+     "17:40"
+    ],
+    [
+     "YK",
+     "18:05",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "Prameks 18.56",
+   "arah": "Kutoarjo → Tugu",
+   "henti": [
+    [
+     "KTA",
+     null,
+     "18:56"
+    ],
+    [
+     "JN",
+     null,
+     "19:09"
+    ],
+    [
+     "WJ",
+     null,
+     "19:18"
+    ],
+    [
+     "WT",
+     null,
+     "19:31"
+    ],
+    [
+     "YK",
+     "19:56",
+     null
+    ]
+   ]
+  },
+  {
+   "no": "KA 521",
+   "arah": "Tugu → Kebumen",
+   "henti": [
+    [
+     "YK",
+     null,
+     "19:23"
+    ],
+    [
+     "WT",
+     "19:48",
+     "19:50"
+    ],
+    [
+     "WJ",
+     "20:02",
+     "20:03"
+    ],
+    [
+     "JN",
+     "20:12",
+     "20:13"
+    ],
+    [
+     "KTA",
+     "20:25",
+     "20:32"
+    ],
+    [
+     "KWN",
+     "20:49",
+     "20:51"
+    ],
+    [
+     "KM",
+     "21:00",
+     null
+    ]
+   ]
+  }
+ ]
+}
