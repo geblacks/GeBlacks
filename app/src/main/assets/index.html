@@ -600,7 +600,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 <section class="halaman" id="hal-pesawat" data-urut="4">
   <div class="judul-hal"><div>
     <a class="kembali" href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Beranda</a>
-    <h1>Pesawat di Atas Kota</h1><p id="psw-sub">Dalam 40 km dari Purworejo</p>
+    <h1>Pesawat di Atas Kota</h1><p id="psw-sub">Dalam 60 km dari Purworejo</p>
   </div></div>
   <div class="isi">
     <div id="peta-psw"></div>
@@ -1507,7 +1507,7 @@ rdEl("rd-geser").addEventListener("input", e => { rdMain(false); rdTampil(+e.tar
 rdEl("rd-ulang").addEventListener("click", () => rdMuat(true));
 
 /* ================= Pesawat di atas Purworejo (ADS-B) ================= */
-const PSW = { pusat: [-7.7133, 110.0089], km: 40, jeda: 25000 };
+const PSW = { pusat: [-7.7133, 110.0089], km: 60, jeda: 10000 };
 const MASKAPAI = {
   GIA: "Garuda Indonesia", LNI: "Lion Air", BTK: "Batik Air", CTV: "Citilink", SJY: "Sriwijaya Air", AWQ: "Indonesia AirAsia",
   WON: "Wings Air", SJV: "Super Air Jet", TGW: "Scoot", SIA: "Singapore Airlines", MAS: "Malaysia Airlines", AXM: "AirAsia",
@@ -1563,7 +1563,8 @@ const angka = n => Math.round(n).toLocaleString("id-ID");
 function urai(d) {
   const arr = (d && (d.ac || d.aircraft)) || [];
   const hasil = [];
-  for (const a of arr) {
+  for (let a of arr) {
+    if ((typeof a.lat !== "number" || typeof a.lon !== "number") && a.lastPosition) a = Object.assign({}, a, { lat: a.lastPosition.lat, lon: a.lastPosition.lon, seen_pos: a.lastPosition.seen_pos });
     if (typeof a.lat !== "number" || typeof a.lon !== "number") continue;
     if (a.alt_baro === "ground") continue;
     const km = jarakKm(PSW.pusat[0], PSW.pusat[1], a.lat, a.lon);
@@ -1573,6 +1574,7 @@ function urai(d) {
       hex: String(a.hex || cs || Math.random()), cs, tipe: a.t || "", desc: a.desc || "", lat: a.lat, lon: a.lon,
       tinggi: typeof a.alt_baro === "number" ? a.alt_baro : (typeof a.alt_geom === "number" ? a.alt_geom : null),
       laju: typeof a.gs === "number" ? a.gs * 1.852 : null,
+      t0: Date.now() - Math.min(120, +a.seen_pos || 0) * 1000, lat0: a.lat, lon0: a.lon,
       arah: typeof a.track === "number" ? a.track : (typeof a.true_heading === "number" ? a.true_heading : 0),
       km, mata: arahDari(PSW.pusat[0], PSW.pusat[1], a.lat, a.lon)
     });
@@ -1586,12 +1588,15 @@ async function ambilPesawat() {
     ["airplanes.live", "https://api.airplanes.live/v2/point/" + la + "/" + lo + "/" + nm],
     ["adsb.fi", "https://opendata.adsb.fi/api/v3/lat/" + la + "/lon/" + lo + "/dist/" + nm]
   ];
-  const galat = [];
-  for (const [nama, url] of sumber) {
-    try { return urai(JSON.parse(await ambilTeks(url, 10000))); }
-    catch (e) { galat.push(nama + ": " + ((e && e.name === "AbortError") ? "terlalu lama" : (e && e.message) || "gagal")); }
-  }
-  throw new Error(galat.join("; "));
+  const hasil = await Promise.allSettled(sumber.map(([nama, url]) => ambilTeks(url, 10000).then(t => urai(JSON.parse(t)))));
+  const gabung = {}; let berhasil = 0; const galat = [];
+  hasil.forEach((h, i) => {
+    if (h.status !== "fulfilled") { const e = h.reason; galat.push(sumber[i][0] + ": " + ((e && e.name === "AbortError") ? "terlalu lama" : (e && e.message) || "gagal")); return; }
+    berhasil++;
+    for (const p of h.value) { const lama = gabung[p.hex]; if (!lama || p.t0 > lama.t0) gabung[p.hex] = p; }
+  });
+  if (!berhasil) throw new Error(galat.join("; "));
+  return Object.values(gabung).sort((x, y) => x.km - y.km);
 }
 
 /* Tujuan penerbangan dicari dari nomor penerbangan (callsign). Hasil disimpan sementara di memori saja. */
@@ -1663,9 +1668,23 @@ function pswRender() {
 document.getElementById("daftar-psw").addEventListener("click", e => {
   const b = e.target.closest(".psw-item"); if (!b || !psw.peta) return;
   const p = psw.daftar.find(x => x.hex === b.dataset.hex); if (!p) return;
-  psw.peta.setView([p.lat, p.lon], Math.max(psw.peta.getZoom(), 9));
+  psw.peta.setView(pswPosisi(p), Math.max(psw.peta.getZoom(), 9));
   document.getElementById("peta-psw").scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
+
+function pswPosisi(p) { // geser posisi sesuai laju dan arah sejak data diterima
+  const dt = Math.min(120, (Date.now() - p.t0) / 1000);
+  if (!p.laju || dt <= 0) return [p.lat0, p.lon0];
+  const d = p.laju / 3600 * dt / 6371, b = radRad(p.arah), la1 = radRad(p.lat0), lo1 = radRad(p.lon0);
+  const la2 = Math.asin(Math.sin(la1) * Math.cos(d) + Math.cos(la1) * Math.sin(d) * Math.cos(b));
+  const lo2 = lo1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la1), Math.cos(d) - Math.sin(la1) * Math.sin(la2));
+  return [la2 * 180 / Math.PI, lo2 * 180 / Math.PI];
+}
+function pswGeser() { // dipanggil tiap 2 detik: gerakkan titik di peta tanpa menunggu data baru
+  if (!psw.peta) return;
+  for (const p of psw.daftar) { const m = psw.penanda[p.hex]; if (m) m.setLatLng(pswPosisi(p)); }
+}
+setInterval(() => { if (!document.hidden && halSekarang === "pesawat") pswGeser(); }, 2000);
 
 function pswPenanda() {
   if (!psw.peta || !window.L) return;
@@ -1675,8 +1694,8 @@ function pswPenanda() {
     const ikon = L.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 15], html: '<div class="psw-ikon" style="transform:rotate(' + Math.round(p.arah) + 'deg)">' + IKON_PESAWAT + "</div>" });
     const teks = (p.cs || "tanpa nomor") + " · " + namaTipe(p);
     let m = psw.penanda[p.hex];
-    if (!m) { m = L.marker([p.lat, p.lon], { icon: ikon, keyboard: false }).addTo(psw.peta); m.bindTooltip(teks); psw.penanda[p.hex] = m; }
-    else { m.setLatLng([p.lat, p.lon]); m.setIcon(ikon); m.setTooltipContent(teks); }
+    if (!m) { m = L.marker(pswPosisi(p), { icon: ikon, keyboard: false }).addTo(psw.peta); m.bindTooltip(teks); psw.penanda[p.hex] = m; }
+    else { m.setLatLng(pswPosisi(p)); m.setIcon(ikon); m.setTooltipContent(teks); }
   }
   for (const h of Object.keys(psw.penanda)) if (!ada.has(h)) { psw.peta.removeLayer(psw.penanda[h]); delete psw.penanda[h]; }
 }
@@ -1712,9 +1731,9 @@ async function pswMuat() {
   try {
     psw.daftar = await ambilPesawat(); psw.ok = true; psw.pesan = ""; psw.waktu = Date.now();
     pswRender();
-    if (await carikanRute(psw.daftar)) pswRender();
   } catch (e) { psw.ok = false; psw.pesan = (e && e.message) || "gagal"; pswRender(); }
   psw.muat = false;
+  if (psw.ok && !psw.cariRute) { psw.cariRute = true; carikanRute(psw.daftar).then(b => { if (b) pswRender(); }).catch(() => {}).finally(() => { psw.cariRute = false; }); }
 }
 function pswJadwal() {
   clearTimeout(psw.timer);
