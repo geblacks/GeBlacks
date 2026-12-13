@@ -361,6 +361,24 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .ka-ikon.diam{opacity:.55}
 .ka-ringkas{padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);font-size:14px;line-height:1.45}
 .ka-ringkas b{font-size:17px}
+
+.upd-banner{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#2f7bf5,#1a4fcf);color:#fff;font-weight:700;font-size:14px;text-align:left}
+.upd-banner small{display:block;font-weight:500;font-size:12px;color:#d6e4ff}
+.upd-banner svg{width:20px;height:20px;flex:none}
+.upd-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.upd-bar i{display:block;height:100%;width:0;background:var(--accent2);transition:width .2s}
+.rw-item{padding:12px 0;border-top:1px solid var(--line)}
+.rw-item:first-child{border-top:0;padding-top:0}
+.rw-item small{color:var(--muted);font-size:11.5px;font-weight:600}
+.rw-item b{display:block;font-size:14.5px;margin:2px 0 4px}
+.rw-item ul{margin:0;padding-left:18px;color:#c3d1e8;font-size:13px;line-height:1.5}
+.rw-admin{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rw-admin:first-child{border-top:0}
+.rw-admin span{flex:1;min-width:0;font-size:13px;line-height:1.35}
+.rw-admin small{display:block;color:var(--muted);font-size:11px}
+.rw-admin button{flex:none;padding:8px 12px;border-radius:12px;background:rgba(255,91,91,.12);border:1px solid rgba(255,91,91,.35);color:#ff8a8a;font-weight:700;font-size:12.5px}
+.rw-admin button.yakin{background:#ff4d4d;color:#fff}
+textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px solid var(--line);background:#07101f;color:var(--fg);font:15px var(--font);resize:vertical}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
@@ -459,6 +477,10 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
   </a>
 
   <div class="isi" style="margin-top:18px">
+    <a class="upd-banner" id="upd-banner" href="#tentang" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+      <span><span id="upd-banner-judul">Versi baru tersedia</span><small>Ketuk untuk memperbarui</small></span>
+    </a>
     <div class="dash">
       <a class="kartu-dash" href="#gempa">
         <span class="kepala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>Gempa terbaru</span>
@@ -688,7 +710,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
         <path d="M32 12 v5 M28 20 q4 -5 8 0 z M28.5 20 h7 l1 9 h-9 z M27 29 h10 v3 h-10 z M28 32 l-2 14 h12 l-2 -14 z M23 46 h18 v4 h-18 z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
         <path d="M12 52 q10 -6 20 0 t20 0" stroke="#7ff0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
-      <div><b>GeBlacks</b><small>Pantau Purworejo · versi 1.0</small></div>
+      <div><b>GeBlacks</b><small>Pantau Purworejo · <span id="ver-teks">versi 1.0</span></small></div>
     </div>
     <div class="kartu">
       <h3>Tentang aplikasi</h3>
@@ -710,6 +732,19 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
         <span>Admin kamera</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
+    </div>
+    <div class="kartu" id="kartu-upd">
+      <h3>Pembaruan aplikasi</h3>
+      <p id="upd-status">Memeriksa…</p>
+      <div class="upd-bar" id="upd-bar" hidden><i id="upd-isi"></i></div>
+      <div class="baris-tombol" style="margin-top:12px">
+        <button class="tombol" type="button" id="upd-pasang" hidden>Unduh &amp; pasang</button>
+        <button class="tombol kaca" type="button" id="upd-cek">Cek pembaruan</button>
+      </div>
+    </div>
+    <div class="kartu">
+      <h3>Riwayat pembaruan</h3>
+      <div id="rw-daftar"><p>Memuat…</p></div>
     </div>
     <div class="kartu">
       <h3>Sumber data</h3>
@@ -775,6 +810,22 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
           <button class="tombol kaca" type="button" id="t-batal" hidden>Batal</button>
         </div>
       </form>
+    </div>
+
+    <div class="kartu">
+      <h3 style="margin:0 0 4px">Riwayat pembaruan</h3>
+      <p class="catatan" style="margin-bottom:8px">Catatan ini tampil di halaman Tentang semua HP. Menghapus langsung tersimpan ke GitHub.</p>
+      <div id="rw-atur"></div>
+      <form class="form" id="form-rw" autocomplete="off" style="margin-top:12px">
+        <label for="rw-judul">Judul catatan
+          <input id="rw-judul" placeholder="Contoh: Radio ditambahkan" required>
+        </label>
+        <label for="rw-isi">Isi (satu baris = satu poin)
+          <textarea id="rw-isi" placeholder="Radio Irama FM bisa diputar&#10;Perbaikan kecil"></textarea>
+        </label>
+        <button class="tombol" type="submit" id="rw-tambah">Tambah &amp; simpan</button>
+      </form>
+      <p class="pesan-gh" id="rw-pesan" hidden style="margin-top:10px"></p>
     </div>
 
     <div class="kartu">
@@ -930,7 +981,7 @@ function tampilkan(nama) {
   halSekarang = nama;
   if (nama === "radar") radarBuka(); else radarTutup();
   pswAtur(nama);
-  gpAtur(nama); shlAtur(nama); monAtur(nama); kaAtur(nama);
+  gpAtur(nama); shlAtur(nama); monAtur(nama); kaAtur(nama); if (nama === "tentang") updCek(false);
 }
 
 function bukaLembar(buka) { document.body.classList.toggle("lembar-buka", buka); }
@@ -2229,6 +2280,137 @@ function kaAtur(nama) {
     rdMuatLeaflet().then(() => { setTimeout(() => { kaBuatPeta(); if (KA.peta) { KA.peta.invalidateSize(); KA.peta.fitBounds(L.latLngBounds(KA.data.rute.map(k => [KA.data.stasiun[k].lat, KA.data.stasiun[k].lon])).pad(0.12)); kaRender(); } }, 380); }).catch(() => {});
   }
 }
+
+/* ================= Pembaruan aplikasi & riwayat ================= */
+const UPD = { kode: 0, nama: "", baru: null, cek: 0, jalan: false, muat: false };
+try { if (window.Android && Android.versi) { const v = JSON.parse(Android.versi()); UPD.kode = +v.code || 0; UPD.nama = v.name || ""; } } catch (e) {}
+(function () { const e = document.getElementById("ver-teks"); if (e && UPD.nama) e.textContent = "versi " + UPD.nama; })();
+const updEl = id => document.getElementById(id);
+
+function updTampil(teks, galat) { const e = updEl("upd-status"); if (e) { e.textContent = teks; e.style.color = galat ? "#ff8a8a" : ""; } }
+function updRender() {
+  const b = UPD.baru;
+  updEl("upd-banner").hidden = !b;
+  updEl("upd-pasang").hidden = !b || UPD.jalan;
+  updEl("upd-cek").disabled = UPD.jalan;
+  if (b) { updEl("upd-banner-judul").textContent = "Versi " + b.nama + " tersedia"; }
+}
+async function updCek(manual) {
+  if (!window.Android || !Android.versi) { updTampil("Pembaruan hanya tersedia di aplikasi GeBlacks."); return; }
+  if (UPD.muat || UPD.jalan) return;
+  if (!manual && Date.now() - UPD.cek < 10 * 60 * 1000) return;
+  UPD.muat = true; UPD.cek = Date.now();
+  if (manual) updTampil("Memeriksa…");
+  try {
+    const r = await fetch("https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+    if (r.status === 404) { UPD.baru = null; updTampil("Belum ada versi yang diterbitkan. Versi terpasang: " + (UPD.nama || "?")); updRender(); return; }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const nomor = parseInt(String(j.tag_name || "").replace(/\D/g, ""), 10) || 0;
+    const apk = (j.assets || []).find(a => /\.apk$/i.test(a.name));
+    if (nomor > UPD.kode && apk) {
+      UPD.baru = { nomor, nama: "v" + nomor, url: apk.browser_download_url };
+      updTampil("Versi baru tersedia: v" + nomor + " (terpasang: " + (UPD.nama || "?") + ").");
+    } else {
+      UPD.baru = null;
+      updTampil("Aplikasi sudah versi terbaru (" + (UPD.nama || "v" + UPD.kode) + ").");
+    }
+    updRender();
+  } catch (e) {
+    if (manual) updTampil("Tidak bisa memeriksa pembaruan. Periksa internet lalu coba lagi.", true);
+  } finally { UPD.muat = false; }
+}
+window.updKabar = function (jenis, teks) {
+  if (jenis === "progres") { updEl("upd-bar").hidden = false; updEl("upd-isi").style.width = teks + "%"; updTampil("Mengunduh… " + teks + "%"); }
+  else if (jenis === "siap") { UPD.jalan = false; updEl("upd-bar").hidden = true; updTampil("Unduhan selesai. Ikuti layar pemasangan Android, lalu buka aplikasi lagi."); updRender(); }
+  else if (jenis === "izin") { UPD.jalan = false; updTampil(teks); updRender(); }
+  else { UPD.jalan = false; updEl("upd-bar").hidden = true; updTampil(teks, true); updRender(); }
+};
+updEl("upd-cek").addEventListener("click", () => updCek(true));
+updEl("upd-pasang").addEventListener("click", () => {
+  if (!UPD.baru) return;
+  UPD.jalan = true; updRender(); updTampil("Mulai mengunduh…");
+  try { Android.pasangPembaruan(UPD.baru.url); } catch (e) { UPD.jalan = false; updTampil("Gagal memulai unduhan.", true); updRender(); }
+});
+setTimeout(() => updCek(false), 3500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) updCek(false); });
+
+/* Riwayat pembaruan: riwayat.json di GitHub, diatur lewat panel admin */
+const RW_AWAL = [{"tanggal":"2026-12-13","judul":"Pembaruan langsung dari aplikasi","isi":["Aplikasi bisa memeriksa dan memasang versi baru sendiri, tanpa uninstall","Ada riwayat pembaruan di halaman Tentang"]},{"tanggal":"2026-12-13","judul":"Prameks dan pesawat","isi":["Kartu Prameks di Beranda dan halaman peta posisi kereta (perkiraan dari jadwal, mengikuti rel)","Pesawat diperbarui tiap 10 detik, titik bergerak sendiri, dan cakupan jadi 60 km dengan dua sumber data"]},{"tanggal":"2026-12-12","judul":"Gempa, sholat, monitor, dan zoom","isi":["Kartu gempa terbaru dan jadwal sholat di Beranda","Mode Monitor: tampil 1, 2, 4, atau 6 kamera, dengan mode patroli","Pemutar CCTV bisa diputar landscape dan di-zoom dengan dua jari"]}];
+const RW = { daftar: RW_AWAL };
+const KUNCI_RW = "geblacks-riwayat";
+function rwSah(d) { return Array.isArray(d) && d.every(x => x && typeof x.judul === "string" && typeof x.tanggal === "string"); }
+try { const c = JSON.parse(localStorage.getItem(KUNCI_RW)); if (rwSah(c)) RW.daftar = c; } catch (e) {}
+const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function rwTanggal(t) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t); return m ? (+m[3]) + " " + BLN[+m[2] - 1] + " " + m[1] : t; }
+function rwRender() {
+  const d = RW.daftar.slice(0, 30), el = updEl("rw-daftar");
+  el.innerHTML = d.length ? d.map(x => '<div class="rw-item"><small>' + esc(rwTanggal(x.tanggal)) + '</small><b>' + esc(x.judul) + '</b>' +
+    ((x.isi && x.isi.length) ? "<ul>" + x.isi.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>" : "") + "</div>").join("") : "<p>Belum ada catatan.</p>";
+  const a = updEl("rw-atur");
+  a.innerHTML = d.length ? d.map((x, i) => '<div class="rw-admin"><span>' + esc(x.judul) + '<small>' + esc(rwTanggal(x.tanggal)) + '</small></span><button type="button" data-i="' + i + '">Hapus</button></div>').join("") : '<p class="catatan">Belum ada catatan.</p>';
+}
+async function rwMuat() {
+  const API = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/riwayat.json?ref=" + GH.cabang + "&t=" + Date.now();
+  const RAWR = "https://raw.githubusercontent.com/" + GH.pemilik + "/" + GH.repo + "/" + GH.cabang + "/riwayat.json?t=" + Date.now();
+  for (const f of [() => ambilJson(API, { Accept: "application/vnd.github.raw+json" }, 10000), () => ambilJson(RAWR, undefined, 10000)]) {
+    try {
+      const d = await f(); const l = d && d.riwayat;
+      if (!rwSah(l)) throw new Error("isi tidak sah");
+      RW.daftar = l; try { localStorage.setItem(KUNCI_RW, JSON.stringify(l)); } catch (e) {}
+      rwRender(); return true;
+    } catch (e) {}
+  }
+  return false;
+}
+function rwPesan(t, galat) { const e = updEl("rw-pesan"); e.hidden = !t; e.textContent = t || ""; e.classList.toggle("galat", !!galat); }
+async function rwSimpanGH(daftar) {
+  const tok = bacaToken(); if (!tok) throw { status: 0 };
+  const url = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/riwayat.json";
+  const kepala = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  let sha; const g = await fetch(url + "?ref=" + GH.cabang, { headers: kepala, cache: "no-store" });
+  if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw { status: g.status };
+  const body = { message: "Perbarui riwayat pembaruan dari aplikasi", content: b64(JSON.stringify({ riwayat: daftar }, null, 2) + "\n"), branch: GH.cabang };
+  if (sha) body.sha = sha;
+  const p = await fetch(url, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, kepala), body: JSON.stringify(body) });
+  if (!p.ok) throw { status: p.status };
+}
+async function rwUbah(baru, sukses) {
+  rwPesan("Menyimpan ke GitHub…");
+  try {
+    await rwSimpanGH(baru);
+    RW.daftar = baru; try { localStorage.setItem(KUNCI_RW, JSON.stringify(baru)); } catch (e) {}
+    rwRender(); rwPesan(sukses, false); return true;
+  } catch (e) {
+    const st = e && e.status;
+    rwPesan(st === 0 ? "Hubungkan GitHub dulu (isi token di bagian bawah)." : st === 401 ? "Token salah atau kedaluwarsa." : st === 403 ? "Token tidak punya izin menulis (Contents: Read and write)." :
+      (st === 409 || st === 422) ? "Bentrok dengan perubahan lain. Coba lagi." : "Tidak bisa menyimpan. Periksa internet lalu coba lagi.", true);
+    return false;
+  }
+}
+let rwYakin = null;
+updEl("rw-atur").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const i = +b.dataset.i;
+  if (rwYakin !== i) {
+    rwYakin = i; rwRender();
+    const bb = updEl("rw-atur").querySelector('button[data-i="' + i + '"]'); if (bb) { bb.textContent = "Yakin hapus?"; bb.classList.add("yakin"); }
+    setTimeout(() => { if (rwYakin === i) { rwYakin = null; rwRender(); } }, 3500);
+    return;
+  }
+  rwYakin = null;
+  const baru = RW.daftar.filter((_, k) => k !== i);
+  rwUbah(baru, "Catatan dihapus dan tersimpan di GitHub ✓");
+});
+updEl("form-rw").addEventListener("submit", async e => {
+  e.preventDefault();
+  const judul = updEl("rw-judul").value.trim(); if (!judul) return;
+  const isi = updEl("rw-isi").value.split("\n").map(x => x.trim()).filter(Boolean);
+  const t = new Date(Date.now() + 7 * 3600e3), tgl = t.toISOString().slice(0, 10);
+  const ok = await rwUbah([{ tanggal: tgl, judul, isi }].concat(RW.daftar), "Catatan ditambahkan dan tersimpan di GitHub ✓");
+  if (ok) { updEl("rw-judul").value = ""; updEl("rw-isi").value = ""; }
+});
+rwRender(); rwMuat();
 
 /* ================= Tautan BMKG dibuka di dalam aplikasi ================= */
 document.addEventListener("click", e => {
