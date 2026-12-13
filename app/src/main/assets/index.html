@@ -379,6 +379,18 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .rw-admin button{flex:none;padding:8px 12px;border-radius:12px;background:rgba(255,91,91,.12);border:1px solid rgba(255,91,91,.35);color:#ff8a8a;font-weight:700;font-size:12.5px}
 .rw-admin button.yakin{background:#ff4d4d;color:#fff}
 textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px solid var(--line);background:#07101f;color:var(--fg);font:15px var(--font);resize:vertical}
+
+.rwp-hitung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.rwp-hitung div{padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);text-align:center}
+.rwp-hitung b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.rwp-hitung small{font-size:11px;color:var(--muted);font-weight:600}
+.rwp-item{padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.4}
+.rwp-item:first-child{border-top:0}
+.rwp-item b{font-size:14px}
+.rwp-item small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.rwp-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.1);vertical-align:1px}
+.rwp-tag.dom{background:rgba(52,209,122,.18);color:#6fe0a3}
+.rwp-tag.int{background:rgba(61,139,255,.2);color:#8cbcff}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
@@ -629,6 +641,12 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
     <p id="rd-psw-status" class="catatan" hidden></p>
     <div class="psw-daftar" id="daftar-psw"></div>
     <button class="tombol kaca" type="button" id="psw-ulang">Perbarui sekarang</button>
+    <div class="kartu" id="rwp-kartu">
+      <h3 style="margin:0 0 4px">Riwayat 24 jam terakhir</h3>
+      <p class="catatan" style="margin-bottom:10px">Pesawat yang pernah lewat di atas Purworejo. Dicatat hanya saat aplikasi terbuka, dihapus otomatis setelah 24 jam.</p>
+      <div class="rwp-hitung" id="rwp-hitung"></div>
+      <div id="rwp-daftar"></div>
+    </div>
     <p class="catatan">Posisi dan tipe pesawat dari data ADS-B sukarelawan (airplanes.live, cadangan adsb.fi). Kota tujuan dicari dari nomor penerbangan lewat adsbdb, jadi sebagian pesawat tidak punya info tujuan. Pesawat yang tidak memancarkan ADS-B tidak tampil. Hanya untuk informasi, bukan untuk navigasi.</p>
   </div>
 </section>
@@ -1648,7 +1666,8 @@ async function carikanRute(daftar) {
       if (fr && fr.destination) data = {
         maskapai: fr.airline && fr.airline.name || "",
         asal: fr.origin ? ((fr.origin.municipality || fr.origin.name || "") + (fr.origin.iata_code ? " (" + fr.origin.iata_code + ")" : "")) : "",
-        tujuan: (fr.destination.municipality || fr.destination.name || "") + (fr.destination.iata_code ? " (" + fr.destination.iata_code + ")" : "")
+        tujuan: (fr.destination.municipality || fr.destination.name || "") + (fr.destination.iata_code ? " (" + fr.destination.iata_code + ")" : ""),
+        negA: fr.origin ? String(fr.origin.country_iso_name || "").toUpperCase() : "", negT: String(fr.destination.country_iso_name || "").toUpperCase()
       };
     } catch (e) { data = null; }
     psw.rute[p.cs] = { data, waktu: Date.now() }; berubah = true;
@@ -1744,14 +1763,52 @@ function pswBuatPeta() {
   psw.peta = peta;
 }
 
+/* Riwayat pesawat 24 jam (disimpan di HP, hanya tercatat saat aplikasi terbuka) */
+const KUNCI_RWP = "geblacks-riwayat-pesawat", RWP_UMUR = 24 * 3600e3, RWP_JEDA = 2 * 3600e3;
+let rwp = [];
+try { const c = JSON.parse(localStorage.getItem(KUNCI_RWP)); if (Array.isArray(c)) rwp = c; } catch (e) {}
+function rwpJenis(e) {
+  if (e.negA && e.negT) return (e.negA === "ID" && e.negT === "ID") ? "dom" : "int";
+  if ((e.negA && e.negA !== "ID") || (e.negT && e.negT !== "ID")) return "int";
+  return "?";
+}
+function pswCatat(daftar) {
+  const kini = Date.now();
+  for (const p of daftar) {
+    let e = rwp.find(x => x.hex === p.hex && kini - x.akhir < RWP_JEDA);
+    if (!e) { e = { hex: p.hex, awal: kini, akhir: kini, km: p.km }; rwp.push(e); }
+    e.akhir = kini; e.km = Math.min(e.km, p.km);
+    e.cs = p.cs; e.maskapai = namaMaskapai(p); e.tipe = namaTipe(p);
+    const r = psw.rute[p.cs] && psw.rute[p.cs].data;
+    if (r) { e.asal = r.asal; e.tujuan = r.tujuan; e.negA = r.negA; e.negT = r.negT; }
+  }
+  rwp = rwp.filter(x => kini - x.akhir < RWP_UMUR);
+  try { localStorage.setItem(KUNCI_RWP, JSON.stringify(rwp)); } catch (e) {}
+  rwpRender();
+}
+function rwpRender() {
+  const kini = Date.now();
+  rwp = rwp.filter(x => kini - x.akhir < RWP_UMUR);
+  const h = { dom: 0, int: 0, "?": 0 }; rwp.forEach(e => { h[rwpJenis(e)]++; });
+  const ch = document.getElementById("rwp-hitung"); if (!ch) return;
+  ch.innerHTML = '<div><b>' + h.dom + '</b><small>Domestik</small></div><div><b>' + h.int + '</b><small>Internasional</small></div><div><b>' + h["?"] + '</b><small>Belum diketahui</small></div>';
+  const urut = rwp.slice().sort((a, b) => b.akhir - a.akhir).slice(0, 60);
+  document.getElementById("rwp-daftar").innerHTML = urut.length ? urut.map(e => {
+    const j = rwpJenis(e), tag = j === "dom" ? '<span class="rwp-tag dom">Domestik</span>' : j === "int" ? '<span class="rwp-tag int">Internasional</span>' : "";
+    const rute = e.tujuan ? (e.asal ? e.asal + " → " : "→ ") + e.tujuan : "Tujuan belum diketahui";
+    return '<div class="rwp-item"><b>' + esc(e.maskapai || "Pesawat") + (e.cs ? " · " + esc(e.cs) : "") + '</b>' + tag + '<small>' + esc(e.tipe || "") + " · " + esc(rute) + '</small><small>Terlihat ' + jamDari(e.awal) + (kini - e.akhir < 60000 ? " · sedang lewat" : " · terakhir " + jamDari(e.akhir)) + " · terdekat " + Math.round(e.km) + ' km</small></div>';
+  }).join("") : '<p class="catatan">Belum ada pesawat tercatat. Buka halaman ini beberapa saat.</p>';
+}
+setInterval(() => { if (halSekarang === "pesawat" && !document.hidden) rwpRender(); }, 30000);
+
 async function pswMuat() {
   if (psw.muat) return; psw.muat = true;
   try {
     psw.daftar = await ambilPesawat(); psw.ok = true; psw.pesan = ""; psw.waktu = Date.now();
-    pswRender();
+    pswRender(); pswCatat(psw.daftar);
   } catch (e) { psw.ok = false; psw.pesan = (e && e.message) || "gagal"; pswRender(); }
   psw.muat = false;
-  if (psw.ok && !psw.cariRute) { psw.cariRute = true; carikanRute(psw.daftar).then(b => { if (b) pswRender(); }).catch(() => {}).finally(() => { psw.cariRute = false; }); }
+  if (psw.ok && !psw.cariRute) { psw.cariRute = true; carikanRute(psw.daftar).then(b => { if (b) { pswRender(); pswCatat(psw.daftar); } }).catch(() => {}).finally(() => { psw.cariRute = false; }); }
 }
 function pswJadwal() {
   clearTimeout(psw.timer);
@@ -1759,6 +1816,7 @@ function pswJadwal() {
   psw.timer = setTimeout(async () => { await pswMuat(); pswJadwal(); }, PSW.jeda);
 }
 function pswAtur(nama) {
+  if (nama === "pesawat") rwpRender();
   const perlu = nama === "beranda" || nama === "pesawat";
   if (perlu && !psw.jalan) { psw.jalan = true; if (Date.now() - psw.waktu > 15000) pswMuat(); pswJadwal(); }
   else if (!perlu && psw.jalan) { psw.jalan = false; clearTimeout(psw.timer); }
@@ -2261,6 +2319,21 @@ function updRender() {
   updEl("upd-cek").disabled = UPD.jalan;
   if (b) { updEl("upd-banner-judul").textContent = "Versi " + b.nama + " tersedia"; }
 }
+let updTunggu = null;
+function updRilisAndroid() { // minta Android memeriksa; jawabannya datang lewat updKabar("rilis" / "rilis-galat")
+  return new Promise((ok, gagal) => {
+    const t = setTimeout(() => { updTunggu = null; gagal(new Error("Android: terlalu lama")); }, 15000);
+    updTunggu = { ok: v => { clearTimeout(t); ok(v); }, gagal: m => { clearTimeout(t); gagal(new Error("Android: " + m)); } };
+    try { Android.cekRilis(); } catch (e) { clearTimeout(t); updTunggu = null; gagal(new Error("Android: tidak tersedia")); }
+  });
+}
+async function updRilisApi() {
+  const r = await fetch("https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+  if (r.status === 404) return "";
+  if (!r.ok) throw new Error("API: HTTP " + r.status);
+  const j = await r.json();
+  return String(j.tag_name || "");
+}
 async function updCek(manual) {
   if (!window.Android || !Android.versi) { updTampil("Pembaruan hanya tersedia di aplikasi GeBlacks."); return; }
   if (UPD.muat || UPD.jalan) return;
@@ -2268,25 +2341,24 @@ async function updCek(manual) {
   UPD.muat = true; UPD.cek = Date.now();
   if (manual) updTampil("Memeriksa…");
   try {
-    const r = await fetch("https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
-    if (r.status === 404) { UPD.baru = null; updTampil("Belum ada versi yang diterbitkan. Versi terpasang: " + (UPD.nama || "?")); updRender(); return; }
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const j = await r.json();
-    const nomor = parseInt(String(j.tag_name || "").replace(/\D/g, ""), 10) || 0;
-    const apk = (j.assets || []).find(a => /\.apk$/i.test(a.name));
-    if (nomor > UPD.kode && apk) {
-      UPD.baru = { nomor, nama: "v" + nomor, url: apk.browser_download_url };
+    let tag = null; const galat = [];
+    if (Android.cekRilis) { try { tag = await updRilisAndroid(); } catch (e) { galat.push(e.message); } }
+    if (tag === null) { try { tag = await updRilisApi(); } catch (e) { galat.push(e && e.message ? e.message : "API: gagal"); } }
+    if (tag === null) { if (manual) updTampil("Tidak bisa memeriksa pembaruan (" + galat.join("; ") + "). Coba lagi sebentar lagi.", true); return; }
+    const nomor = parseInt(tag.replace(/\D/g, ""), 10) || 0;
+    if (nomor > UPD.kode) {
+      UPD.baru = { nomor, nama: "v" + nomor, url: "https://github.com/" + GH.pemilik + "/" + GH.repo + "/releases/download/" + tag + "/GeBlacks.apk" };
       updTampil("Versi baru tersedia: v" + nomor + " (terpasang: " + (UPD.nama || "?") + ").");
+    } else if (!tag) {
+      UPD.baru = null; updTampil("Belum ada versi yang diterbitkan. Versi terpasang: " + (UPD.nama || "?"));
     } else {
-      UPD.baru = null;
-      updTampil("Aplikasi sudah versi terbaru (" + (UPD.nama || "v" + UPD.kode) + ").");
+      UPD.baru = null; updTampil("Aplikasi sudah versi terbaru (" + (UPD.nama || "v" + UPD.kode) + ").");
     }
     updRender();
-  } catch (e) {
-    if (manual) updTampil("Tidak bisa memeriksa pembaruan. Periksa internet lalu coba lagi.", true);
   } finally { UPD.muat = false; }
 }
 window.updKabar = function (jenis, teks) {
+  if (jenis === "rilis" || jenis === "rilis-galat") { const w = updTunggu; updTunggu = null; if (w) { if (jenis === "rilis") w.ok(teks); else w.gagal(teks); } return; }
   if (jenis === "progres") { updEl("upd-bar").hidden = false; updEl("upd-isi").style.width = teks + "%"; updTampil("Mengunduh… " + teks + "%"); }
   else if (jenis === "siap") { UPD.jalan = false; updEl("upd-bar").hidden = true; updTampil("Unduhan selesai. Ikuti layar pemasangan Android, lalu buka aplikasi lagi."); updRender(); }
   else if (jenis === "izin") { UPD.jalan = false; updTampil(teks); updRender(); }
