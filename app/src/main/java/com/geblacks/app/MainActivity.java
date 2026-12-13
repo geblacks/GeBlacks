@@ -2,8 +2,11 @@ package com.geblacks.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,6 +18,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONArray;
@@ -22,11 +26,13 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Layar utama GeBlacks.
@@ -38,6 +44,8 @@ public class MainActivity extends Activity {
     private static final String ALAMAT_LOKAL = "appassets.androidplatform.net";
     private WebView web;
     private PengambilThumbnail pengambil;
+    private final AtomicBoolean mengunduh = new AtomicBoolean(false);
+    private static final String AWAL_UNDUHAN = "https://github.com/geblacks/GeBlacks/releases/download/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -161,6 +169,93 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> web.evaluateJavascript("window.ambilSelesai && ambilSelesai("
                         + idAman + "," + (isi != null) + "," + JSONObject.quote(isi == null ? "" : isi) + ")", null));
             }).start();
+        }
+
+        /** Versi aplikasi yang terpasang: {"code":12,"name":"v12"} */
+        @JavascriptInterface
+        public String versi() {
+            try {
+                PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                long kode = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+                return new JSONObject().put("code", kode).put("name", pi.versionName == null ? "" : pi.versionName).toString();
+            } catch (Exception e) {
+                return "{\"code\":0,\"name\":\"\"}";
+            }
+        }
+
+        /**
+         * Mengunduh APK pembaruan lalu membuka pemasang Android.
+         * Hanya alamat rilis resmi repo GeBlacks yang diterima. Android sendiri menolak APK
+         * yang tanda tangannya berbeda dari aplikasi terpasang.
+         */
+        @JavascriptInterface
+        public void pasangPembaruan(final String url) {
+            if (url == null || !url.startsWith(AWAL_UNDUHAN) || !url.endsWith(".apk")) {
+                kabarPembaruan("galat", "Alamat pembaruan tidak dikenal.");
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                runOnUiThread(() -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+                    } catch (Exception ignored) { }
+                });
+                kabarPembaruan("izin", "Aktifkan \"Izinkan dari sumber ini\" untuk GeBlacks, lalu kembali ke aplikasi dan tekan tombol pasang lagi.");
+                return;
+            }
+            if (!mengunduh.compareAndSet(false, true)) return;
+            new Thread(() -> {
+                try {
+                    File folder = new File(getCacheDir(), "update");
+                    folder.mkdirs();
+                    File apk = new File(folder, "GeBlacks.apk");
+                    if (apk.exists()) apk.delete();
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(20000);
+                    c.setInstanceFollowRedirects(true);
+                    if (c.getResponseCode() != 200) throw new Exception("kode " + c.getResponseCode());
+                    long total = c.getContentLengthLong();
+                    long baca = 0;
+                    int terakhir = -1;
+                    try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(apk)) {
+                        byte[] buf = new byte[16384];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            out.write(buf, 0, n);
+                            baca += n;
+                            if (total > 0) {
+                                int persen = (int) (baca * 100 / total);
+                                if (persen != terakhir) { terakhir = persen; kabarPembaruan("progres", String.valueOf(persen)); }
+                            }
+                        }
+                    }
+                    c.disconnect();
+                    if (total > 0 && baca != total) throw new Exception("unduhan tidak lengkap");
+                    if (baca < 100000) throw new Exception("file terlalu kecil");
+                    final Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".berkas", apk);
+                    runOnUiThread(() -> {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_VIEW);
+                            i.setDataAndType(uri, "application/vnd.android.package-archive");
+                            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(i);
+                        } catch (Exception e) {
+                            kabarPembaruan("galat", "Pemasang tidak bisa dibuka.");
+                        }
+                    });
+                    kabarPembaruan("siap", "");
+                } catch (Exception e) {
+                    kabarPembaruan("galat", "Unduhan gagal (" + e.getMessage() + "). Periksa internet lalu coba lagi.");
+                } finally {
+                    mengunduh.set(false);
+                }
+            }).start();
+        }
+
+        private void kabarPembaruan(String jenis, String teks) {
+            final String js = "window.updKabar && updKabar(" + JSONObject.quote(jenis) + "," + JSONObject.quote(teks) + ")";
+            runOnUiThread(() -> web.evaluateJavascript(js, null));
         }
 
         /** Membuka layar monitor (grid beberapa kamera). json: {"n":4,"patroli":false,"jeda":20,"kamera":[{"nama":"..","link":".."}]} */
