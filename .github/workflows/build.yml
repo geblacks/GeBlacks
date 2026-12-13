@@ -2,10 +2,19 @@ name: Buat APK GeBlacks
 
 on:
   push:
-    # menyimpan daftar kamera dari aplikasi tidak perlu membuat APK baru
+    # menyimpan data dari aplikasi tidak perlu membuat APK baru
     paths-ignore:
       - "cameras.json"
+      - "kereta.json"
+      - "riwayat.json"
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -25,11 +34,30 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Siapkan kunci tanda tangan
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS_RAHASIA: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD_RAHASIA: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kunci.jks"
+            echo "KS_FILE=$RUNNER_TEMP/kunci.jks" >> "$GITHUB_ENV"
+            echo "KS_PASS=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS_RAHASIA" >> "$GITHUB_ENV"
+            echo "KEY_PASS=$KEY_PASSWORD_RAHASIA" >> "$GITHUB_ENV"
+            echo "Kunci tetap dipakai."
+          else
+            echo "::warning title=Kunci belum diisi::Secrets KEYSTORE_BASE64 dkk belum dibuat. APK memakai kunci sementara, jadi tidak bisa di-update dari aplikasi."
+          fi
+
       - name: Buat APK
         shell: bash
         run: |
           set +e
-          gradle assembleDebug --no-daemon 2>&1 | tee log.txt
+          gradle assembleRelease --no-daemon 2>&1 | tee log.txt
           kode=${PIPESTATUS[0]}
           if [ "$kode" != "0" ]; then
             pesan=$(grep -A 20 "What went wrong" log.txt | head -25)
@@ -40,8 +68,25 @@ jobs:
           fi
           exit $kode
 
+      - name: Namai APK
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          cp "$APK" GeBlacks.apk
+          ls -la GeBlacks.apk
+
       - name: Simpan APK
         uses: actions/upload-artifact@v4
         with:
           name: GeBlacks-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: GeBlacks.apk
+
+      - name: Terbitkan rilis (untuk update dari aplikasi)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CATATAN=$(jq -r '.riwayat[0] | (.judul + "\n" + ((.isi // []) | map("- " + .) | join("\n")))' riwayat.json 2>/dev/null || true)
+          [ -z "$CATATAN" ] && CATATAN="Pembaruan GeBlacks"
+          gh release create "v${{ github.run_number }}" GeBlacks.apk --title "GeBlacks v${{ github.run_number }}" --notes "$CATATAN" --latest
+          # simpan 5 rilis terbaru saja
+          for t in $(gh release list --json tagName --jq '.[5:] | .[].tagName'); do gh release delete "$t" --cleanup-tag --yes || true; done
