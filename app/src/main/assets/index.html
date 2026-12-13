@@ -347,6 +347,20 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .mon-aksi .tombol{padding:9px 12px;font-size:13px}
 #mon-jeda{background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit}
 .mon-atur{flex-direction:row!important;color:var(--fg);font-weight:500;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+
+.ka-kartu{grid-column:1/-1}
+.ka-kartu .nilai{font-size:21px}
+.ka-chip-baris{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.ka-chip{flex:none;padding:9px 13px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:12.5px;font-weight:700;text-align:left;line-height:1.3}
+.ka-chip small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.ka-chip.aktif{background:var(--accent2);border-color:transparent}
+.ka-chip.aktif small{color:#d6e4ff}
+.ka-ikon{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.5)}
+.ka-ikon.ke-barat{background:#ff8c2e}
+.ka-ikon.ke-timur{background:#3d8bff}
+.ka-ikon.diam{opacity:.55}
+.ka-ringkas{padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);font-size:14px;line-height:1.45}
+.ka-ringkas b{font-size:17px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .halaman,.halaman.aktif,.lembar,.latar-lembar,nav .pil,.titik-titik button{transition:none!important}
@@ -455,6 +469,11 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
         <span class="kepala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Sholat berikutnya</span>
         <span class="nilai" id="sh-nama">--</span>
         <span class="kecil" id="sh-ket">--</span>
+      </a>
+      <a class="kartu-dash ka-kartu" href="#prameks">
+        <span class="kepala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg>Prameks</span>
+        <span class="nilai" id="ka-nilai">--</span>
+        <span class="kecil" id="ka-ket">Memuat…</span>
       </a>
       <a class="kartu-pesawat" href="#pesawat">
       <span class="bulat"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
@@ -646,6 +665,20 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 </section>
 
 <!-- ======================= TENTANG ======================= -->
+<section class="halaman" id="hal-prameks" data-urut="0">
+  <div class="judul-hal"><div>
+    <a class="kembali" href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Beranda</a>
+    <h1>Prameks</h1><p>Perkiraan posisi berdasarkan jadwal, bukan GPS</p>
+  </div></div>
+  <div class="isi">
+    <div class="ka-chip-baris" id="ka-chip"></div>
+    <div id="peta-ka" class="peta-kotak"></div>
+    <div class="ka-ringkas" id="ka-ringkas">Memuat…</div>
+    <div class="shl-daftar" id="ka-daftar"></div>
+    <p class="catatan">Titik oranye: kereta arah Tugu. Titik biru: kereta arah Kutoarjo/Kebumen. Posisi dihitung dari jam berangkat dan tiba di setiap stasiun, jadi bisa meleset kalau kereta terlambat. <span id="ka-sumber"></span></p>
+  </div>
+</section>
+
 <section class="halaman" id="hal-tentang" data-urut="5">
   <div class="judul-hal"><div><h1>Tentang</h1><p>Informasi aplikasi</p></div></div>
   <div class="isi">
@@ -879,8 +912,8 @@ function putar(k) {
 }
 
 /* ================= Pindah halaman (dengan transisi) ================= */
-const HAL = ["beranda", "cctv", "monitor", "cuaca", "radar", "pesawat", "gempa", "sholat", "tentang"];
-const NAVI = { beranda: 0, cctv: 1, monitor: 1, cuaca: 2, radar: 2, pesawat: 0, gempa: 0, sholat: 0, tentang: 3 }; // halaman anak ikut menyalakan tombol induknya
+const HAL = ["beranda", "cctv", "monitor", "cuaca", "radar", "pesawat", "gempa", "sholat", "prameks", "tentang"];
+const NAVI = { beranda: 0, cctv: 1, monitor: 1, cuaca: 2, radar: 2, pesawat: 0, gempa: 0, sholat: 0, prameks: 0, tentang: 3 }; // halaman anak ikut menyalakan tombol induknya
 let halSekarang = null;
 
 function tampilkan(nama) {
@@ -897,7 +930,7 @@ function tampilkan(nama) {
   halSekarang = nama;
   if (nama === "radar") radarBuka(); else radarTutup();
   pswAtur(nama);
-  gpAtur(nama); shlAtur(nama); monAtur(nama);
+  gpAtur(nama); shlAtur(nama); monAtur(nama); kaAtur(nama);
 }
 
 function bukaLembar(buka) { document.body.classList.toggle("lembar-buka", buka); }
@@ -1976,6 +2009,186 @@ function monAtur(nama) { if (nama === "monitor") monGambar(); }
 
 /* nomor urut halaman mengikuti urutan HAL (dipakai untuk arah transisi) */
 document.querySelectorAll(".halaman").forEach(h => { h.dataset.urut = HAL.indexOf(h.id.replace("hal-", "")); });
+
+/* ================= Prameks: perkiraan posisi dari jadwal ================= */
+const KA_AWAL = {"versi":"2026-12-13","catatan":"Jadwal Prameks (Gapeka 2026, berlaku sejak 1 Desember 2026). KA 521 dan KA 522 dari jadwal resmi; perjalanan lain dari detikJogja (dokumen PT KCI). Posisi kereta di peta hanya perkiraan dari jadwal. Isi jam: [kode stasiun, jam datang, jam berangkat], null jika tidak ada. Koordinat Kutowinangun perkiraan.","rute":["YK","WT","WJ","JN","KTA","KWN","KM"],"stasiun":{"YK":{"nama":"Yogyakarta (Tugu)","pendek":"Tugu","lat":-7.7892,"lon":110.3636},"WT":{"nama":"Wates","pendek":"Wates","lat":-7.8594,"lon":110.1579},"WJ":{"nama":"Wojo","pendek":"Wojo","lat":-7.8622,"lon":110.045},"JN":{"nama":"Jenar","pendek":"Jenar","lat":-7.7978,"lon":110.0019},"KTA":{"nama":"Kutoarjo","pendek":"Kutoarjo","lat":-7.726,"lon":109.9072},"KWN":{"nama":"Kutowinangun","pendek":"Kutowinangun","lat":-7.698,"lon":109.752},"KM":{"nama":"Kebumen","pendek":"Kebumen","lat":-7.6819,"lon":109.662}},"perjalanan":[{"no":"KA 522","arah":"Kebumen → Tugu","henti":[["KM",null,"04:55"],["KWN","05:05","05:07"],["KTA","05:23","05:28"],["JN","05:40","05:41"],["WJ","05:49","05:50"],["WT","06:02","06:03"],["YK","06:28",null]]},{"no":"Prameks 06.40","arah":"Tugu → Kutoarjo","henti":[["YK",null,"06:40"],["WT",null,"07:07"],["WJ",null,"07:20"],["JN",null,"07:30"],["KTA","07:42",null]]},{"no":"Prameks 08.30","arah":"Kutoarjo → Tugu","henti":[["KTA",null,"08:30"],["JN",null,"08:43"],["WJ",null,"08:52"],["WT",null,"09:05"],["YK","09:30",null]]},{"no":"Prameks 10.16","arah":"Tugu → Kutoarjo","henti":[["YK",null,"10:16"],["WT",null,"10:42"],["WJ",null,"11:09"],["JN",null,"11:19"],["KTA","11:31",null]]},{"no":"Prameks 13.15","arah":"Kutoarjo → Tugu","henti":[["KTA",null,"13:15"],["JN",null,"13:28"],["WJ",null,"13:37"],["WT",null,"13:50"],["YK","14:15",null]]},{"no":"Prameks 15.00","arah":"Tugu → Kutoarjo","henti":[["YK",null,"15:00"],["WT",null,"15:25"],["WJ",null,"15:38"],["JN",null,"15:48"],["KTA","16:00",null]]},{"no":"Prameks 16.55","arah":"Tugu → Kutoarjo","henti":[["YK",null,"16:55"],["WT",null,"17:23"],["WJ",null,"17:36"],["JN",null,"17:46"],["KTA","17:58",null]]},{"no":"Prameks 17.04","arah":"Kutoarjo → Tugu","henti":[["KTA",null,"17:04"],["JN",null,"17:17"],["WJ",null,"17:26"],["WT",null,"17:40"],["YK","18:05",null]]},{"no":"Prameks 18.56","arah":"Kutoarjo → Tugu","henti":[["KTA",null,"18:56"],["JN",null,"19:09"],["WJ",null,"19:18"],["WT",null,"19:31"],["YK","19:56",null]]},{"no":"KA 521","arah":"Tugu → Kebumen","henti":[["YK",null,"19:23"],["WT","19:48","19:50"],["WJ","20:02","20:03"],["JN","20:12","20:13"],["KTA","20:25","20:32"],["KWN","20:49","20:51"],["KM","21:00",null]]}]};
+const KA = { data: KA_AWAL, sumber: "jadwal bawaan aplikasi", peta: null, lapis: null, tanda: {}, fokus: null, timer: null, jalan: false, waktuMuat: 0 };
+function kaSah(d) { return !!(d && Array.isArray(d.rute) && d.rute.length > 1 && d.stasiun && Array.isArray(d.perjalanan) && d.perjalanan.length && d.perjalanan.every(t => t && Array.isArray(t.henti) && t.henti.length > 1 && t.henti.every(h => Array.isArray(h) && d.stasiun[h[0]]))); }
+try { const d = JSON.parse(localStorage.getItem("geblacks-kereta")); if (kaSah(d)) { KA.data = d; KA.sumber = "jadwal tersimpan di HP"; } } catch (e) {}
+
+function kaMenit(t) { const m = /^(\d{1,2})[:.](\d{2})$/.exec(String(t || "")); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+function kaJam(m) { m = Math.round(m); return String(Math.floor(m / 60) % 24).padStart(2, "0") + "." + String(m % 60).padStart(2, "0"); }
+function kaSekarang() { const t = new Date(Date.now() + 7 * 3600e3); return t.getUTCHours() * 60 + t.getUTCMinutes() + t.getUTCSeconds() / 60; }
+function kaDurasi(m) {
+  m = Math.ceil(m - 1e-9);
+  if (m <= 0) return "kurang dari 1 menit";
+  if (m < 60) return m + " menit";
+  return Math.floor(m / 60) + " jam " + (m % 60) + " menit";
+}
+function kaStop(t) { // [{k, a, d}] jam tiba (a) dan berangkat (d) dalam menit
+  if (t._s) return t._s;
+  const r = [];
+  t.henti.forEach(h => {
+    const a = kaMenit(h[1]), d = kaMenit(h[2]);
+    const aa = a != null ? a : d, dd = d != null ? d : a;
+    if (aa != null) r.push({ k: h[0], a: aa, d: Math.max(aa, dd) });
+  });
+  Object.defineProperty(t, "_s", { value: r, enumerable: false });
+  return r;
+}
+function kaNama(k) { const s = KA.data.stasiun[k]; return s ? s.pendek || s.nama : k; }
+function kaStatus(t, now) {
+  const s = kaStop(t);
+  if (now < s[0].d) return { tahap: "belum", mulai: s[0].d };
+  if (now >= s[s.length - 1].a) return { tahap: "selesai" };
+  for (let i = 0; i < s.length; i++) {
+    if (now >= s[i].a && now < s[i].d) return { tahap: "henti", i };
+    if (i + 1 < s.length && now >= s[i].d && now < s[i + 1].a) return { tahap: "jalan", i, f: (now - s[i].d) / Math.max(0.01, s[i + 1].a - s[i].d) };
+  }
+  return { tahap: "selesai" };
+}
+function kaPosisi(t, st) {
+  const s = kaStop(t), S = KA.data.stasiun;
+  const titik = k => [S[k].lat, S[k].lon];
+  if (st.tahap === "belum") return titik(s[0].k);
+  if (st.tahap === "henti") return titik(s[st.i].k);
+  const a = titik(s[st.i].k), b = titik(s[st.i + 1].k);
+  return [a[0] + (b[0] - a[0]) * st.f, a[1] + (b[1] - a[1]) * st.f];
+}
+function kaArah(t) { const s = kaStop(t), r = KA.data.rute; return r.indexOf(s[s.length - 1].k) < r.indexOf(s[0].k) ? "ke-barat" : "ke-timur"; }
+function kaPilih(now) {
+  const semua = KA.data.perjalanan.map(t => ({ t, st: kaStatus(t, now) }));
+  const jalan = semua.filter(x => x.st.tahap === "jalan" || x.st.tahap === "henti");
+  const akan = semua.filter(x => x.st.tahap === "belum").sort((x, y) => x.st.mulai - y.st.mulai);
+  return { jalan, akan, semua };
+}
+function kaTiba(x, now) { const s = kaStop(x.t); return x.st.tahap === "jalan" ? s[x.st.i + 1].a - now : s[x.st.i].d - now; }
+function kaTeksStatus(x, now) { // satu kalimat tentang kereta ini
+  const s = kaStop(x.t), st = x.st, tujuan = kaNama(s[s.length - 1].k);
+  if (st.tahap === "jalan") return { judul: kaNama(s[st.i].k) + " → " + kaNama(s[st.i + 1].k), ket: x.t.no + " · tiba " + kaDurasi(s[st.i + 1].a - now) + " lagi" };
+  if (st.tahap === "henti") return { judul: "Di Stasiun " + kaNama(s[st.i].k), ket: x.t.no + " · berangkat " + kaDurasi(s[st.i].d - now) + " lagi, tujuan " + tujuan };
+  return { judul: "Berangkat " + kaJam(st.mulai), ket: x.t.no + " · " + kaNama(s[0].k) + " → " + tujuan + " · " + kaDurasi(st.mulai - now) + " lagi" };
+}
+function kaKartu() {
+  const e1 = document.getElementById("ka-nilai"), e2 = document.getElementById("ka-ket"); if (!e1) return;
+  const now = kaSekarang(), p = kaPilih(now);
+  if (p.jalan.length) {
+    p.jalan.sort((a, b) => kaTiba(a, now) - kaTiba(b, now));
+    const x = kaTeksStatus(p.jalan[0], now);
+    e1.textContent = x.judul;
+    e2.textContent = x.ket + (p.jalan.length > 1 ? " · +" + (p.jalan.length - 1) + " kereta lain" : "");
+  } else if (p.akan.length) {
+    const x = kaTeksStatus(p.akan[0], now);
+    e1.textContent = x.judul; e2.textContent = x.ket;
+  } else {
+    const awal = KA.data.perjalanan.map(t => kaStop(t)[0].d).sort((a, b) => a - b)[0];
+    e1.textContent = "Sudah selesai";
+    e2.textContent = "Tidak ada Prameks lagi hari ini. Besok yang pertama berangkat " + kaJam(awal) + ".";
+  }
+}
+
+function kaBuatPeta() {
+  if (KA.peta || !window.L) return;
+  const S = KA.data.stasiun, rute = KA.data.rute.map(k => [S[k].lat, S[k].lon]);
+  const peta = L.map("peta-ka", { zoomControl: false, attributionControl: true, minZoom: 8, maxZoom: 15 });
+  peta.attributionControl.setPrefix(false);
+  dasarGelap(peta, 15, "Jadwal: PT KAI Commuter");
+  L.control.zoom({ position: "topright" }).addTo(peta);
+  L.polyline(rute, { color: "#8aa4c8", weight: 4, opacity: 0.8, dashArray: "2 7" }).addTo(peta);
+  KA.data.rute.forEach((k, i) => {
+    L.circleMarker([S[k].lat, S[k].lon], { radius: 5, color: "#fff", weight: 2, fillColor: "#0b1526", fillOpacity: 1 })
+      .bindTooltip(S[k].pendek || S[k].nama, { permanent: true, direction: i % 2 ? "bottom" : "top", offset: [0, i % 2 ? 6 : -6], className: "" }).addTo(peta);
+  });
+  KA.lapis = L.layerGroup().addTo(peta);
+  peta.fitBounds(L.latLngBounds(rute).pad(0.12));
+  KA.peta = peta;
+}
+
+function kaRender() {
+  const now = kaSekarang(), p = kaPilih(now);
+  const item = p.jalan.slice().sort((a, b) => kaStop(a.t)[0].d - kaStop(b.t)[0].d);
+  if (p.akan.length && item.length < 3) item.push(p.akan[0]);
+  const chip = document.getElementById("ka-chip");
+  if (!item.length) {
+    chip.innerHTML = "";
+    document.getElementById("ka-ringkas").textContent = "Prameks hari ini sudah selesai. Jadwal pertama besok pagi.";
+    document.getElementById("ka-daftar").innerHTML = "";
+    if (KA.lapis) KA.lapis.clearLayers(); KA.tanda = {};
+    return;
+  }
+  if (!item.some(x => x.t.no === KA.fokus)) KA.fokus = item[0].t.no;
+  chip.innerHTML = item.map(x => {
+    const s = kaStop(x.t), b = x.st.tahap === "belum";
+    return '<button type="button" class="ka-chip' + (x.t.no === KA.fokus ? " aktif" : "") + '" data-no="' + esc(x.t.no) + '">' + esc(x.t.no) + '<small>' + esc(kaNama(s[0].k)) + " → " + esc(kaNama(s[s.length - 1].k)) + (b ? " · " + kaJam(x.st.mulai) : " · jalan") + '</small></button>';
+  }).join("");
+  chip.querySelectorAll(".ka-chip").forEach(b => b.addEventListener("click", () => { KA.fokus = b.dataset.no; kaRender(); }));
+
+  if (KA.peta && KA.lapis) {
+    const ada = {};
+    item.forEach(x => {
+      const pos = kaPosisi(x.t, x.st), id = x.t.no; ada[id] = 1;
+      const kelas = "ka-ikon " + kaArah(x.t) + (x.st.tahap === "belum" ? " diam" : "");
+      if (!KA.tanda[id]) {
+        KA.tanda[id] = L.marker(pos, { icon: L.divIcon({ className: "", html: '<div class="' + kelas + '"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 500 })
+          .bindTooltip(id, { direction: "right", offset: [12, 0] }).addTo(KA.lapis);
+        KA.tanda[id].on("click", () => { KA.fokus = id; kaRender(); });
+      } else {
+        KA.tanda[id].setLatLng(pos);
+        const el = KA.tanda[id].getElement(); if (el && el.firstChild) el.firstChild.className = kelas;
+      }
+    });
+    Object.keys(KA.tanda).forEach(id => { if (!ada[id]) { KA.lapis.removeLayer(KA.tanda[id]); delete KA.tanda[id]; } });
+  }
+
+  const x = item.find(y => y.t.no === KA.fokus) || item[0], st = x.st, s = kaStop(x.t);
+  const ts = kaTeksStatus(x, now);
+  document.getElementById("ka-ringkas").innerHTML = "<b>" + esc(ts.judul) + "</b><br>" + esc(ts.ket);
+  let berikut = s.findIndex(h => now < h.a);
+  if (st.tahap === "henti") berikut = st.i;
+  document.getElementById("ka-daftar").innerHTML = s.map((h, i) => {
+    const lewat = now >= h.d && !(st.tahap === "henti" && st.i === i);
+    const sini = st.tahap === "henti" && st.i === i;
+    let ket;
+    if (sini) ket = "Sedang berhenti, berangkat " + kaJam(h.d);
+    else if (lewat) ket = "Sudah lewat";
+    else ket = kaDurasi(h.a - now) + " lagi";
+    const jam = i === 0 ? h.d : h.a;
+    const rinci = h.a !== h.d && i > 0 && i < s.length - 1 ? "Tiba " + kaJam(h.a) + " · berangkat " + kaJam(h.d) : (i === 0 ? "Berangkat" : (i === s.length - 1 ? "Tiba" : "Jadwal berangkat"));
+    return '<div class="shl-baris' + (lewat ? " lewat" : "") + (i === berikut ? " berikut" : "") + '"><span>' + esc(KA.data.stasiun[h.k].nama) + '<small>' + esc(lewat || sini ? ket : rinci + " · " + ket) + '</small></span><b>' + kaJam(jam) + '</b></div>';
+  }).join("");
+  document.getElementById("ka-sumber").textContent = "Jadwal: " + KA.sumber + ".";
+}
+
+async function kaMuatJson() {
+  const API = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/kereta.json?ref=" + GH.cabang + "&t=" + Date.now();
+  const RAWK = "https://raw.githubusercontent.com/" + GH.pemilik + "/" + GH.repo + "/" + GH.cabang + "/kereta.json?t=" + Date.now();
+  for (const [nama, f] of [["GitHub", () => ambilJson(API, { Accept: "application/vnd.github.raw+json" }, 10000)], ["raw", () => ambilJson(RAWK, undefined, 10000)]]) {
+    try {
+      const d = await f();
+      if (!kaSah(d)) throw new Error("isi tidak sah");
+      KA.data = d; KA.sumber = "dari GitHub (" + jamDari(Date.now()) + ")"; KA.waktuMuat = Date.now();
+      try { localStorage.setItem("geblacks-kereta", JSON.stringify(d)); } catch (e) {}
+      if (KA.peta) { KA.peta.remove(); KA.peta = null; KA.lapis = null; KA.tanda = {}; if (halSekarang === "prameks") kaBuatPeta(); }
+      kaKartu(); if (halSekarang === "prameks") kaRender();
+      return;
+    } catch (e) {}
+  }
+  KA.waktuMuat = Date.now() - 50 * 60 * 1000; // coba lagi sekitar 10 menit lagi
+}
+function kaAtur(nama) {
+  const perlu = nama === "beranda" || nama === "prameks";
+  if (perlu && !KA.jalan) {
+    KA.jalan = true;
+    kaKartu(); if (nama === "prameks") kaRender();
+    if (Date.now() - KA.waktuMuat > 60 * 60 * 1000) { KA.waktuMuat = Date.now(); kaMuatJson(); }
+    clearInterval(KA.timer);
+    KA.timer = setInterval(() => { if (document.hidden) return; kaKartu(); if (halSekarang === "prameks") kaRender(); }, 4000);
+  } else if (!perlu && KA.jalan) { KA.jalan = false; clearInterval(KA.timer); }
+  if (nama === "prameks") {
+    kaRender();
+    rdMuatLeaflet().then(() => { setTimeout(() => { kaBuatPeta(); if (KA.peta) { KA.peta.invalidateSize(); KA.peta.fitBounds(L.latLngBounds(KA.data.rute.map(k => [KA.data.stasiun[k].lat, KA.data.stasiun[k].lon])).pad(0.12)); kaRender(); } }, 380); }).catch(() => {});
+  }
+}
 
 /* ================= Tautan BMKG dibuka di dalam aplikasi ================= */
 document.addEventListener("click", e => {
