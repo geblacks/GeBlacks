@@ -184,6 +184,35 @@ public class MainActivity extends Activity {
         }
 
         /**
+         * Memeriksa nomor rilis terbaru lewat halaman github.com/.../releases/latest (pengalihan ke tag),
+         * tidak memakai API GitHub sehingga tidak terkena batas permintaan. Hasil: updKabar("rilis", "v15").
+         */
+        @JavascriptInterface
+        public void cekRilis() {
+            new Thread(() -> {
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/geblacks/GeBlacks/releases/latest").openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(10000);
+                    c.setReadTimeout(10000);
+                    c.setRequestProperty("User-Agent", "GeBlacks");
+                    int kode = c.getResponseCode();
+                    String lokasi = c.getHeaderField("Location");
+                    c.disconnect();
+                    if (kode >= 300 && kode < 400 && lokasi != null) {
+                        java.util.regex.Matcher m = java.util.regex.Pattern.compile("/tag/([^/?#]+)").matcher(lokasi);
+                        if (m.find()) { kabarPembaruan("rilis", m.group(1)); return; }
+                        kabarPembaruan("rilis", "");
+                        return;
+                    }
+                    kabarPembaruan("rilis-galat", "kode " + kode);
+                } catch (Exception e) {
+                    kabarPembaruan("rilis-galat", String.valueOf(e.getMessage()));
+                }
+            }).start();
+        }
+
+        /**
          * Mengunduh APK pembaruan lalu membuka pemasang Android.
          * Hanya alamat rilis resmi repo GeBlacks yang diterima. Android sendiri menolak APK
          * yang tanda tangannya berbeda dari aplikasi terpasang.
