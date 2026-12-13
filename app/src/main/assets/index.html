@@ -270,10 +270,10 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 /* ---------- Radar ---------- */
 .kembali{display:inline-flex;align-items:center;gap:6px;color:#9cc2ff;font-weight:700;font-size:13px;margin-bottom:4px}
 .kembali svg{width:16px;height:16px}
-#peta{position:relative;height:min(54vh,470px);border-radius:22px;overflow:hidden;background:#0b1526;border:1px solid var(--line)}
-.leaflet-container{font-family:var(--font);background:#0b1526}
-.leaflet-control-attribution{font-size:9px!important;background:rgba(7,16,31,.7)!important;color:#9fb3d1!important}
-.leaflet-control-attribution a{color:#9cc2ff!important}
+#peta{position:relative;height:min(54vh,470px);border-radius:22px;overflow:hidden;background:#e6e2d9;border:1px solid var(--line)}
+.leaflet-container{font-family:var(--font);background:#e6e2d9}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.8)!important;color:#44546b!important}
+.leaflet-control-attribution a{color:#1d5fd1!important}
 .kontrol-radar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line)}
 .kontrol-radar button{width:42px;height:42px;border-radius:50%;background:var(--accent2);display:grid;place-items:center;flex:none}
 .kontrol-radar button svg{width:18px;height:18px}
@@ -292,7 +292,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .kartu-pesawat b{display:block;font-size:14px;line-height:1.25}
 .kartu-pesawat small{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kartu-pesawat svg.chev{width:16px;height:16px;flex:none;opacity:.8}
-#peta-psw{position:relative;height:min(42vh,380px);border-radius:22px;overflow:hidden;background:#0b1526;border:1px solid var(--line)}
+#peta-psw{position:relative;height:min(42vh,380px);border-radius:22px;overflow:hidden;background:#e6e2d9;border:1px solid var(--line)}
 .psw-daftar{display:flex;flex-direction:column;gap:10px}
 .psw-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:left;width:100%;color:inherit;font:inherit}
 .psw-item .arah{width:40px;height:40px;border-radius:50%;background:rgba(255,209,102,.14);display:grid;place-items:center;flex:none}
@@ -303,7 +303,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .psw-item small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
 .psw-kosong{padding:18px;text-align:center;color:var(--muted);font-size:13px;border-radius:18px;border:1px dashed var(--line)}
 .psw-ikon{width:30px;height:30px;display:grid;place-items:center;transition:transform .6s linear}
-.psw-ikon svg{width:26px;height:26px;fill:#ffd166;stroke:#07101f;stroke-width:.8px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.psw-ikon svg{width:26px;height:26px;fill:#1d4ed8;stroke:#fff;stroke-width:1px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 /* ---------- Dashboard, gempa, sholat, monitor ---------- */
 .dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:6px}
 .dash .kartu-pesawat{grid-column:1/-1;margin-top:0}
@@ -315,7 +315,7 @@ nav a.aktif svg{transform:translateY(-2px) scale(1.08)}
 .kartu-dash .kecil{font-size:12px;color:var(--muted);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .mag{display:inline-grid;place-items:center;min-width:48px;padding:3px 9px;border-radius:12px;font-weight:800;font-size:18px;background:#2563eb;color:#fff;font-variant-numeric:tabular-nums;flex:none}
 .mag.m2{background:#b88a08}.mag.m3{background:#e0701a}.mag.m4{background:#d63031}
-.peta-kotak{position:relative;height:min(42vh,380px);border-radius:22px;overflow:hidden;background:#0b1526;border:1px solid var(--line)}
+.peta-kotak{position:relative;height:min(42vh,380px);border-radius:22px;overflow:hidden;background:#e6e2d9;border:1px solid var(--line)}
 .gp-daftar,.shl-daftar{display:flex;flex-direction:column;gap:10px}
 .gp-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);text-align:left;width:100%}
 .gp-item .isi-gp{min-width:0;flex:1}
@@ -1465,27 +1465,9 @@ function rdBuatPeta() {
   if (rd.peta) return;
   const peta = L.map("peta", { center: RADAR.pusat, zoom: RADAR.zoomAwal, minZoom: 5, maxZoom: 10, zoomControl: false, attributionControl: true });
   peta.attributionControl.setPrefix(false);
-  const DASAR = [
-    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {}, "Peta © Esri, HERE, Garmin, OpenStreetMap"],
-    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", {}, "© OpenStreetMap contributors"]
-  ];
-  let nomor = -1, dasar = null;
-  const pakai = () => {
-    nomor++; if (nomor >= DASAR.length) { rdStatus("Peta dasar tidak bisa dimuat (hanya awan hujan yang tampil).", true); return; }
-    if (dasar) peta.removeLayer(dasar);
-    const [url, opsi, kredit] = DASAR[nomor]; let ok = 0, salah = 0;
-    peta.attributionControl._attributions = {};
-    dasar = L.tileLayer(url, Object.assign({ maxZoom: 10, attribution: kredit + " · Radar: RainViewer" }, opsi)).addTo(peta);
-    if (nomor === 0) { // nama kota & jalan di atas peta dasar Esri
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 10, zIndex: 8, opacity: 0.9 }).addTo(peta);
-    }
-    const mine = nomor;
-    dasar.on("tileload", () => { ok++; });
-    dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
-  };
-  pakai();
+  dasarGelap(peta, 10, "Radar: RainViewer");
   L.control.zoom({ position: "topright" }).addTo(peta);
-  L.circleMarker(RADAR.pusat, { radius: 7, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 })
+  L.circleMarker(RADAR.pusat, { radius: 7, color: "#0b3a99", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 })
     .bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
   rd.peta = peta;
 }
@@ -1755,25 +1737,10 @@ function pswBuatPeta() {
   if (psw.peta || !window.L) return;
   const peta = L.map("peta-psw", { center: PSW.pusat, zoom: 9, minZoom: 6, maxZoom: 12, zoomControl: false, attributionControl: true });
   peta.attributionControl.setPrefix(false);
-  const DASAR = [
-    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "Peta © Esri, HERE, Garmin, OpenStreetMap"],
-    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© OpenStreetMap contributors"]
-  ];
-  let nomor = -1, dasar = null;
-  const pakai = () => {
-    nomor++; if (nomor >= DASAR.length) return;
-    if (dasar) peta.removeLayer(dasar);
-    let ok = 0, salah = 0; const mine = nomor;
-    peta.attributionControl._attributions = {};
-    dasar = L.tileLayer(DASAR[nomor][0], { maxZoom: 12, attribution: DASAR[nomor][1] + " · ADS-B: airplanes.live" }).addTo(peta);
-    if (nomor === 0) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 12, zIndex: 8, opacity: 0.9 }).addTo(peta);
-    dasar.on("tileload", () => { ok++; });
-    dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
-  };
-  pakai();
+  dasarGelap(peta, 12, "ADS-B: airplanes.live");
   L.control.zoom({ position: "topright" }).addTo(peta);
   L.circle(PSW.pusat, { radius: PSW.km * 1000, color: "#3d8bff", weight: 1.5, dashArray: "6 6", fill: false }).addTo(peta);
-  L.circleMarker(PSW.pusat, { radius: 6, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 }).bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
+  L.circleMarker(PSW.pusat, { radius: 6, color: "#0b3a99", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 }).bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
   psw.peta = peta;
 }
 
@@ -1893,11 +1860,11 @@ document.getElementById("gp-daftar").addEventListener("click", e => {
 });
 document.getElementById("gp-ulang").addEventListener("click", () => gpMuat());
 
-/* Peta dasar gelap dengan cadangan kalau satu sumber gagal */
+/* Peta dasar terang (OpenStreetMap) dengan cadangan kalau satu sumber gagal */
 function dasarGelap(peta, maks, kredit) {
   const DASAR = [
-    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "Peta © Esri, HERE, Garmin, OpenStreetMap"],
-    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© OpenStreetMap contributors"]
+    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© Kontributor OpenStreetMap", 19],
+    ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "Peta © Esri, HERE, Garmin, OpenStreetMap", 19]
   ];
   let nomor = -1, dasar = null;
   const pakai = () => {
@@ -1905,8 +1872,7 @@ function dasarGelap(peta, maks, kredit) {
     if (dasar) peta.removeLayer(dasar);
     let ok = 0, salah = 0; const mine = nomor;
     peta.attributionControl._attributions = {};
-    dasar = L.tileLayer(DASAR[nomor][0], { maxZoom: maks, attribution: DASAR[nomor][1] + (kredit ? " · " + kredit : "") }).addTo(peta);
-    if (nomor === 0) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: maks, zIndex: 8, opacity: 0.9 }).addTo(peta);
+    dasar = L.tileLayer(DASAR[nomor][0], { maxZoom: Math.min(maks, DASAR[nomor][2]), maxNativeZoom: DASAR[nomor][2], attribution: DASAR[nomor][1] + (kredit ? " · " + kredit : "") }).addTo(peta);
     dasar.on("tileload", () => { ok++; });
     dasar.on("tileerror", () => { salah++; if (!ok && salah >= 3 && nomor === mine) pakai(); });
   };
@@ -1918,7 +1884,7 @@ function gpBuatPeta() {
   peta.attributionControl.setPrefix(false);
   dasarGelap(peta, 10, "Gempa: BMKG");
   L.control.zoom({ position: "topright" }).addTo(peta);
-  L.circleMarker(PSW.pusat, { radius: 6, color: "#fff", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 }).bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
+  L.circleMarker(PSW.pusat, { radius: 6, color: "#0b3a99", weight: 2, fillColor: "#3d8bff", fillOpacity: 1 }).bindTooltip("Purworejo", { permanent: true, direction: "right", offset: [8, 0] }).addTo(peta);
   gp.lapis = L.layerGroup().addTo(peta);
   gp.peta = peta;
 }
@@ -1928,7 +1894,7 @@ function gpTitik() {
   const warna = { m1: "#3d8bff", m2: "#e5b80b", m3: "#ff8c2e", m4: "#ff4d4d" };
   const pts = [PSW.pusat];
   gp.daftar.forEach((g, i) => {
-    const m = L.circleMarker([g.lat, g.lon], { radius: 4 + g.mag * 2, color: "#fff", weight: 1, fillColor: warna[gpKelas(g.mag)], fillOpacity: 0.75 })
+    const m = L.circleMarker([g.lat, g.lon], { radius: 4 + g.mag * 2, color: "#1b2433", weight: 1, fillColor: warna[gpKelas(g.mag)], fillOpacity: 0.75 })
       .bindTooltip("M " + g.mag.toFixed(1) + " · " + g.wilayah, { direction: "top" }).addTo(gp.lapis);
     gp.titik[i] = m; pts.push([g.lat, g.lon]);
   });
@@ -2185,9 +2151,9 @@ function kaBuatPeta() {
   peta.attributionControl.setPrefix(false);
   dasarGelap(peta, 15, "Jadwal: PT KAI Commuter · Rel: © OpenStreetMap contributors");
   L.control.zoom({ position: "topright" }).addTo(peta);
-  L.polyline(Array.isArray(KA.data.jalur) && KA.data.jalur.length > 1 ? KA.data.jalur : rute, { color: "#8aa4c8", weight: 4, opacity: 0.8, dashArray: "2 7" }).addTo(peta);
+  L.polyline(Array.isArray(KA.data.jalur) && KA.data.jalur.length > 1 ? KA.data.jalur : rute, { color: "#1d4ed8", weight: 4, opacity: 0.75 }).addTo(peta);
   KA.data.rute.forEach((k, i) => {
-    L.circleMarker([S[k].lat, S[k].lon], { radius: 5, color: "#fff", weight: 2, fillColor: "#0b1526", fillOpacity: 1 })
+    L.circleMarker([S[k].lat, S[k].lon], { radius: 5, color: "#1b2433", weight: 2, fillColor: "#fff", fillOpacity: 1 })
       .bindTooltip(S[k].pendek || S[k].nama, { permanent: true, direction: i % 2 ? "bottom" : "top", offset: [0, i % 2 ? 6 : -6], className: "" }).addTo(peta);
   });
   KA.lapis = L.layerGroup().addTo(peta);
