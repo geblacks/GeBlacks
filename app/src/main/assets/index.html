@@ -48,6 +48,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .merek h1{margin:0;font-size:30px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
 .merek h1 span{display:block;font-weight:500;font-size:26px}
 .merek p{margin:6px 0 0;font-size:12.5px;color:#c9d6ec}
+.hero.tinggi-sedang{height:226px}
+.hero.tinggi-sedang+.kartu-cuaca{margin-top:-64px}
+.hero.tinggi-ringkas{height:168px}
+.hero.tinggi-ringkas+.kartu-cuaca{margin-top:-44px}
 .sampul-kustom{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero.ada-sampul::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,31,.55),rgba(7,16,31,.12) 45%,var(--bg))}
 .hero.ada-sampul .pemandangan{display:none}
@@ -854,6 +858,9 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
         </label>
         <label for="br-in-deskripsi">Deskripsi (halaman Tentang)
           <textarea id="br-in-deskripsi" placeholder="Tulis penjelasan aplikasi"></textarea>
+        </label>
+        <label for="br-in-tinggi">Tinggi bagian atas Beranda
+          <select id="br-in-tinggi"><option value="penuh">Penuh (ada ruang gambar)</option><option value="sedang">Sedang</option><option value="ringkas">Ringkas (kartu di bawahnya naik)</option></select>
         </label>
         <label for="br-in-logo">Logo (gambar persegi)
           <input id="br-in-logo" type="file" accept="image/*">
@@ -2517,15 +2524,16 @@ rwRender(); rwMuat();
 
 /* ================= Tampilan aplikasi (branding): branding.json di GitHub ================= */
 const KUNCI_BR = "geblacks-tampilan";
-const BR_BAWAAN = { nama: "", tagline: "", deskripsi: "", logo: "", sampul: "" };
+const BR_BAWAAN = { nama: "", tagline: "", deskripsi: "", logo: "", sampul: "", tinggi: "penuh" };
 let BR = Object.assign({}, BR_BAWAAN), brBaru = { logo: null, sampul: null };
 const brTeks = v => (typeof v === "string" ? v : "");
 const brGambar = v => (typeof v === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(v) ? v : "");
 function brSah(d) { return d && typeof d === "object" && !Array.isArray(d); }
-function brBersih(d) { return { nama: brTeks(d.nama).trim().slice(0, 40), tagline: brTeks(d.tagline).trim().slice(0, 80), deskripsi: brTeks(d.deskripsi).trim().slice(0, 600), logo: brGambar(d.logo), sampul: brGambar(d.sampul) }; }
+function brBersih(d) { return { nama: brTeks(d.nama).trim().slice(0, 40), tagline: brTeks(d.tagline).trim().slice(0, 80), deskripsi: brTeks(d.deskripsi).trim().slice(0, 600), logo: brGambar(d.logo), sampul: brGambar(d.sampul), tinggi: ["sedang", "ringkas"].includes(d.tinggi) ? d.tinggi : "penuh" }; }
 try { const c = JSON.parse(localStorage.getItem(KUNCI_BR)); if (brSah(c)) BR = brBersih(c); } catch (e) {}
 function brTerapkan() {
   const hero = updEl("br-hero"), sp = updEl("br-sampul");
+  hero.classList.toggle("tinggi-sedang", BR.tinggi === "sedang"); hero.classList.toggle("tinggi-ringkas", BR.tinggi === "ringkas");
   if (BR.sampul) { sp.src = BR.sampul; sp.hidden = false; hero.classList.add("ada-sampul"); } else { sp.hidden = true; sp.removeAttribute("src"); hero.classList.remove("ada-sampul"); }
   ["br-logo-hero", "br-logo-tentang"].forEach(id => {
     const im = updEl(id), sv = im.nextElementSibling;
@@ -2546,7 +2554,7 @@ function brTerapkan() {
   pd.textContent = BR.deskripsi || pd.dataset.asli;
 }
 function brIsiForm() {
-  updEl("br-in-nama").value = BR.nama; updEl("br-in-tagline").value = BR.tagline; updEl("br-in-deskripsi").value = BR.deskripsi;
+  updEl("br-in-nama").value = BR.nama; updEl("br-in-tagline").value = BR.tagline; updEl("br-in-deskripsi").value = BR.deskripsi; updEl("br-in-tinggi").value = BR.tinggi || "penuh";
   const l = updEl("br-pr-logo"), s = updEl("br-pr-sampul");
   if (BR.logo) { l.src = BR.logo; l.hidden = false; } else l.hidden = true;
   if (BR.sampul) { s.src = BR.sampul; s.hidden = false; } else s.hidden = true;
@@ -2624,7 +2632,7 @@ async function brSimpan(obj, sukses) {
 updEl("form-br").addEventListener("submit", e => {
   e.preventDefault();
   brSimpan({ nama: updEl("br-in-nama").value, tagline: updEl("br-in-tagline").value, deskripsi: updEl("br-in-deskripsi").value,
-    logo: brBaru.logo || BR.logo, sampul: brBaru.sampul || BR.sampul }, "Tampilan tersimpan di GitHub ✓ HP lain memakainya saat aplikasi dibuka.");
+    logo: brBaru.logo || BR.logo, sampul: brBaru.sampul || BR.sampul, tinggi: updEl("br-in-tinggi").value }, "Tampilan tersimpan di GitHub ✓ HP lain memakainya saat aplikasi dibuka.");
 });
 let brYakin = false;
 updEl("br-reset").addEventListener("click", () => {
