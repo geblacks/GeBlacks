@@ -48,6 +48,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .merek h1{margin:0;font-size:30px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
 .merek h1 span{display:block;font-weight:500;font-size:26px}
 .merek p{margin:6px 0 0;font-size:12.5px;color:#c9d6ec}
+.sampul-kustom{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.ada-sampul::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,31,.55),rgba(7,16,31,.12) 45%,var(--bg))}
+.hero.ada-sampul .pemandangan{display:none}
+.lambang-img{object-fit:cover;border-radius:18px}
+.br-pratinjau{display:flex;gap:12px;align-items:center;margin:4px 0 2px}
+.br-pratinjau img{border-radius:12px;background:var(--panel);object-fit:cover}
+.br-pratinjau .lg{width:56px;height:56px}
+.br-pratinjau .sp{width:120px;height:56px}
 .tombol-bulat{width:46px;height:46px;border-radius:50%;background:rgba(10,20,40,.55);border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .2s}
 .tombol-bulat:active{transform:scale(.92)}
 .tombol-bulat svg{width:22px;height:22px}
@@ -411,7 +419,8 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
 <div id="layar">
 <!-- ======================= BERANDA ======================= -->
 <section class="halaman" id="hal-beranda" data-urut="0">
-  <header class="hero">
+  <header class="hero" id="br-hero">
+    <img class="sampul-kustom" id="br-sampul" alt="" hidden>
     <svg class="pemandangan" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
@@ -453,6 +462,7 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
 
     <div class="hero-atas">
       <div class="merek">
+        <img class="lambang lambang-img" id="br-logo-hero" alt="" hidden>
         <svg class="lambang" viewBox="0 0 64 64" aria-hidden="true">
           <defs><linearGradient id="gLambang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c95ff"/><stop offset="1" stop-color="#1d4fc4"/></linearGradient></defs>
           <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#gLambang)"/>
@@ -461,8 +471,8 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
         </svg>
         <span class="garis-tegak"></span>
         <div>
-          <h1><span>Pantau</span>Purworejo</h1>
-          <p>CCTV &amp; Cuaca dalam Satu Aplikasi</p>
+          <h1 id="br-nama"><span>Pantau</span>Purworejo</h1>
+          <p id="br-tagline">CCTV &amp; Cuaca dalam Satu Aplikasi</p>
         </div>
       </div>
       <a class="tombol-bulat" href="#pengaturan" aria-label="Admin">
@@ -724,16 +734,17 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
   <div class="judul-hal"><div><h1>Tentang</h1><p>Informasi aplikasi</p></div></div>
   <div class="isi">
     <div class="kartu profil">
+      <img class="lambang lambang-img" id="br-logo-tentang" alt="" hidden>
       <svg class="lambang" viewBox="0 0 64 64" aria-hidden="true">
         <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#gLambang)"/>
         <path d="M32 12 v5 M28 20 q4 -5 8 0 z M28.5 20 h7 l1 9 h-9 z M27 29 h10 v3 h-10 z M28 32 l-2 14 h12 l-2 -14 z M23 46 h18 v4 h-18 z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
         <path d="M12 52 q10 -6 20 0 t20 0" stroke="#7ff0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
-      <div><b>GeBlacks</b><small>Pantau Purworejo · <span id="ver-teks">versi 1.0</span></small></div>
+      <div><b id="br-nama-tentang">GeBlacks</b><small><span id="br-sub-tentang">Pantau Purworejo</span> · <span id="ver-teks">versi 1.0</span></small></div>
     </div>
     <div class="kartu">
       <h3>Tentang aplikasi</h3>
-      <p>GeBlacks menampilkan siaran langsung CCTV di sekitar Purworejo dan cuaca pusat kota dalam satu aplikasi. Gambar kecil tiap kamera diperbarui otomatis setiap aplikasi dibuka.</p>
+      <p id="br-deskripsi">GeBlacks menampilkan siaran langsung CCTV di sekitar Purworejo dan cuaca pusat kota dalam satu aplikasi. Gambar kecil tiap kamera diperbarui otomatis setiap aplikasi dibuka.</p>
     </div>
     <div class="kartu menu-list">
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Alun-alun+Purworejo">
@@ -829,6 +840,34 @@ textarea{width:100%;min-height:84px;padding:13px;border-radius:14px;border:1px s
           <button class="tombol kaca" type="button" id="t-batal" hidden>Batal</button>
         </div>
       </form>
+    </div>
+
+    <div class="kartu">
+      <h3 style="margin:0 0 4px">Tampilan aplikasi</h3>
+      <p class="catatan" style="margin-bottom:8px">Nama, deskripsi, logo, dan sampul di Beranda dan halaman Tentang. Tersimpan ke GitHub dan tampil di semua HP. Nama dan ikon di layar utama HP tidak ikut berubah.</p>
+      <form class="form" id="form-br" autocomplete="off">
+        <label for="br-in-nama">Nama aplikasi (kata pertama tampil di baris atas)
+          <input id="br-in-nama" placeholder="Pantau Purworejo">
+        </label>
+        <label for="br-in-tagline">Teks di bawah nama
+          <input id="br-in-tagline" placeholder="CCTV &amp; Cuaca dalam Satu Aplikasi">
+        </label>
+        <label for="br-in-deskripsi">Deskripsi (halaman Tentang)
+          <textarea id="br-in-deskripsi" placeholder="Tulis penjelasan aplikasi"></textarea>
+        </label>
+        <label for="br-in-logo">Logo (gambar persegi)
+          <input id="br-in-logo" type="file" accept="image/*">
+        </label>
+        <label for="br-in-sampul">Sampul Beranda (gambar lebar)
+          <input id="br-in-sampul" type="file" accept="image/*">
+        </label>
+        <div class="br-pratinjau"><img class="lg" id="br-pr-logo" alt="" hidden><img class="sp" id="br-pr-sampul" alt="" hidden></div>
+        <div class="baris-tombol">
+          <button class="tombol" type="submit" id="br-simpan">Simpan ke GitHub</button>
+          <button class="tombol kaca" type="button" id="br-reset">Kembalikan bawaan</button>
+        </div>
+      </form>
+      <p class="pesan-gh" id="br-pesan" hidden style="margin-top:10px"></p>
     </div>
 
     <div class="kartu">
@@ -1859,7 +1898,7 @@ document.getElementById("psw-ulang").addEventListener("click", () => pswMuat());
 const GP_URL = "https://data.bmkg.go.id/DataMKG/TEWS/";
 const KUNCI_GEMPA = "geblacks-gempa";
 const gp = { daftar: [], ok: null, pesan: "", waktu: 0, muat: false, timer: null, jalan: false, peta: null, lapis: null, titik: {} };
-try { const c = JSON.parse(localStorage.getItem(KUNCI_GEMPA)); if (Array.isArray(c)) gp.daftar = c; } catch (e) {}
+try { const c = JSON.parse(localStorage.getItem(KUNCI_GEMPA)); if (Array.isArray(c)) gp.daftar = c.slice(0, 15); } catch (e) {}
 
 function gpUrai(g) {
   const k = String(g.Coordinates || "").split(",").map(Number);
@@ -1895,7 +1934,7 @@ async function gpMuat() {
   const gabung = () => {
     const unik = {};
     semua.forEach(g => { unik[(g.t || (g.tgl + g.jam)) + "|" + g.lat + "," + g.lon] = g; });
-    gp.daftar = Object.values(unik).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 30);
+    gp.daftar = Object.values(unik).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 15);
     gp.ok = true; gp.waktu = Date.now(); gpRender(); // tampil begitu satu daftar sudah datang
   };
   await Promise.all(["autogempa.json", "gempadirasakan.json", "gempaterkini.json"].map(async f => {
@@ -1986,7 +2025,7 @@ function gpTitik() {
 function gpJadwal() {
   clearTimeout(gp.timer);
   if (!gp.jalan || document.hidden) return;
-  gp.timer = setTimeout(async () => { await gpMuat(); gpJadwal(); }, 180000);
+  gp.timer = setTimeout(async () => { await gpMuat(); gpJadwal(); }, 60000);
 }
 function gpAtur(nama) {
   const perlu = nama === "beranda" || nama === "gempa";
@@ -2474,6 +2513,127 @@ updEl("form-rw").addEventListener("submit", async e => {
   if (ok) { updEl("rw-judul").value = ""; updEl("rw-isi").value = ""; }
 });
 rwRender(); rwMuat();
+
+
+/* ================= Tampilan aplikasi (branding): branding.json di GitHub ================= */
+const KUNCI_BR = "geblacks-tampilan";
+const BR_BAWAAN = { nama: "", tagline: "", deskripsi: "", logo: "", sampul: "" };
+let BR = Object.assign({}, BR_BAWAAN), brBaru = { logo: null, sampul: null };
+const brTeks = v => (typeof v === "string" ? v : "");
+const brGambar = v => (typeof v === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(v) ? v : "");
+function brSah(d) { return d && typeof d === "object" && !Array.isArray(d); }
+function brBersih(d) { return { nama: brTeks(d.nama).trim().slice(0, 40), tagline: brTeks(d.tagline).trim().slice(0, 80), deskripsi: brTeks(d.deskripsi).trim().slice(0, 600), logo: brGambar(d.logo), sampul: brGambar(d.sampul) }; }
+try { const c = JSON.parse(localStorage.getItem(KUNCI_BR)); if (brSah(c)) BR = brBersih(c); } catch (e) {}
+function brTerapkan() {
+  const hero = updEl("br-hero"), sp = updEl("br-sampul");
+  if (BR.sampul) { sp.src = BR.sampul; sp.hidden = false; hero.classList.add("ada-sampul"); } else { sp.hidden = true; sp.removeAttribute("src"); hero.classList.remove("ada-sampul"); }
+  ["br-logo-hero", "br-logo-tentang"].forEach(id => {
+    const im = updEl(id), sv = im.nextElementSibling;
+    if (BR.logo) { im.src = BR.logo; im.hidden = false; if (sv) sv.style.display = "none"; } else { im.hidden = true; if (sv) sv.style.display = ""; }
+  });
+  const h = updEl("br-nama");
+  if (BR.nama) {
+    const kata = BR.nama.split(/\s+/);
+    h.textContent = "";
+    if (kata.length > 1) { const sp1 = document.createElement("span"); sp1.textContent = kata[0]; h.appendChild(sp1); h.appendChild(document.createTextNode(kata.slice(1).join(" "))); }
+    else h.textContent = BR.nama;
+  } else h.innerHTML = "<span>Pantau</span>Purworejo";
+  updEl("br-tagline").textContent = BR.tagline || "CCTV & Cuaca dalam Satu Aplikasi";
+  updEl("br-nama-tentang").textContent = BR.nama || "GeBlacks";
+  updEl("br-sub-tentang").textContent = BR.nama ? "" : "Pantau Purworejo";
+  const pd = updEl("br-deskripsi");
+  if (!pd.dataset.asli) pd.dataset.asli = pd.textContent;
+  pd.textContent = BR.deskripsi || pd.dataset.asli;
+}
+function brIsiForm() {
+  updEl("br-in-nama").value = BR.nama; updEl("br-in-tagline").value = BR.tagline; updEl("br-in-deskripsi").value = BR.deskripsi;
+  const l = updEl("br-pr-logo"), s = updEl("br-pr-sampul");
+  if (BR.logo) { l.src = BR.logo; l.hidden = false; } else l.hidden = true;
+  if (BR.sampul) { s.src = BR.sampul; s.hidden = false; } else s.hidden = true;
+}
+async function brMuat() {
+  const API = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/branding.json?ref=" + GH.cabang + "&t=" + Date.now();
+  const RAWB = "https://raw.githubusercontent.com/" + GH.pemilik + "/" + GH.repo + "/" + GH.cabang + "/branding.json?t=" + Date.now();
+  for (const f of [() => ambilJson(RAWB, undefined, 12000), () => ambilJson(API, { Accept: "application/vnd.github.raw+json" }, 12000)]) {
+    try {
+      const d = await f(); if (!brSah(d)) throw new Error("isi tidak sah");
+      BR = brBersih(d); brBaru = { logo: null, sampul: null };
+      try { localStorage.setItem(KUNCI_BR, JSON.stringify(BR)); } catch (e) {}
+      brTerapkan(); brIsiForm(); return true;
+    } catch (e) {}
+  }
+  return false;
+}
+function brPesan(t, galat) { const e = updEl("br-pesan"); e.hidden = !t; e.textContent = t || ""; e.classList.toggle("galat", !!galat); }
+/* kecilkan gambar di HP sebelum diunggah: logo persegi 192 px, sampul lebar maks 900 px */
+function brKecilkan(berkas, jenis) {
+  return new Promise((ok, gagal) => {
+    const url = URL.createObjectURL(berkas), im = new Image();
+    im.onload = () => {
+      try {
+        const c = document.createElement("canvas"), x = c.getContext("2d");
+        if (jenis === "logo") {
+          const sisi = Math.min(im.width, im.height), U = 192;
+          c.width = U; c.height = U; x.drawImage(im, (im.width - sisi) / 2, (im.height - sisi) / 2, sisi, sisi, 0, 0, U, U);
+          ok(c.toDataURL("image/png"));
+        } else {
+          const w = Math.min(900, im.width), h = Math.round(im.height * w / im.width);
+          c.width = w; c.height = h; x.fillStyle = "#07101f"; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+          ok(c.toDataURL("image/jpeg", 0.72));
+        }
+      } catch (e) { gagal(e); } finally { URL.revokeObjectURL(url); }
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); gagal(new Error("gambar tidak terbaca")); };
+    im.src = url;
+  });
+}
+["logo", "sampul"].forEach(j => {
+  updEl("br-in-" + j).addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try {
+      brBaru[j] = await brKecilkan(f, j);
+      const im = updEl(j === "logo" ? "br-pr-logo" : "br-pr-sampul"); im.src = brBaru[j]; im.hidden = false;
+      brPesan("Gambar siap. Tekan Simpan ke GitHub.", false);
+    } catch (err) { brPesan("Gambar tidak bisa dibaca. Coba gambar lain.", true); }
+  });
+});
+async function brSimpanGH(obj) {
+  const tok = bacaToken(); if (!tok) throw { status: 0 };
+  const url = "https://api.github.com/repos/" + GH.pemilik + "/" + GH.repo + "/contents/branding.json";
+  const kepala = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  let sha; const g = await fetch(url + "?ref=" + GH.cabang, { headers: kepala, cache: "no-store" });
+  if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw { status: g.status };
+  const body = { message: "Perbarui tampilan aplikasi dari panel admin", content: b64(JSON.stringify(obj) + "\n"), branch: GH.cabang };
+  if (sha) body.sha = sha;
+  const p = await fetch(url, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, kepala), body: JSON.stringify(body) });
+  if (!p.ok) throw { status: p.status };
+}
+async function brSimpan(obj, sukses) {
+  brPesan("Menyimpan ke GitHub…");
+  try {
+    await brSimpanGH(obj);
+    BR = brBersih(obj); brBaru = { logo: null, sampul: null };
+    try { localStorage.setItem(KUNCI_BR, JSON.stringify(BR)); } catch (e) {}
+    brTerapkan(); brIsiForm(); brPesan(sukses, false);
+  } catch (e) {
+    const st = e && e.status;
+    brPesan(st === 0 ? "Hubungkan GitHub dulu (isi token di bagian bawah)." : st === 401 ? "Token salah atau kedaluwarsa." : st === 403 ? "Token tidak punya izin menulis (Contents: Read and write)." :
+      (st === 409 || st === 422) ? "Bentrok dengan perubahan lain. Coba lagi." : "Tidak bisa menyimpan. Periksa internet lalu coba lagi.", true);
+  }
+}
+updEl("form-br").addEventListener("submit", e => {
+  e.preventDefault();
+  brSimpan({ nama: updEl("br-in-nama").value, tagline: updEl("br-in-tagline").value, deskripsi: updEl("br-in-deskripsi").value,
+    logo: brBaru.logo || BR.logo, sampul: brBaru.sampul || BR.sampul }, "Tampilan tersimpan di GitHub ✓ HP lain memakainya saat aplikasi dibuka.");
+});
+let brYakin = false;
+updEl("br-reset").addEventListener("click", () => {
+  const b = updEl("br-reset");
+  if (!brYakin) { brYakin = true; b.textContent = "Yakin kembalikan?"; setTimeout(() => { brYakin = false; b.textContent = "Kembalikan bawaan"; }, 3500); return; }
+  brYakin = false; b.textContent = "Kembalikan bawaan";
+  brSimpan(BR_BAWAAN, "Tampilan dikembalikan ke bawaan ✓");
+});
+brTerapkan(); brIsiForm(); brMuat();
 
 /* ================= Tautan BMKG dibuka di dalam aplikasi ================= */
 document.addEventListener("click", e => {
