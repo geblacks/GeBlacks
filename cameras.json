@@ -13,10 +13,6 @@
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/05bb146c-e098-4d91-b879-56379cbf9ea2.m3u8"
     },
     {
-      "nama": "Pendopo Purworejo",
-      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/0d966ac4-aee6-4dd2-aab9-c60dd9c1f724.m3u8"
-    },
-    {
       "nama": "Buh Liwung",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/c29192c1-123c-4635-964a-b0339890097b.m3u8"
     },
@@ -75,6 +71,14 @@
     {
       "nama": "Alun Alun Kutoarjo 2",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/95aee4bc-10c0-4bee-b710-8a12047d2510.m3u8"
+    },
+    {
+      "nama": "Masjid Agung Purworejo",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/6472eecf-a9ec-425a-93fd-2bcb947c51c2.m3u8"
+    },
+    {
+      "nama": "Pendopo Purworejo",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/0d966ac4-aee6-4dd2-aab9-c60dd9c1f724.m3u8"
     }
   ]
 }
