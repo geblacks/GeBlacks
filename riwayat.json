@@ -1,6 +1,24 @@
 {
   "riwayat": [
     {
+      "tanggal": "2026-12-14",
+      "judul": "Gempa lebih cepat, tampilan bisa diganti",
+      "isi": [
+        "Gempa dicek tiap 1 menit dan daftar langsung berubah begitu ada gempa baru",
+        "Riwayat gempa dibatasi 15 gempa terakhir",
+        "Admin bisa mengganti nama, deskripsi, logo, dan sampul Beranda dari panel admin",
+        "Riwayat pembaruan kini terisi tiap ada perubahan"
+      ]
+    },
+    {
+      "tanggal": "2026-12-14",
+      "judul": "Riwayat pesawat tercatat terus",
+      "isi": [
+        "Pesawat yang lewat dicatat oleh pencatat online, termasuk saat aplikasi tertutup",
+        "Hitungan domestik, internasional, dan belum diketahui, dihapus otomatis setelah 24 jam"
+      ]
+    },
+    {
       "tanggal": "2026-12-13",
       "judul": "Pembaruan langsung dari aplikasi",
       "isi": [
