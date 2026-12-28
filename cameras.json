@@ -9,6 +9,10 @@
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/6472eecf-a9ec-425a-93fd-2bcb947c51c2.m3u8"
     },
     {
+      "nama": "Heroes Park",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/b8e68474-cb3b-4569-8000-1aa466a044fd.m3u8"
+    },
+    {
       "nama": "Bendung Boro",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/76e7f8af-01bd-4874-b51c-afb7fc0fec49.m3u8"
     },
@@ -21,12 +25,24 @@
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/58d4692d-8288-42cf-9747-83fe1fd05bb9.m3u8"
     },
     {
+      "nama": "Air Mancur Alun - Alun",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/533e2e72-7c21-44b8-a6a3-e93d92ce7b46.m3u8"
+    },
+    {
       "nama": "Romansa Purworejo",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/05bb146c-e098-4d91-b879-56379cbf9ea2.m3u8"
     },
     {
       "nama": "Buh Liwung",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/c29192c1-123c-4635-964a-b0339890097b.m3u8"
+    },
+    {
+      "nama": "Pegadaian Pantok",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/1574f0d6-9322-4fa7-83f6-5de10627b510.m3u8"
+    },
+    {
+      "nama": "Catur Alun - Alun",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/9615195e-bbde-42db-886d-0e88d1714015.m3u8"
     },
     {
       "nama": "Pendopo Purworejo",
@@ -43,6 +59,10 @@
     {
       "nama": "Brengkelan",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/5bf16628-417d-46a7-8e13-3856f746bf81.m3u8"
+    },
+    {
+      "nama": "Terminal Kongsi",
+      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/1247a978-e527-4be3-ae40-16774f970c3c.m3u8"
     },
     {
       "nama": "Arta Tirta",
@@ -79,26 +99,6 @@
     {
       "nama": "Batas Magelang",
       "link": "https://lemasjo.purworejokab.go.id:8181/memfs/d314142a-c749-4fa5-8cef-854fc242ea93.m3u8"
-    },
-    {
-      "nama": "Heroes Park",
-      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/b8e68474-cb3b-4569-8000-1aa466a044fd.m3u8"
-    },
-    {
-      "nama": "Pegadaian Pantok",
-      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/1574f0d6-9322-4fa7-83f6-5de10627b510.m3u8"
-    },
-    {
-      "nama": "Catur Alun - Alun",
-      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/9615195e-bbde-42db-886d-0e88d1714015.m3u8"
-    },
-    {
-      "nama": "Air Mancur Alun - Alun",
-      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/533e2e72-7c21-44b8-a6a3-e93d92ce7b46.m3u8"
-    },
-    {
-      "nama": "Terminal Kongsi",
-      "link": "https://lemasjo.purworejokab.go.id:8181/memfs/1247a978-e527-4be3-ae40-16774f970c3c.m3u8"
     }
   ]
 }
